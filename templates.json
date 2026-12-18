@@ -1,0 +1,32 @@
+{
+  "T1": {
+    "name": "counter bounds",
+    "question": "#define LEN 32\nunsigned nondet_uint(void);\n\nint main(void) {\n  int out[LEN];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= LEN);\n\n  unsigned k;\n  for (k = 0; k < len; k++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[k] = 1;\n  }\n  return 0;\n}",
+    "why": "The index stays between its start and its bound. The loop condition gives k < len inside the body, and k <= len still holds after the final increment. A loop that counts down from len keeps the same bound.",
+    "answer": "k <= len"
+  },
+  "T2": {
+    "name": "counters that move in lockstep",
+    "question": "#define CAP 256\n#define PAY 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char frame[CAP];\n  char payload[PAY];\n  unsigned base = nondet_uint();\n  unsigned cnt = nondet_uint();\n  __CPROVER_assume(cnt <= PAY);\n  __CPROVER_assume(base <= CAP);\n  __CPROVER_assume(base + cnt <= CAP);\n\n  unsigned k;\n  unsigned w = base;\n  for (k = 0; k < cnt; k++)\n    /* LOOP INVARIANT HERE */\n  {\n    frame[w] = payload[k];\n    w++;\n  }\n  return 0;\n}",
+    "why": "Bound the variable the loop condition tests, and state the exact equation linking it to every other variable used as an index. CBMC forgets everything not in the invariant, so without w == base + k it cannot bound w. The same idea works for a countdown (index == len - remaining) and for counters that step by more than 1.",
+    "answer": "k <= cnt && w == base + k"
+  },
+  "T3": {
+    "name": "pointer range",
+    "question": "#define SZ 32\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned char area[SZ];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= SZ);\n\n  unsigned char *q = area;\n  unsigned char *stop = area + len;\n  while (q != stop)\n    /* LOOP INVARIANT HERE */\n  {\n    *q = 0xFF;\n    q++;\n  }\n  return 0;\n}",
+    "why": "A moving pointer must stay inside the object it started in (__CPROVER_same_object), and its offset into that object must stay between 0 and the end offset (__CPROVER_POINTER_OFFSET). Avoid comparing pointers with < or >, which CBMC flags when a pointer may be out of bounds.",
+    "answer": "__CPROVER_same_object(q, area) && __CPROVER_POINTER_OFFSET(q) >= 0 && __CPROVER_POINTER_OFFSET(q) <= len"
+  },
+  "T4": {
+    "name": "sentinel scan",
+    "question": "#define CAP 128\n\nint main(void) {\n  char line[CAP];\n  line[CAP - 1] = '\\n';\n\n  unsigned k = 0;\n  while (line[k] != '\\n')\n    /* LOOP INVARIANT HERE */\n  {\n    k++;\n  }\n  return 0;\n}",
+    "why": "The scan stops at the sentinel, and a sentinel is guaranteed in the last slot, so the index can never move past that slot. The bound is the buffer size, not a length variable.",
+    "answer": "k < CAP"
+  },
+  "T5": {
+    "name": "related indexes",
+    "question": "#define LEN 32\nunsigned nondet_uint(void);\n\nint main(void) {\n  int in[LEN];\n  int out[LEN];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= LEN);\n\n  unsigned r, w = 0;\n  for (r = 0; r < len; r++)\n    /* LOOP INVARIANT HERE */\n  {\n    if (in[r] != 0) {\n      out[w] = in[r];\n      w++;\n    }\n  }\n  return 0;\n}",
+    "why": "When a second variable is used as an index, state how it relates to the loop counter (here the write index never passes the read index), then bound the counter.",
+    "answer": "r <= len && w <= r"
+  }
+}

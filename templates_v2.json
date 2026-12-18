@@ -1,0 +1,632 @@
+{
+ "NN_P1_1": {
+  "name": "same-pattern example (P1_4) for P1_1",
+  "question": "#define DST_CAP 50\n#define SRC_CAP 100\nunsigned nondet_uint(void);\n\nint main(void) {\n  double out[DST_CAP];\n  double in[SRC_CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= DST_CAP);\n\n  unsigned k;\n\n  for (k = 0; k != len; k++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[k] = in[k] * 2.0;\n  }\n  return 0;\n}",
+  "why": "The loop test (i != n, or a count that runs down) does not bound the index by itself, so state the bound: the counter stays between 0 and n, and n still holds after the last step (use <=, not <). If a second variable is used as an index or counts down, state the exact equation linking it to the counter.",
+  "answer": "k <= len"
+ },
+ "NN_P1_2": {
+  "name": "same-pattern example (P9_4) for P1_2",
+  "question": "#define SLOTS 8\n#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  int ring[SLOTS];\n  int data[N];\n  unsigned base = nondet_uint();\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i = 0;\n  unsigned left = n;\n\n  while (left > 0)\n    /* LOOP INVARIANT HERE */\n  {\n    ring[(base + i) % SLOTS] = data[i];\n    i++;\n    left--;\n  }\n  return 0;\n}",
+  "why": "The index taken from the data is checked inside the loop, so it needs no invariant. What needs bounding is the loop counter, because the loop test uses != (or a count-down) and does not bound it: counter <= n.",
+  "answer": "i <= n && i + left == n"
+ },
+ "NN_P1_3": {
+  "name": "same-pattern example (P7_3) for P1_3",
+  "question": "#include <stdlib.h>\n#define N 32\nunsigned nondet_uint(void);\n\nint main(void) {\n  double in[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  double *out = malloc(sizeof(double) * n);\n  if (!out)\n    return 0;\n\n  unsigned r;\n  unsigned w = 0;\n\n  for (r = 0; r < n; r++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[w] = in[r];\n    w++;\n  }\n  return 0;\n}",
+  "why": "The heap buffer was allocated for exactly n elements, so the counter must stay <= n (one past the last slot after the final step). If a second index or a count-down is involved, state the equation linking it to the counter. For a sentinel slot at a[n], the scan stops there, so the bound is n.",
+  "answer": "r <= n && w == r"
+ },
+ "NN_P1_4": {
+  "name": "same-pattern example (P1_5) for P1_4",
+  "question": "#define CAP 40\nunsigned nondet_uint(void);\n\nint main(void) {\n  short buf[CAP];\n  unsigned count = nondet_uint();\n  if (count > CAP)\n    count = CAP;\n\n  unsigned i;\n\n  for (i = 0; i != count; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    buf[i] = (short)i;\n  }\n  return 0;\n}",
+  "why": "The loop test (i != n, or a count that runs down) does not bound the index by itself, so state the bound: the counter stays between 0 and n, and n still holds after the last step (use <=, not <). If a second variable is used as an index or counts down, state the exact equation linking it to the counter.",
+  "answer": "i <= count"
+ },
+ "NN_P1_5": {
+  "name": "same-pattern example (P1_7) for P1_5",
+  "question": "#define N 24\nunsigned nondet_uint(void);\n\nstruct pair {\n  int key;\n  int val;\n};\n\nint main(void) {\n  struct pair dst[N];\n  struct pair src[N];\n  unsigned cnt = nondet_uint();\n  __CPROVER_assume(cnt <= N);\n\n  unsigned j;\n\n  for (j = 0; j != cnt; j++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[j] = src[j];\n  }\n  return 0;\n}",
+  "why": "The loop test (i != n, or a count that runs down) does not bound the index by itself, so state the bound: the counter stays between 0 and n, and n still holds after the last step (use <=, not <). If a second variable is used as an index or counts down, state the exact equation linking it to the counter.",
+  "answer": "j <= cnt"
+ },
+ "NN_P1_6": {
+  "name": "same-pattern example (P1_3) for P1_6",
+  "question": "#define N 32\nunsigned nondet_uint(void);\n\nint main(void) {\n  long dst[N];\n  long src[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned r;\n  unsigned w = 0;\n\n  for (r = 0; r < n; r++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[w] = src[r];\n    w++;\n  }\n  return 0;\n}",
+  "why": "The loop test (i != n, or a count that runs down) does not bound the index by itself, so state the bound: the counter stays between 0 and n, and n still holds after the last step (use <=, not <). If a second variable is used as an index or counts down, state the exact equation linking it to the counter.",
+  "answer": "r <= n && w == r"
+ },
+ "NN_P1_7": {
+  "name": "same-pattern example (P1_1) for P1_7",
+  "question": "#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  int dst[N];\n  int src[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n  }\n  return 0;\n}",
+  "why": "The loop test (i != n, or a count that runs down) does not bound the index by itself, so state the bound: the counter stays between 0 and n, and n still holds after the last step (use <=, not <). If a second variable is used as an index or counts down, state the exact equation linking it to the counter.",
+  "answer": "i <= n"
+ },
+ "NN_P2_1": {
+  "name": "same-pattern example (P2_4) for P2_1",
+  "question": "#include <stddef.h>\n#define MAXLEN 20\nunsigned nondet_uint(void);\n\nint main(void) {\n  wchar_t src[MAXLEN + 1];\n  wchar_t dst[MAXLEN + 1];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= MAXLEN);\n  src[len] = L'\\0';\n\n  unsigned i = 0;\n\n  while (src[i] != L'\\0')\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n    i++;\n  }\n  dst[i] = L'\\0';\n  return 0;\n}",
+  "why": "The copy includes the terminator, so the counter runs one past the string length. Bound it by len + 1 (or by len when the loop stops at the terminator placed at src[len]). If a second index moves with it, state that equation too.",
+  "answer": "i <= len"
+ },
+ "NN_P2_2": {
+  "name": "same-pattern example (P2_3) for P2_2",
+  "question": "#include <stdlib.h>\n#define MAXLEN 40\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned char src[MAXLEN + 1];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= MAXLEN);\n\n  unsigned char *dst = malloc(len + 1);\n  if (!dst)\n    return 0;\n\n  unsigned k;\n\n  for (k = 0; k != len + 1; k++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[k] = src[k];\n  }\n  return 0;\n}",
+  "why": "The copy includes the terminator, so the counter runs one past the string length. Bound it by len + 1 (or by len when the loop stops at the terminator placed at src[len]). If a second index moves with it, state that equation too.",
+  "answer": "k <= len + 1"
+ },
+ "NN_P2_3": {
+  "name": "same-pattern example (P2_2) for P2_3",
+  "question": "#define MAXLEN 63\nunsigned nondet_uint(void);\n\nint main(void) {\n  char src[MAXLEN + 1];\n  char dst[MAXLEN + 1];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= MAXLEN);\n\n  unsigned i;\n\n  for (i = 0; i != len + 1; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n  }\n  return 0;\n}",
+  "why": "The copy includes the terminator, so the counter runs one past the string length. Bound it by len + 1 (or by len when the loop stops at the terminator placed at src[len]). If a second index moves with it, state that equation too.",
+  "answer": "i <= len + 1"
+ },
+ "NN_P2_4": {
+  "name": "same-pattern example (P2_1) for P2_4",
+  "question": "#define MAXLEN 31\nunsigned nondet_uint(void);\n\nint main(void) {\n  char src[MAXLEN + 1];\n  char dst[MAXLEN + 1];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= MAXLEN);\n  src[len] = '\\0';\n\n  unsigned i = 0;\n\n  while (src[i] != '\\0')\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n    i++;\n  }\n  dst[i] = '\\0';\n  return 0;\n}",
+  "why": "The copy includes the terminator, so the counter runs one past the string length. Bound it by len + 1 (or by len when the loop stops at the terminator placed at src[len]). If a second index moves with it, state that equation too.",
+  "answer": "i <= len"
+ },
+ "NN_P2_5": {
+  "name": "same-pattern example (P2_1) for P2_5",
+  "question": "#define MAXLEN 31\nunsigned nondet_uint(void);\n\nint main(void) {\n  char src[MAXLEN + 1];\n  char dst[MAXLEN + 1];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= MAXLEN);\n  src[len] = '\\0';\n\n  unsigned i = 0;\n\n  while (src[i] != '\\0')\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n    i++;\n  }\n  dst[i] = '\\0';\n  return 0;\n}",
+  "why": "The copy includes the terminator, so the counter runs one past the string length. Bound it by len + 1 (or by len when the loop stops at the terminator placed at src[len]). If a second index moves with it, state that equation too.",
+  "answer": "i <= len"
+ },
+ "NN_P2_6": {
+  "name": "same-pattern example (P2_7) for P2_6",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char dst[CAP];\n  char src[CAP];\n  unsigned dlen = nondet_uint();\n  unsigned slen = nondet_uint();\n  __CPROVER_assume(dlen < CAP);\n  __CPROVER_assume(slen < CAP);\n  __CPROVER_assume(dlen + slen < CAP);\n  src[slen] = '\\0';\n\n  unsigned i = 0;\n  unsigned j = dlen;\n\n  while (src[i] != '\\0')\n    /* LOOP INVARIANT HERE */\n  {\n    dst[j] = src[i];\n    i++;\n    j++;\n  }\n  dst[j] = '\\0';\n  return 0;\n}",
+  "why": "The copy includes the terminator, so the counter runs one past the string length. Bound it by len + 1 (or by len when the loop stops at the terminator placed at src[len]). If a second index moves with it, state that equation too.",
+  "answer": "i <= slen && j == dlen + i"
+ },
+ "NN_P2_7": {
+  "name": "same-pattern example (P5_2) for P2_7",
+  "question": "#define CAP 48\nunsigned nondet_uint(void);\n\nint main(void) {\n  int buf[CAP];\n  int out[CAP];\n  unsigned off = nondet_uint();\n  unsigned n = nondet_uint();\n  __CPROVER_assume(off <= CAP);\n  __CPROVER_assume(n <= CAP - off);\n\n  unsigned i;\n  unsigned r = off;\n\n  for (i = 0; i < n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[i] = buf[r];\n    r++;\n  }\n  return 0;\n}",
+  "why": "Reads go through an offset that was checked before the loop (off + n <= CAP). The invariant only needs to bound the counter (<= n); if the read index is its own variable, state it as off + counter. For a lower bound (i - lag, or a countdown), keep the index above that bound too.",
+  "answer": "i <= n && r == off + i"
+ },
+ "NN_P3_1": {
+  "name": "same-pattern example (P3_3) for P3_1",
+  "question": "#define DST_CAP 32\n#define SRC_CAP 128\nunsigned nondet_uint(void);\n\nint main(void) {\n  char dst[DST_CAP];\n  char src[SRC_CAP];\n  unsigned src_len = nondet_uint();\n  __CPROVER_assume(src_len <= SRC_CAP);\n\n  unsigned m = (src_len < DST_CAP - 1) ? src_len : DST_CAP - 1;\n  unsigned i;\n\n  for (i = 0; i != m; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n  }\n  dst[m] = '\\0';\n  return 0;\n}",
+  "why": "The source length was clamped to m before the loop, so m is the real bound: the counter stays <= m. If another variable indexes the destination or counts down, link it to the counter with an equation.",
+  "answer": "i <= m"
+ },
+ "NN_P3_2": {
+  "name": "same-pattern example (P4_2) for P3_2",
+  "question": "#define IN_CAP 64\n#define OUT_CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  int in[IN_CAP];\n  int out[OUT_CAP];\n  unsigned have = nondet_uint();\n  unsigned want = nondet_uint();\n  __CPROVER_assume(have <= IN_CAP);\n  __CPROVER_assume(want <= OUT_CAP);\n  __CPROVER_assume(want <= have);\n\n  unsigned k;\n  unsigned r = 0;\n\n  for (k = 0; k < want; k++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[k] = in[r];\n    r++;\n  }\n  return 0;\n}",
+  "why": "The loop bound comes from the destination length, and the source was assumed at least that long. Bound the counter by that length (<=, so it still holds after the last step); if a read index moves separately, state how it relates to the counter. For a test like i + 1 < n, bound i itself: i <= n.",
+  "answer": "k <= want && r == k"
+ },
+ "NN_P3_3": {
+  "name": "same-pattern example (P3_7) for P3_3",
+  "question": "#define DST_CAP 40\n#define SRC_CAP 80\nunsigned nondet_uint(void);\n\nint main(void) {\n  double dst[DST_CAP];\n  double src[SRC_CAP];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= SRC_CAP);\n  if (n > DST_CAP)\n    return 0;\n\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n  }\n  return 0;\n}",
+  "why": "The source length was clamped to m before the loop, so m is the real bound: the counter stays <= m. If another variable indexes the destination or counts down, link it to the counter with an equation.",
+  "answer": "i <= n"
+ },
+ "NN_P3_4": {
+  "name": "same-pattern example (P3_6) for P3_4",
+  "question": "#define DST_CAP 32\n#define SRC_CAP 96\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned dst[DST_CAP];\n  unsigned src[SRC_CAP];\n  unsigned start = nondet_uint();\n  unsigned src_len = nondet_uint();\n  __CPROVER_assume(start <= SRC_CAP);\n  __CPROVER_assume(src_len <= SRC_CAP - start);\n\n  unsigned m = (src_len < DST_CAP) ? src_len : DST_CAP;\n  unsigned i;\n\n  for (i = 0; i != m; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[start + i];\n  }\n  return 0;\n}",
+  "why": "The source length was clamped to m before the loop, so m is the real bound: the counter stays <= m. If another variable indexes the destination or counts down, link it to the counter with an equation.",
+  "answer": "i <= m"
+ },
+ "NN_P3_5": {
+  "name": "same-pattern example (P7_5) for P3_5",
+  "question": "#include <stdlib.h>\n#define N 40\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  short *buf = malloc(n * sizeof(short));\n  if (!buf)\n    return 0;\n\n  unsigned i = 0;\n  unsigned left = n;\n\n  while (left > 0)\n    /* LOOP INVARIANT HERE */\n  {\n    buf[i] = 1;\n    i++;\n    left--;\n  }\n  return 0;\n}",
+  "why": "The heap buffer was allocated for exactly n elements, so the counter must stay <= n (one past the last slot after the final step). If a second index or a count-down is involved, state the equation linking it to the counter. For a sentinel slot at a[n], the scan stops there, so the bound is n.",
+  "answer": "i <= n && i + left == n"
+ },
+ "NN_P3_6": {
+  "name": "same-pattern example (P3_7) for P3_6",
+  "question": "#define DST_CAP 40\n#define SRC_CAP 80\nunsigned nondet_uint(void);\n\nint main(void) {\n  double dst[DST_CAP];\n  double src[SRC_CAP];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= SRC_CAP);\n  if (n > DST_CAP)\n    return 0;\n\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n  }\n  return 0;\n}",
+  "why": "The source length was clamped to m before the loop, so m is the real bound: the counter stays <= m. If another variable indexes the destination or counts down, link it to the counter with an equation.",
+  "answer": "i <= n"
+ },
+ "NN_P3_7": {
+  "name": "same-pattern example (P3_1) for P3_7",
+  "question": "#define DST_CAP 50\n#define SRC_CAP 100\nunsigned nondet_uint(void);\n\nint main(void) {\n  char dst[DST_CAP];\n  char src[SRC_CAP];\n  unsigned src_len = nondet_uint();\n  __CPROVER_assume(src_len <= SRC_CAP);\n\n  unsigned m = src_len;\n  if (m > DST_CAP)\n    m = DST_CAP;\n\n  unsigned i;\n\n  for (i = 0; i != m; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n  }\n  return 0;\n}",
+  "why": "The source length was clamped to m before the loop, so m is the real bound: the counter stays <= m. If another variable indexes the destination or counts down, link it to the counter with an equation.",
+  "answer": "i <= m"
+ },
+ "NN_P4_1": {
+  "name": "same-pattern example (P4_4) for P4_1",
+  "question": "#define BUF_CAP 256\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned char buf[BUF_CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= BUF_CAP);\n\n  unsigned sum = 0;\n  unsigned i;\n\n  for (i = 0; i != len; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    sum += buf[i];\n  }\n  return 0;\n}",
+  "why": "The loop bound comes from the destination length, and the source was assumed at least that long. Bound the counter by that length (<=, so it still holds after the last step); if a read index moves separately, state how it relates to the counter. For a test like i + 1 < n, bound i itself: i <= n.",
+  "answer": "i <= len"
+ },
+ "NN_P4_2": {
+  "name": "same-pattern example (P3_2) for P4_2",
+  "question": "#define DST_CAP 16\n#define SRC_CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  int dst[DST_CAP];\n  int src[SRC_CAP];\n  unsigned src_len = nondet_uint();\n  __CPROVER_assume(src_len <= SRC_CAP);\n\n  unsigned m = (src_len < DST_CAP) ? src_len : DST_CAP;\n  unsigned r;\n  unsigned w = 0;\n\n  for (r = 0; r < m; r++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[w] = src[r];\n    w++;\n  }\n  return 0;\n}",
+  "why": "The source length was clamped to m before the loop, so m is the real bound: the counter stays <= m. If another variable indexes the destination or counts down, link it to the counter with an equation.",
+  "answer": "r <= m && w == r"
+ },
+ "NN_P4_3": {
+  "name": "same-pattern example (P4_7) for P4_3",
+  "question": "#define N 64\n#define W 3\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned long in[N];\n  unsigned long out[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n\n  for (i = 0; i + W <= n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[i] = in[i] + in[i + 1] + in[i + 2];\n  }\n  return 0;\n}",
+  "why": "The loop bound comes from the destination length, and the source was assumed at least that long. Bound the counter by that length (<=, so it still holds after the last step); if a read index moves separately, state how it relates to the counter. For a test like i + 1 < n, bound i itself: i <= n.",
+  "answer": "i <= n"
+ },
+ "NN_P4_4": {
+  "name": "same-pattern example (P4_5) for P4_4",
+  "question": "#define A_CAP 30\n#define B_CAP 50\nunsigned nondet_uint(void);\n\nint main(void) {\n  short a[A_CAP];\n  short b[B_CAP];\n  short c[A_CAP];\n  unsigned la = nondet_uint();\n  unsigned lb = nondet_uint();\n  __CPROVER_assume(la <= A_CAP);\n  __CPROVER_assume(lb <= B_CAP);\n\n  unsigned n = (la < lb) ? la : lb;\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    c[i] = a[i] + b[i];\n  }\n  return 0;\n}",
+  "why": "The loop bound comes from the destination length, and the source was assumed at least that long. Bound the counter by that length (<=, so it still holds after the last step); if a read index moves separately, state how it relates to the counter. For a test like i + 1 < n, bound i itself: i <= n.",
+  "answer": "i <= n"
+ },
+ "NN_P4_5": {
+  "name": "same-pattern example (P4_1) for P4_5",
+  "question": "#define DST_CAP 100\n#define SRC_CAP 100\nunsigned nondet_uint(void);\n\nint main(void) {\n  char dst[DST_CAP];\n  char src[SRC_CAP];\n  unsigned dst_len = nondet_uint();\n  unsigned src_len = nondet_uint();\n  __CPROVER_assume(src_len <= SRC_CAP);\n  __CPROVER_assume(dst_len <= DST_CAP);\n  __CPROVER_assume(dst_len <= src_len);\n\n  unsigned i;\n\n  for (i = 0; i != dst_len; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n  }\n  return 0;\n}",
+  "why": "The loop bound comes from the destination length, and the source was assumed at least that long. Bound the counter by that length (<=, so it still holds after the last step); if a read index moves separately, state how it relates to the counter. For a test like i + 1 < n, bound i itself: i <= n.",
+  "answer": "i <= dst_len"
+ },
+ "NN_P4_6": {
+  "name": "same-pattern example (P5_2) for P4_6",
+  "question": "#define CAP 48\nunsigned nondet_uint(void);\n\nint main(void) {\n  int buf[CAP];\n  int out[CAP];\n  unsigned off = nondet_uint();\n  unsigned n = nondet_uint();\n  __CPROVER_assume(off <= CAP);\n  __CPROVER_assume(n <= CAP - off);\n\n  unsigned i;\n  unsigned r = off;\n\n  for (i = 0; i < n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[i] = buf[r];\n    r++;\n  }\n  return 0;\n}",
+  "why": "Reads go through an offset that was checked before the loop (off + n <= CAP). The invariant only needs to bound the counter (<= n); if the read index is its own variable, state it as off + counter. For a lower bound (i - lag, or a countdown), keep the index above that bound too.",
+  "answer": "i <= n && r == off + i"
+ },
+ "NN_P4_7": {
+  "name": "same-pattern example (P4_3) for P4_7",
+  "question": "#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned in[N];\n  unsigned out[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n\n  for (i = 0; i + 1 < n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[i] = in[i] + in[i + 1];\n  }\n  return 0;\n}",
+  "why": "The loop bound comes from the destination length, and the source was assumed at least that long. Bound the counter by that length (<=, so it still holds after the last step); if a read index moves separately, state how it relates to the counter. For a test like i + 1 < n, bound i itself: i <= n.",
+  "answer": "i <= n"
+ },
+ "NN_P5_1": {
+  "name": "same-pattern example (P5_5) for P5_1",
+  "question": "#define PKT_CAP 128\n#define HDR 8\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned char pkt[PKT_CAP];\n  unsigned char body[PKT_CAP];\n  unsigned plen = nondet_uint();\n  __CPROVER_assume(plen <= PKT_CAP - HDR);\n\n  const unsigned char *p = pkt + HDR;\n  unsigned i;\n\n  for (i = 0; i != plen; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    body[i] = p[i];\n  }\n  return 0;\n}",
+  "why": "Reads go through an offset that was checked before the loop (off + n <= CAP). The invariant only needs to bound the counter (<= n); if the read index is its own variable, state it as off + counter. For a lower bound (i - lag, or a countdown), keep the index above that bound too.",
+  "answer": "i <= plen"
+ },
+ "NN_P5_2": {
+  "name": "same-pattern example (P6_2) for P5_2",
+  "question": "#define CAP 48\nunsigned nondet_uint(void);\n\nint main(void) {\n  int buf[CAP];\n  int src[CAP];\n  unsigned off = nondet_uint();\n  unsigned n = nondet_uint();\n  __CPROVER_assume(off <= CAP);\n  __CPROVER_assume(n <= CAP - off);\n\n  unsigned i;\n  unsigned w = off;\n\n  for (i = 0; i < n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    buf[w] = src[i];\n    w++;\n  }\n  return 0;\n}",
+  "why": "Writes go through an offset that was checked before the loop. Bound the counter (<= n); if the write index is its own variable, state it exactly (off + i, or end - i when it moves down). For i - lag or a range [lo, hi), keep the counter inside both ends.",
+  "answer": "i <= n && w == off + i"
+ },
+ "NN_P5_3": {
+  "name": "same-pattern example (P5_6) for P5_3",
+  "question": "#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  long buf[N];\n  long out[N];\n  unsigned n = nondet_uint();\n  unsigned lag = nondet_uint();\n  __CPROVER_assume(n <= N);\n  __CPROVER_assume(lag <= n);\n\n  unsigned i;\n\n  for (i = lag; i < n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[i] = buf[i - lag];\n  }\n  return 0;\n}",
+  "why": "Reads go through an offset that was checked before the loop (off + n <= CAP). The invariant only needs to bound the counter (<= n); if the read index is its own variable, state it as off + counter. For a lower bound (i - lag, or a countdown), keep the index above that bound too.",
+  "answer": "lag <= i && i <= n"
+ },
+ "NN_P5_4": {
+  "name": "same-pattern example (P6_4) for P5_4",
+  "question": "#define CAP 40\nunsigned nondet_uint(void);\nint nondet_int(void);\n\nint main(void) {\n  short buf[CAP];\n  short src[CAP];\n  int off = nondet_int();\n  int n = nondet_int();\n  __CPROVER_assume(off >= 0 && off <= CAP);\n  __CPROVER_assume(n >= 0 && n <= CAP - off);\n\n  int i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    buf[off + i] = src[i];\n  }\n  return 0;\n}",
+  "why": "Writes go through an offset that was checked before the loop. Bound the counter (<= n); if the write index is its own variable, state it exactly (off + i, or end - i when it moves down). For i - lag or a range [lo, hi), keep the counter inside both ends.",
+  "answer": "0 <= i && i <= n"
+ },
+ "NN_P5_5": {
+  "name": "same-pattern example (P5_1) for P5_5",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char buf[CAP];\n  char out[CAP];\n  unsigned off = nondet_uint();\n  unsigned n = nondet_uint();\n  __CPROVER_assume(off <= CAP);\n  __CPROVER_assume(n <= CAP - off);\n\n  const char *s = buf + off;\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[i] = s[i];\n  }\n  return 0;\n}",
+  "why": "Reads go through an offset that was checked before the loop (off + n <= CAP). The invariant only needs to bound the counter (<= n); if the read index is its own variable, state it as off + counter. For a lower bound (i - lag, or a countdown), keep the index above that bound too.",
+  "answer": "i <= n"
+ },
+ "NN_P5_6": {
+  "name": "same-pattern example (P5_3) for P5_6",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char buf[CAP];\n  char out[CAP];\n  unsigned start = nondet_uint();\n  unsigned end = nondet_uint();\n  __CPROVER_assume(end <= CAP);\n  __CPROVER_assume(start <= end);\n\n  unsigned r = end;\n\n  while (r > start)\n    /* LOOP INVARIANT HERE */\n  {\n    r--;\n    out[r - start] = buf[r];\n  }\n  return 0;\n}",
+  "why": "Reads go through an offset that was checked before the loop (off + n <= CAP). The invariant only needs to bound the counter (<= n); if the read index is its own variable, state it as off + counter. For a lower bound (i - lag, or a countdown), keep the index above that bound too.",
+  "answer": "start <= r && r <= end"
+ },
+ "NN_P5_7": {
+  "name": "same-pattern example (P5_1) for P5_7",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char buf[CAP];\n  char out[CAP];\n  unsigned off = nondet_uint();\n  unsigned n = nondet_uint();\n  __CPROVER_assume(off <= CAP);\n  __CPROVER_assume(n <= CAP - off);\n\n  const char *s = buf + off;\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[i] = s[i];\n  }\n  return 0;\n}",
+  "why": "Reads go through an offset that was checked before the loop (off + n <= CAP). The invariant only needs to bound the counter (<= n); if the read index is its own variable, state it as off + counter. For a lower bound (i - lag, or a countdown), keep the index above that bound too.",
+  "answer": "i <= n"
+ },
+ "NN_P6_1": {
+  "name": "same-pattern example (P6_3) for P6_1",
+  "question": "#define CAP 32\nunsigned nondet_uint(void);\n\nint main(void) {\n  char buf[CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len < CAP);\n\n  unsigned i;\n\n  for (i = len; i > 0; i--)\n    /* LOOP INVARIANT HERE */\n  {\n    buf[i] = buf[i - 1];\n  }\n  buf[0] = 'x';\n  return 0;\n}",
+  "why": "Writes go through an offset that was checked before the loop. Bound the counter (<= n); if the write index is its own variable, state it exactly (off + i, or end - i when it moves down). For i - lag or a range [lo, hi), keep the counter inside both ends.",
+  "answer": "i <= len"
+ },
+ "NN_P6_2": {
+  "name": "same-pattern example (P5_2) for P6_2",
+  "question": "#define CAP 48\nunsigned nondet_uint(void);\n\nint main(void) {\n  int buf[CAP];\n  int out[CAP];\n  unsigned off = nondet_uint();\n  unsigned n = nondet_uint();\n  __CPROVER_assume(off <= CAP);\n  __CPROVER_assume(n <= CAP - off);\n\n  unsigned i;\n  unsigned r = off;\n\n  for (i = 0; i < n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[i] = buf[r];\n    r++;\n  }\n  return 0;\n}",
+  "why": "Reads go through an offset that was checked before the loop (off + n <= CAP). The invariant only needs to bound the counter (<= n); if the read index is its own variable, state it as off + counter. For a lower bound (i - lag, or a countdown), keep the index above that bound too.",
+  "answer": "i <= n && r == off + i"
+ },
+ "NN_P6_3": {
+  "name": "same-pattern example (P6_1) for P6_3",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char buf[CAP];\n  char src[CAP];\n  unsigned off = nondet_uint();\n  unsigned n = nondet_uint();\n  __CPROVER_assume(off <= CAP);\n  __CPROVER_assume(n <= CAP - off);\n\n  char *d = buf + off;\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    d[i] = src[i];\n  }\n  return 0;\n}",
+  "why": "Writes go through an offset that was checked before the loop. Bound the counter (<= n); if the write index is its own variable, state it exactly (off + i, or end - i when it moves down). For i - lag or a range [lo, hi), keep the counter inside both ends.",
+  "answer": "i <= n"
+ },
+ "NN_P6_4": {
+  "name": "same-pattern example (P5_4) for P6_4",
+  "question": "#define CAP 40\nunsigned nondet_uint(void);\nint nondet_int(void);\n\nint main(void) {\n  short buf[CAP];\n  short out[CAP];\n  int off = nondet_int();\n  int n = nondet_int();\n  __CPROVER_assume(off >= 0 && off <= CAP);\n  __CPROVER_assume(n >= 0 && n <= CAP - off);\n\n  int i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[i] = buf[off + i];\n  }\n  return 0;\n}",
+  "why": "Reads go through an offset that was checked before the loop (off + n <= CAP). The invariant only needs to bound the counter (<= n); if the read index is its own variable, state it as off + counter. For a lower bound (i - lag, or a countdown), keep the index above that bound too.",
+  "answer": "0 <= i && i <= n"
+ },
+ "NN_P6_5": {
+  "name": "same-pattern example (P6_2) for P6_5",
+  "question": "#define CAP 48\nunsigned nondet_uint(void);\n\nint main(void) {\n  int buf[CAP];\n  int src[CAP];\n  unsigned off = nondet_uint();\n  unsigned n = nondet_uint();\n  __CPROVER_assume(off <= CAP);\n  __CPROVER_assume(n <= CAP - off);\n\n  unsigned i;\n  unsigned w = off;\n\n  for (i = 0; i < n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    buf[w] = src[i];\n    w++;\n  }\n  return 0;\n}",
+  "why": "Writes go through an offset that was checked before the loop. Bound the counter (<= n); if the write index is its own variable, state it exactly (off + i, or end - i when it moves down). For i - lag or a range [lo, hi), keep the counter inside both ends.",
+  "answer": "i <= n && w == off + i"
+ },
+ "NN_P6_6": {
+  "name": "same-pattern example (P6_7) for P6_6",
+  "question": "#define CAP 100\nunsigned nondet_uint(void);\n\nint main(void) {\n  long buf[CAP];\n  unsigned lo = nondet_uint();\n  unsigned hi = nondet_uint();\n  __CPROVER_assume(hi <= CAP);\n  __CPROVER_assume(lo <= hi);\n\n  unsigned i;\n\n  for (i = lo; i != hi; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    buf[i] = 0;\n  }\n  return 0;\n}",
+  "why": "Writes go through an offset that was checked before the loop. Bound the counter (<= n); if the write index is its own variable, state it exactly (off + i, or end - i when it moves down). For i - lag or a range [lo, hi), keep the counter inside both ends.",
+  "answer": "lo <= i && i <= hi"
+ },
+ "NN_P6_7": {
+  "name": "same-pattern example (P6_6) for P6_7",
+  "question": "#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned char in[N];\n  unsigned char out[N];\n  unsigned n = nondet_uint();\n  unsigned lag = nondet_uint();\n  __CPROVER_assume(n <= N);\n  __CPROVER_assume(lag <= n);\n\n  unsigned i;\n\n  for (i = lag; i < n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[i - lag] = in[i];\n  }\n  return 0;\n}",
+  "why": "Writes go through an offset that was checked before the loop. Bound the counter (<= n); if the write index is its own variable, state it exactly (off + i, or end - i when it moves down). For i - lag or a range [lo, hi), keep the counter inside both ends.",
+  "answer": "lag <= i && i <= n"
+ },
+ "NN_P7_1": {
+  "name": "same-pattern example (P7_2) for P7_1",
+  "question": "#include <stdlib.h>\n#define N 48\nunsigned nondet_uint(void);\n\nint main(void) {\n  long src[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  long *a = calloc(n, sizeof(long));\n  if (!a)\n    return 0;\n\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    a[i] = src[i];\n  }\n  return 0;\n}",
+  "why": "The heap buffer was allocated for exactly n elements, so the counter must stay <= n (one past the last slot after the final step). If a second index or a count-down is involved, state the equation linking it to the counter. For a sentinel slot at a[n], the scan stops there, so the bound is n.",
+  "answer": "i <= n"
+ },
+ "NN_P7_2": {
+  "name": "same-pattern example (P7_4) for P7_2",
+  "question": "#include <stdlib.h>\n#define N 32\nunsigned nondet_uint(void);\n\nstruct rec {\n  unsigned id;\n  int val;\n};\n\nint main(void) {\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  struct rec *recs = malloc(n * sizeof(struct rec));\n  if (!recs)\n    return 0;\n\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    recs[i] = (struct rec){ i, 0 };\n  }\n  return 0;\n}",
+  "why": "The heap buffer was allocated for exactly n elements, so the counter must stay <= n (one past the last slot after the final step). If a second index or a count-down is involved, state the equation linking it to the counter. For a sentinel slot at a[n], the scan stops there, so the bound is n.",
+  "answer": "i <= n"
+ },
+ "NN_P7_3": {
+  "name": "same-pattern example (P1_3) for P7_3",
+  "question": "#define N 32\nunsigned nondet_uint(void);\n\nint main(void) {\n  long dst[N];\n  long src[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned r;\n  unsigned w = 0;\n\n  for (r = 0; r < n; r++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[w] = src[r];\n    w++;\n  }\n  return 0;\n}",
+  "why": "The loop test (i != n, or a count that runs down) does not bound the index by itself, so state the bound: the counter stays between 0 and n, and n still holds after the last step (use <=, not <). If a second variable is used as an index or counts down, state the exact equation linking it to the counter.",
+  "answer": "r <= n && w == r"
+ },
+ "NN_P7_4": {
+  "name": "same-pattern example (P7_1) for P7_4",
+  "question": "#include <stdlib.h>\n#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  int *a = malloc(n * sizeof(int));\n  if (!a)\n    return 0;\n\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    a[i] = 0;\n  }\n  return 0;\n}",
+  "why": "The heap buffer was allocated for exactly n elements, so the counter must stay <= n (one past the last slot after the final step). If a second index or a count-down is involved, state the equation linking it to the counter. For a sentinel slot at a[n], the scan stops there, so the bound is n.",
+  "answer": "i <= n"
+ },
+ "NN_P7_5": {
+  "name": "same-pattern example (P3_5) for P7_5",
+  "question": "#define DST_CAP 20\n#define SRC_CAP 80\nunsigned nondet_uint(void);\n\nint main(void) {\n  short dst[DST_CAP];\n  short src[SRC_CAP];\n  unsigned src_len = nondet_uint();\n  __CPROVER_assume(src_len <= SRC_CAP);\n\n  unsigned m = (src_len < DST_CAP) ? src_len : DST_CAP;\n  unsigned i = 0;\n  unsigned left = m;\n\n  while (left > 0)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n    i++;\n    left--;\n  }\n  return 0;\n}",
+  "why": "The source length was clamped to m before the loop, so m is the real bound: the counter stays <= m. If another variable indexes the destination or counts down, link it to the counter with an equation.",
+  "answer": "i <= m && i + left == m"
+ },
+ "NN_P7_6": {
+  "name": "same-pattern example (P7_1) for P7_6",
+  "question": "#include <stdlib.h>\n#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  int *a = malloc(n * sizeof(int));\n  if (!a)\n    return 0;\n\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    a[i] = 0;\n  }\n  return 0;\n}",
+  "why": "The heap buffer was allocated for exactly n elements, so the counter must stay <= n (one past the last slot after the final step). If a second index or a count-down is involved, state the equation linking it to the counter. For a sentinel slot at a[n], the scan stops there, so the bound is n.",
+  "answer": "i <= n"
+ },
+ "NN_P7_7": {
+  "name": "same-pattern example (X3_4) for P7_7",
+  "question": "#define N 32\nunsigned nondet_uint(void);\n\nint main(void) {\n  short a[N];\n  short b[N];\n  short out[2 * N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n  unsigned k = 0;\n\n  for (i = 0; i < n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    out[k] = a[i];\n    k++;\n    out[k] = b[i];\n    k++;\n  }\n  return 0;\n}",
+  "why": "A second index moves at a different rate from the loop counter. State how the two relate (j <= i, k == i + j, k == 2 * i, i <= j + 1), then bound each one. Without that relation CBMC forgets the second index entirely.",
+  "answer": "i <= n && k == 2 * i"
+ },
+ "NN_P8_1": {
+  "name": "same-pattern example (P8_2) for P8_1",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char s[CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len < CAP);\n  s[len] = '\\0';\n\n  unsigned k = 0;\n\n  while (s[k] != '\\0')\n    /* LOOP INVARIANT HERE */\n  {\n    k++;\n  }\n  return 0;\n}",
+  "why": "The scan stops at a terminator that is guaranteed at a known position (s[len]) or at an explicit max. The index can never move past that position, so bound it by len or max, not by the loop test.",
+  "answer": "k <= len"
+ },
+ "NN_P8_2": {
+  "name": "same-pattern example (P8_3) for P8_2",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char s[CAP];\n  unsigned max = nondet_uint();\n  __CPROVER_assume(max < CAP);\n\n  unsigned i = 0;\n\n  while (s[i] != '\\0' && i < max)\n    /* LOOP INVARIANT HERE */\n  {\n    i++;\n  }\n  return 0;\n}",
+  "why": "The scan stops at a terminator that is guaranteed at a known position (s[len]) or at an explicit max. The index can never move past that position, so bound it by len or max, not by the loop test.",
+  "answer": "i <= max"
+ },
+ "NN_P8_3": {
+  "name": "same-pattern example (P8_4) for P8_3",
+  "question": "#include <stddef.h>\n#define CAP 32\nunsigned nondet_uint(void);\n\nint main(void) {\n  wchar_t s[CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len < CAP);\n  s[len] = L'\\0';\n\n  unsigned k = 0;\n\n  while (s[k] != L'\\0')\n    /* LOOP INVARIANT HERE */\n  {\n    k++;\n  }\n  return 0;\n}",
+  "why": "The scan stops at a terminator that is guaranteed at a known position (s[len]) or at an explicit max. The index can never move past that position, so bound it by len or max, not by the loop test.",
+  "answer": "k <= len"
+ },
+ "NN_P8_4": {
+  "name": "same-pattern example (P8_5) for P8_4",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char s[CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len < CAP);\n  s[len] = '\\0';\n\n  unsigned p = 0;\n  unsigned spaces = 0;\n\n  while (s[p] != '\\0')\n    /* LOOP INVARIANT HERE */\n  {\n    if (s[p] == ' ')\n      spaces++;\n    p++;\n  }\n  return 0;\n}",
+  "why": "The scan stops at a terminator that is guaranteed at a known position (s[len]) or at an explicit max. The index can never move past that position, so bound it by len or max, not by the loop test.",
+  "answer": "p <= len"
+ },
+ "NN_P8_5": {
+  "name": "same-pattern example (P8_7) for P8_5",
+  "question": "#define CAP 128\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned char line[CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len < CAP);\n  line[len] = '\\n';\n\n  unsigned k = 0;\n\n  while (line[k] != '\\n')\n    /* LOOP INVARIANT HERE */\n  {\n    k++;\n  }\n  return 0;\n}",
+  "why": "The scan stops at a terminator that is guaranteed at a known position (s[len]) or at an explicit max. The index can never move past that position, so bound it by len or max, not by the loop test.",
+  "answer": "k <= len"
+ },
+ "NN_P8_6": {
+  "name": "same-pattern example (P8_7) for P8_6",
+  "question": "#define CAP 128\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned char line[CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len < CAP);\n  line[len] = '\\n';\n\n  unsigned k = 0;\n\n  while (line[k] != '\\n')\n    /* LOOP INVARIANT HERE */\n  {\n    k++;\n  }\n  return 0;\n}",
+  "why": "The scan stops at a terminator that is guaranteed at a known position (s[len]) or at an explicit max. The index can never move past that position, so bound it by len or max, not by the loop test.",
+  "answer": "k <= len"
+ },
+ "NN_P8_7": {
+  "name": "same-pattern example (P8_1) for P8_7",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char s[CAP];\n  unsigned max = nondet_uint();\n  __CPROVER_assume(max <= CAP);\n\n  unsigned i = 0;\n\n  while (i != max && s[i] != '\\0')\n    /* LOOP INVARIANT HERE */\n  {\n    i++;\n  }\n  return 0;\n}",
+  "why": "The scan stops at a terminator that is guaranteed at a known position (s[len]) or at an explicit max. The index can never move past that position, so bound it by len or max, not by the loop test.",
+  "answer": "i <= max"
+ },
+ "NN_P9_1": {
+  "name": "same-pattern example (P9_2) for P9_1",
+  "question": "#define N 48\n#define TBL 10\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned codes[N];\n  int table[TBL];\n  int out[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    unsigned idx = codes[i];\n    if (idx >= TBL)\n      idx = TBL - 1;\n    out[i] = table[idx];\n  }\n  return 0;\n}",
+  "why": "The index taken from the data is checked inside the loop, so it needs no invariant. What needs bounding is the loop counter, because the loop test uses != (or a count-down) and does not bound it: counter <= n.",
+  "answer": "i <= n"
+ },
+ "NN_P9_2": {
+  "name": "same-pattern example (P9_3) for P9_2",
+  "question": "#define N 40\n#define CAP 20\nunsigned nondet_uint(void);\n\nint main(void) {\n  int keys[N];\n  char seen[CAP];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n  int idx;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    idx = keys[i];\n    if (idx >= 0 && idx < CAP)\n      seen[idx] = 1;\n  }\n  return 0;\n}",
+  "why": "The index taken from the data is checked inside the loop, so it needs no invariant. What needs bounding is the loop counter, because the loop test uses != (or a count-down) and does not bound it: counter <= n.",
+  "answer": "i <= n"
+ },
+ "NN_P9_3": {
+  "name": "same-pattern example (P9_5) for P9_3",
+  "question": "#define N 32\n#define OUT 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  int in[N];\n  int out[OUT];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n  int x;\n  unsigned j;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    x = in[i];\n    j = i * 3;\n    if (j < OUT)\n      out[j] = x;\n  }\n  return 0;\n}",
+  "why": "The index taken from the data is checked inside the loop, so it needs no invariant. What needs bounding is the loop counter, because the loop test uses != (or a count-down) and does not bound it: counter <= n.",
+  "answer": "i <= n"
+ },
+ "NN_P9_4": {
+  "name": "same-pattern example (P3_5) for P9_4",
+  "question": "#define DST_CAP 20\n#define SRC_CAP 80\nunsigned nondet_uint(void);\n\nint main(void) {\n  short dst[DST_CAP];\n  short src[SRC_CAP];\n  unsigned src_len = nondet_uint();\n  __CPROVER_assume(src_len <= SRC_CAP);\n\n  unsigned m = (src_len < DST_CAP) ? src_len : DST_CAP;\n  unsigned i = 0;\n  unsigned left = m;\n\n  while (left > 0)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n    i++;\n    left--;\n  }\n  return 0;\n}",
+  "why": "The source length was clamped to m before the loop, so m is the real bound: the counter stays <= m. If another variable indexes the destination or counts down, link it to the counter with an equation.",
+  "answer": "i <= m && i + left == m"
+ },
+ "NN_P9_5": {
+  "name": "same-pattern example (P9_6) for P9_5",
+  "question": "#define N 64\n#define CAP 16\nunsigned nondet_uint(void);\n\nint main(void) {\n  int in[N];\n  int out[CAP];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n  unsigned w = 0;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    if (in[i] > 0 && w < CAP) {\n      out[w] = in[i];\n      w++;\n    }\n  }\n  return 0;\n}",
+  "why": "The index taken from the data is checked inside the loop, so it needs no invariant. What needs bounding is the loop counter, because the loop test uses != (or a count-down) and does not bound it: counter <= n.",
+  "answer": "i <= n"
+ },
+ "NN_P9_6": {
+  "name": "same-pattern example (P9_7) for P9_6",
+  "question": "#define N 64\n#define BUCKETS 8\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned keys[N];\n  unsigned cnt[BUCKETS];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    cnt[keys[i] & (BUCKETS - 1)]++;\n  }\n  return 0;\n}",
+  "why": "The index taken from the data is checked inside the loop, so it needs no invariant. What needs bounding is the loop counter, because the loop test uses != (or a count-down) and does not bound it: counter <= n.",
+  "answer": "i <= n"
+ },
+ "NN_P9_7": {
+  "name": "same-pattern example (P9_1) for P9_7",
+  "question": "#define N 64\n#define BINS 16\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned data[N];\n  unsigned hist[BINS];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n  unsigned v;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    v = data[i];\n    if (v < BINS)\n      hist[v]++;\n  }\n  return 0;\n}",
+  "why": "The index taken from the data is checked inside the loop, so it needs no invariant. What needs bounding is the loop counter, because the loop test uses != (or a count-down) and does not bound it: counter <= n.",
+  "answer": "i <= n"
+ },
+ "NN_X1_1": {
+  "name": "same-pattern example (X1_2) for X1_1",
+  "question": "#define N 60\nunsigned nondet_uint(void);\n\nint main(void) {\n  char dst[N];\n  char src[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n\n  for (i = 0; i + 3 <= n; i += 3)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n    dst[i + 1] = src[i + 1];\n    dst[i + 2] = src[i + 2];\n  }\n  return 0;\n}",
+  "why": "The loop steps by more than 1, and its test (i + k <= n) is false at exit, so do not copy it. Bound the counter itself (i <= n). If a second index moves in lockstep, or the step must stay aligned, state that equation (j * S == i, i % 2 == 0).",
+  "answer": "i <= n"
+ },
+ "NN_X1_2": {
+  "name": "same-pattern example (X1_5) for X1_2",
+  "question": "#define N 80\nunsigned nondet_uint(void);\n\nint main(void) {\n  short a[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n\n  for (i = 0; i + 8 <= n; i += 8)\n    /* LOOP INVARIANT HERE */\n  {\n    a[i] = 0;\n    a[i + 1] = 0;\n    a[i + 2] = 0;\n    a[i + 3] = 0;\n    a[i + 4] = 0;\n    a[i + 5] = 0;\n    a[i + 6] = 0;\n    a[i + 7] = 0;\n  }\n  return 0;\n}",
+  "why": "The loop steps by more than 1, and its test (i + k <= n) is false at exit, so do not copy it. Bound the counter itself (i <= n). If a second index moves in lockstep, or the step must stay aligned, state that equation (j * S == i, i % 2 == 0).",
+  "answer": "i <= n"
+ },
+ "NN_X1_3": {
+  "name": "same-pattern example (X1_4) for X1_3",
+  "question": "#define S 3\n#define BCAP 16\n#define N 48\nunsigned nondet_uint(void);\n\nint main(void) {\n  int a[N];\n  int b[BCAP];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n  unsigned j = 0;\n\n  for (i = 0; i < n; i += S)\n    /* LOOP INVARIANT HERE */\n  {\n    b[j] = a[i];\n    j++;\n  }\n  return 0;\n}",
+  "why": "The loop steps by more than 1, and its test (i + k <= n) is false at exit, so do not copy it. Bound the counter itself (i <= n). If a second index moves in lockstep, or the step must stay aligned, state that equation (j * S == i, i % 2 == 0).",
+  "answer": "j <= BCAP && i == S * j"
+ },
+ "NN_X1_4": {
+  "name": "same-pattern example (X1_6) for X1_4",
+  "question": "#define PIX 32\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned char rgb[3 * PIX];\n  unsigned char gray[PIX];\n  unsigned npix = nondet_uint();\n  __CPROVER_assume(npix <= PIX);\n\n  unsigned p;\n  unsigned o = 0;\n\n  for (p = 0; p < npix; p++)\n    /* LOOP INVARIANT HERE */\n  {\n    gray[p] = rgb[o];\n    o += 3;\n  }\n  return 0;\n}",
+  "why": "The loop steps by more than 1, and its test (i + k <= n) is false at exit, so do not copy it. Bound the counter itself (i <= n). If a second index moves in lockstep, or the step must stay aligned, state that equation (j * S == i, i % 2 == 0).",
+  "answer": "p <= npix && o == 3 * p"
+ },
+ "NN_X1_5": {
+  "name": "same-pattern example (X1_7) for X1_5",
+  "question": "#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  int a[N];\n  unsigned n = nondet_uint();\n  unsigned step = nondet_uint();\n  __CPROVER_assume(n <= N);\n  __CPROVER_assume(step >= 1 && step <= 8);\n\n  unsigned i;\n\n  for (i = 0; i + step <= n; i += step)\n    /* LOOP INVARIANT HERE */\n  {\n    a[i] = 0;\n    a[i + step - 1] = 1;\n  }\n  return 0;\n}",
+  "why": "The loop steps by more than 1, and its test (i + k <= n) is false at exit, so do not copy it. Bound the counter itself (i <= n). If a second index moves in lockstep, or the step must stay aligned, state that equation (j * S == i, i % 2 == 0).",
+  "answer": "i <= n"
+ },
+ "NN_X1_6": {
+  "name": "same-pattern example (X1_4) for X1_6",
+  "question": "#define S 3\n#define BCAP 16\n#define N 48\nunsigned nondet_uint(void);\n\nint main(void) {\n  int a[N];\n  int b[BCAP];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n  unsigned j = 0;\n\n  for (i = 0; i < n; i += S)\n    /* LOOP INVARIANT HERE */\n  {\n    b[j] = a[i];\n    j++;\n  }\n  return 0;\n}",
+  "why": "The loop steps by more than 1, and its test (i + k <= n) is false at exit, so do not copy it. Bound the counter itself (i <= n). If a second index moves in lockstep, or the step must stay aligned, state that equation (j * S == i, i % 2 == 0).",
+  "answer": "j <= BCAP && i == S * j"
+ },
+ "NN_X1_7": {
+  "name": "same-pattern example (X1_1) for X1_7",
+  "question": "#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  int a[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n\n  for (i = 0; i + 2 <= n; i += 2)\n    /* LOOP INVARIANT HERE */\n  {\n    a[i] = 0;\n    a[i + 1] = 0;\n  }\n  return 0;\n}",
+  "why": "The loop steps by more than 1, and its test (i + k <= n) is false at exit, so do not copy it. Bound the counter itself (i <= n). If a second index moves in lockstep, or the step must stay aligned, state that equation (j * S == i, i % 2 == 0).",
+  "answer": "i <= n"
+ },
+ "NN_X2_1": {
+  "name": "same-pattern example (P1_2) for X2_1",
+  "question": "#define CAP 48\nunsigned nondet_uint(void);\n\nint main(void) {\n  char dst[CAP];\n  char src[CAP];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= CAP);\n\n  unsigned i = 0;\n  unsigned rem = n;\n\n  while (rem > 0)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[i] = src[i];\n    i++;\n    rem--;\n  }\n  return 0;\n}",
+  "why": "The loop test (i != n, or a count that runs down) does not bound the index by itself, so state the bound: the counter stays between 0 and n, and n still holds after the last step (use <=, not <). If a second variable is used as an index or counts down, state the exact equation linking it to the counter.",
+  "answer": "i <= n && i + rem == n"
+ },
+ "NN_X2_2": {
+  "name": "same-pattern example (X2_5) for X2_2",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char in[CAP];\n  char out[CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= CAP);\n\n  unsigned k = len;\n\n  while (k > 0)\n    /* LOOP INVARIANT HERE */\n  {\n    out[len - k] = in[k - 1];\n    k--;\n  }\n  return 0;\n}",
+  "why": "The loop counts down, so the index starts at n and decreases. Bound it from above (i <= n; or i < n when it starts at n - 1). If a second index counts up at the same time, state that the two add up to n. For a pointer moving back, keep it in the same object with offset between 0 and n.",
+  "answer": "k <= len"
+ },
+ "NN_X2_3": {
+  "name": "same-pattern example (X2_6) for X2_3",
+  "question": "#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned a[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n >= 1 && n <= N);\n\n  unsigned i;\n\n  for (i = n - 1; i > 0; i--)\n    /* LOOP INVARIANT HERE */\n  {\n    a[i - 1] += a[i];\n  }\n  return 0;\n}",
+  "why": "The loop counts down, so the index starts at n and decreases. Bound it from above (i <= n; or i < n when it starts at n - 1). If a second index counts up at the same time, state that the two add up to n. For a pointer moving back, keep it in the same object with offset between 0 and n.",
+  "answer": "i < n"
+ },
+ "NN_X2_4": {
+  "name": "same-pattern example (X6_4) for X2_4",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char s[CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len < CAP);\n  s[len] = '\\0';\n\n  const char *p = s;\n\n  while (*p != '\\0')\n    /* LOOP INVARIANT HERE */\n  {\n    p++;\n  }\n  return 0;\n}",
+  "why": "A moving pointer must stay inside its object (__CPROVER_same_object) with its offset (__CPROVER_POINTER_OFFSET, in bytes) between 0 and the end. When elements are larger than 1 byte, also keep the offset a multiple of the element size. Use pointer equality, not < or >, and link any second pointer or counter to the first.",
+  "answer": "__CPROVER_same_object(p, s) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= len"
+ },
+ "NN_X2_5": {
+  "name": "same-pattern example (X2_2) for X2_5",
+  "question": "#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  long a[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n\n  for (i = n; i > 0; i--)\n    /* LOOP INVARIANT HERE */\n  {\n    a[i - 1] = 0;\n  }\n  return 0;\n}",
+  "why": "The loop counts down, so the index starts at n and decreases. Bound it from above (i <= n; or i < n when it starts at n - 1). If a second index counts up at the same time, state that the two add up to n. For a pointer moving back, keep it in the same object with offset between 0 and n.",
+  "answer": "i <= n"
+ },
+ "NN_X2_6": {
+  "name": "same-pattern example (X2_3) for X2_6",
+  "question": "#define N 64\nunsigned nondet_uint(void);\nint nondet_int(void);\n\nint main(void) {\n  int a[N];\n  int n = nondet_int();\n  __CPROVER_assume(n >= 0 && n <= N);\n\n  int i;\n\n  for (i = n - 1; i >= 0; i--)\n    /* LOOP INVARIANT HERE */\n  {\n    a[i] = 0;\n  }\n  return 0;\n}",
+  "why": "The loop counts down, so the index starts at n and decreases. Bound it from above (i <= n; or i < n when it starts at n - 1). If a second index counts up at the same time, state that the two add up to n. For a pointer moving back, keep it in the same object with offset between 0 and n.",
+  "answer": "i < n"
+ },
+ "NN_X2_7": {
+  "name": "same-pattern example (X2_5) for X2_7",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char in[CAP];\n  char out[CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= CAP);\n\n  unsigned k = len;\n\n  while (k > 0)\n    /* LOOP INVARIANT HERE */\n  {\n    out[len - k] = in[k - 1];\n    k--;\n  }\n  return 0;\n}",
+  "why": "The loop counts down, so the index starts at n and decreases. Bound it from above (i <= n; or i < n when it starts at n - 1). If a second index counts up at the same time, state that the two add up to n. For a pointer moving back, keep it in the same object with offset between 0 and n.",
+  "answer": "k <= len"
+ },
+ "NN_X3_1": {
+  "name": "same-pattern example (X3_6) for X3_1",
+  "question": "#define CAP 32\nunsigned nondet_uint(void);\n\nint main(void) {\n  char src[CAP];\n  char dst[2 * CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len <= CAP);\n\n  unsigned r;\n  unsigned w = 0;\n\n  for (r = 0; r < len; r++)\n    /* LOOP INVARIANT HERE */\n  {\n    if (src[r] == '\"') {\n      dst[w] = '\\\\';\n      w++;\n    }\n    dst[w] = src[r];\n    w++;\n  }\n  return 0;\n}",
+  "why": "A second index moves at a different rate from the loop counter. State how the two relate (j <= i, k == i + j, k == 2 * i, i <= j + 1), then bound each one. Without that relation CBMC forgets the second index entirely.",
+  "answer": "r <= len && w <= 2 * r"
+ },
+ "NN_X3_2": {
+  "name": "same-pattern example (X3_5) for X3_2",
+  "question": "#define N 48\nunsigned nondet_uint(void);\n\nint main(void) {\n  int in[N];\n  int even[N];\n  int odd[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i;\n  unsigned e = 0;\n  unsigned o = 0;\n\n  for (i = 0; i < n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    if (in[i] % 2 == 0) {\n      even[e] = in[i];\n      e++;\n    } else {\n      odd[o] = in[i];\n      o++;\n    }\n  }\n  return 0;\n}",
+  "why": "A second index moves at a different rate from the loop counter. State how the two relate (j <= i, k == i + j, k == 2 * i, i <= j + 1), then bound each one. Without that relation CBMC forgets the second index entirely.",
+  "answer": "i <= n && e <= i && o <= i && e + o == i"
+ },
+ "NN_X3_3": {
+  "name": "same-pattern example (X3_7) for X3_3",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char s[CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len >= 1 && len <= CAP);\n\n  unsigned lo = 0;\n  unsigned hi = len - 1;\n  int ok = 1;\n\n  while (lo < hi)\n    /* LOOP INVARIANT HERE */\n  {\n    if (s[lo] != s[hi])\n      ok = 0;\n    lo++;\n    hi--;\n  }\n  return 0;\n}",
+  "why": "A second index moves at a different rate from the loop counter. State how the two relate (j <= i, k == i + j, k == 2 * i, i <= j + 1), then bound each one. Without that relation CBMC forgets the second index entirely.",
+  "answer": "hi < len && lo <= hi + 1"
+ },
+ "NN_X3_4": {
+  "name": "same-pattern example (P7_7) for X3_4",
+  "question": "#include <stdlib.h>\n#define N 32\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned *old = malloc(n * sizeof(unsigned));\n  unsigned *nw = malloc(2 * n * sizeof(unsigned));\n  if (!old || !nw)\n    return 0;\n\n  unsigned i;\n  unsigned k = 0;\n\n  for (i = 0; i < n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    nw[k] = old[i];\n    k++;\n    nw[k] = old[i];\n    k++;\n  }\n  return 0;\n}",
+  "why": "The heap buffer was allocated for exactly n elements, so the counter must stay <= n (one past the last slot after the final step). If a second index or a count-down is involved, state the equation linking it to the counter. For a sentinel slot at a[n], the scan stops there, so the bound is n.",
+  "answer": "i <= n && k == 2 * i"
+ },
+ "NN_X3_5": {
+  "name": "same-pattern example (X3_2) for X3_5",
+  "question": "#define NA 16\n#define NB 16\nunsigned nondet_uint(void);\n\nint main(void) {\n  int a[NA];\n  int b[NB];\n  int out[NA + NB];\n  unsigned na = nondet_uint();\n  unsigned nb = nondet_uint();\n  __CPROVER_assume(na <= NA);\n  __CPROVER_assume(nb <= NB);\n\n  unsigned i = 0;\n  unsigned j = 0;\n  unsigned k = 0;\n\n  while (i < na && j < nb)\n    /* LOOP INVARIANT HERE */\n  {\n    if (a[i] <= b[j]) {\n      out[k] = a[i];\n      i++;\n    } else {\n      out[k] = b[j];\n      j++;\n    }\n    k++;\n  }\n  return 0;\n}",
+  "why": "A second index moves at a different rate from the loop counter. State how the two relate (j <= i, k == i + j, k == 2 * i, i <= j + 1), then bound each one. Without that relation CBMC forgets the second index entirely.",
+  "answer": "i <= na && j <= nb && k == i + j"
+ },
+ "NN_X3_6": {
+  "name": "same-pattern example (X3_7) for X3_6",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char s[CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len >= 1 && len <= CAP);\n\n  unsigned lo = 0;\n  unsigned hi = len - 1;\n  int ok = 1;\n\n  while (lo < hi)\n    /* LOOP INVARIANT HERE */\n  {\n    if (s[lo] != s[hi])\n      ok = 0;\n    lo++;\n    hi--;\n  }\n  return 0;\n}",
+  "why": "A second index moves at a different rate from the loop counter. State how the two relate (j <= i, k == i + j, k == 2 * i, i <= j + 1), then bound each one. Without that relation CBMC forgets the second index entirely.",
+  "answer": "hi < len && lo <= hi + 1"
+ },
+ "NN_X3_7": {
+  "name": "same-pattern example (X3_3) for X3_7",
+  "question": "#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  int a[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  unsigned i = 0;\n  unsigned j = n;\n\n  while (i < j)\n    /* LOOP INVARIANT HERE */\n  {\n    j--;\n    int t = a[i];\n    a[i] = a[j];\n    a[j] = t;\n    i++;\n  }\n  return 0;\n}",
+  "why": "A second index moves at a different rate from the loop counter. State how the two relate (j <= i, k == i + j, k == 2 * i, i <= j + 1), then bound each one. Without that relation CBMC forgets the second index entirely.",
+  "answer": "i <= j + 1 && j <= n"
+ },
+ "NN_X4_1": {
+  "name": "same-pattern example (X4_7) for X4_1",
+  "question": "#define ROWS 12\n#define COLS 5\nunsigned nondet_uint(void);\n\nint main(void) {\n  long m[ROWS * COLS];\n  unsigned rows = nondet_uint();\n  unsigned col = nondet_uint();\n  __CPROVER_assume(rows <= ROWS);\n  __CPROVER_assume(col < COLS);\n\n  unsigned r = rows;\n\n  while (r > 0)\n    /* LOOP INVARIANT HERE */\n  {\n    r--;\n    m[r * COLS + col] = 0;\n  }\n  return 0;\n}",
+  "why": "The array is 2D stored flat, so the index is row * COLS + col or a running offset. Bound the row counter, and state the exact equation for any running index or row/column pair (r * COLS + c == k, d == i * (DIM + 1), row == m + r * COLS).",
+  "answer": "r <= rows"
+ },
+ "NN_X4_2": {
+  "name": "same-pattern example (X4_3) for X4_2",
+  "question": "#define DIM 8\nunsigned nondet_uint(void);\n\nint main(void) {\n  double m[DIM * DIM];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= DIM);\n\n  unsigned i;\n  unsigned d = 0;\n\n  for (i = 0; i < n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    m[d] = 1.0;\n    d += DIM + 1;\n  }\n  return 0;\n}",
+  "why": "The array is 2D stored flat, so the index is row * COLS + col or a running offset. Bound the row counter, and state the exact equation for any running index or row/column pair (r * COLS + c == k, d == i * (DIM + 1), row == m + r * COLS).",
+  "answer": "i <= n && d == i * (DIM + 1)"
+ },
+ "NN_X4_3": {
+  "name": "same-pattern example (X4_2) for X4_3",
+  "question": "#define ROWS 8\n#define COLS 8\nunsigned nondet_uint(void);\n\nint main(void) {\n  int m[ROWS * COLS];\n  unsigned rows = nondet_uint();\n  unsigned col = nondet_uint();\n  __CPROVER_assume(rows <= ROWS);\n  __CPROVER_assume(col < COLS);\n\n  int *row = m;\n  unsigned r;\n\n  for (r = 0; r < rows; r++)\n    /* LOOP INVARIANT HERE */\n  {\n    row[col] = 1;\n    row += COLS;\n  }\n  return 0;\n}",
+  "why": "The array is 2D stored flat, so the index is row * COLS + col or a running offset. Bound the row counter, and state the exact equation for any running index or row/column pair (r * COLS + c == k, d == i * (DIM + 1), row == m + r * COLS).",
+  "answer": "r <= rows && row == m + r * COLS"
+ },
+ "NN_X4_4": {
+  "name": "same-pattern example (X4_5) for X4_4",
+  "question": "#define R 4\n#define C 6\nunsigned nondet_uint(void);\n\nint main(void) {\n  int src[R * C];\n  int dst[C * R];\n  unsigned rows = nondet_uint();\n  __CPROVER_assume(rows <= R);\n\n  unsigned total = rows * C;\n  unsigned r = 0;\n  unsigned c = 0;\n  unsigned k;\n\n  for (k = 0; k < total; k++)\n    /* LOOP INVARIANT HERE */\n  {\n    dst[c * R + r] = src[k];\n    c++;\n    if (c == C) {\n      c = 0;\n      r++;\n    }\n  }\n  return 0;\n}",
+  "why": "The array is 2D stored flat, so the index is row * COLS + col or a running offset. Bound the row counter, and state the exact equation for any running index or row/column pair (r * COLS + c == k, d == i * (DIM + 1), row == m + r * COLS).",
+  "answer": "k <= total && c < C && r <= rows && r * C + c == k"
+ },
+ "NN_X4_5": {
+  "name": "same-pattern example (X4_4) for X4_5",
+  "question": "#define ROWS 6\n#define COLS 10\nunsigned nondet_uint(void);\n\nint main(void) {\n  short img[ROWS * COLS];\n  unsigned rows = nondet_uint();\n  __CPROVER_assume(rows <= ROWS);\n\n  unsigned total = rows * COLS;\n  unsigned r = 0;\n  unsigned c = 0;\n  unsigned k;\n\n  for (k = 0; k < total; k++)\n    /* LOOP INVARIANT HERE */\n  {\n    img[r * COLS + c] = 0;\n    c++;\n    if (c == COLS) {\n      c = 0;\n      r++;\n    }\n  }\n  return 0;\n}",
+  "why": "The array is 2D stored flat, so the index is row * COLS + col or a running offset. Bound the row counter, and state the exact equation for any running index or row/column pair (r * COLS + c == k, d == i * (DIM + 1), row == m + r * COLS).",
+  "answer": "k <= total && c < COLS && r * COLS + c == k"
+ },
+ "NN_X4_6": {
+  "name": "same-pattern example (X4_1) for X4_6",
+  "question": "#define ROWS 8\n#define COLS 8\nunsigned nondet_uint(void);\n\nint main(void) {\n  int m[ROWS * COLS];\n  unsigned rows = nondet_uint();\n  unsigned col = nondet_uint();\n  __CPROVER_assume(rows <= ROWS);\n  __CPROVER_assume(col < COLS);\n\n  unsigned r;\n\n  for (r = 0; r != rows; r++)\n    /* LOOP INVARIANT HERE */\n  {\n    m[r * COLS + col] = 0;\n  }\n  return 0;\n}",
+  "why": "The array is 2D stored flat, so the index is row * COLS + col or a running offset. Bound the row counter, and state the exact equation for any running index or row/column pair (r * COLS + c == k, d == i * (DIM + 1), row == m + r * COLS).",
+  "answer": "r <= rows"
+ },
+ "NN_X4_7": {
+  "name": "same-pattern example (X4_1) for X4_7",
+  "question": "#define ROWS 8\n#define COLS 8\nunsigned nondet_uint(void);\n\nint main(void) {\n  int m[ROWS * COLS];\n  unsigned rows = nondet_uint();\n  unsigned col = nondet_uint();\n  __CPROVER_assume(rows <= ROWS);\n  __CPROVER_assume(col < COLS);\n\n  unsigned r;\n\n  for (r = 0; r != rows; r++)\n    /* LOOP INVARIANT HERE */\n  {\n    m[r * COLS + col] = 0;\n  }\n  return 0;\n}",
+  "why": "The array is 2D stored flat, so the index is row * COLS + col or a running offset. Bound the row counter, and state the exact equation for any running index or row/column pair (r * COLS + c == k, d == i * (DIM + 1), row == m + r * COLS).",
+  "answer": "r <= rows"
+ },
+ "NN_X5_1": {
+  "name": "same-pattern example (X5_6) for X5_1",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char s[CAP];\n  unsigned len = nondet_uint();\n  __CPROVER_assume(len < CAP);\n  char c = ':';\n  s[len] = '\\0';\n\n  unsigned i = 0;\n\n  while (s[i] != c && s[i] != '\\0')\n    /* LOOP INVARIANT HERE */\n  {\n    i++;\n  }\n  return 0;\n}",
+  "why": "The loop can stop early (break, or a match), but the invariant must hold on every normal step. Bound the index by where the scan must stop: n for a counted search, or the position of the stored key or terminator.",
+  "answer": "i <= len"
+ },
+ "NN_X5_2": {
+  "name": "same-pattern example (X5_3) for X5_2",
+  "question": "#define N 64\nunsigned nondet_uint(void);\nint nondet_int(void);\n\nint main(void) {\n  int a[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n  int key = nondet_int();\n\n  unsigned i = n;\n\n  while (i > 0)\n    /* LOOP INVARIANT HERE */\n  {\n    if (a[i - 1] == key)\n      break;\n    i--;\n  }\n  return 0;\n}",
+  "why": "The loop can stop early (break, or a match), but the invariant must hold on every normal step. Bound the index by where the scan must stop: n for a counted search, or the position of the stored key or terminator.",
+  "answer": "i <= n"
+ },
+ "NN_X5_3": {
+  "name": "same-pattern example (X5_2) for X5_3",
+  "question": "#define N 64\nunsigned nondet_uint(void);\nint nondet_int(void);\n\nint main(void) {\n  int a[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n  int key = nondet_int();\n\n  unsigned i = 0;\n\n  while (i != n)\n    /* LOOP INVARIANT HERE */\n  {\n    if (a[i] == key)\n      break;\n    i++;\n  }\n  return 0;\n}",
+  "why": "The loop can stop early (break, or a match), but the invariant must hold on every normal step. Bound the index by where the scan must stop: n for a counted search, or the position of the stored key or terminator.",
+  "answer": "i <= n"
+ },
+ "NN_X5_4": {
+  "name": "same-pattern example (X5_7) for X5_4",
+  "question": "#define N 40\nunsigned nondet_uint(void);\n\nint main(void) {\n  double v[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n  double limit = 100.0;\n\n  unsigned pos = N;\n  unsigned i;\n\n  for (i = 0; i != n; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    if (v[i] > limit) {\n      pos = i;\n      break;\n    }\n  }\n  return 0;\n}",
+  "why": "The loop can stop early (break, or a match), but the invariant must hold on every normal step. Bound the index by where the scan must stop: n for a counted search, or the position of the stored key or terminator.",
+  "answer": "i <= n"
+ },
+ "NN_X5_5": {
+  "name": "same-pattern example (X2_4) for X5_5",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char buf[CAP];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= CAP);\n\n  char *p = buf + n;\n\n  while (p != buf)\n    /* LOOP INVARIANT HERE */\n  {\n    p--;\n    *p = 0;\n  }\n  return 0;\n}",
+  "why": "The loop counts down, so the index starts at n and decreases. Bound it from above (i <= n; or i < n when it starts at n - 1). If a second index counts up at the same time, state that the two add up to n. For a pointer moving back, keep it in the same object with offset between 0 and n.",
+  "answer": "__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n"
+ },
+ "NN_X5_6": {
+  "name": "same-pattern example (X5_1) for X5_6",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\nint nondet_int(void);\n\nint main(void) {\n  int a[CAP];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n < CAP);\n  int key = nondet_int();\n  a[n] = key;\n\n  unsigned i = 0;\n\n  while (a[i] != key)\n    /* LOOP INVARIANT HERE */\n  {\n    i++;\n  }\n  return 0;\n}",
+  "why": "The loop can stop early (break, or a match), but the invariant must hold on every normal step. Bound the index by where the scan must stop: n for a counted search, or the position of the stored key or terminator.",
+  "answer": "i <= n"
+ },
+ "NN_X5_7": {
+  "name": "same-pattern example (X5_4) for X5_7",
+  "question": "#define N 48\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned keys[N];\n  int vals[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n  unsigned want = nondet_uint();\n\n  int found = 0;\n  int val = 0;\n  unsigned i;\n\n  for (i = 0; i != n && !found; i++)\n    /* LOOP INVARIANT HERE */\n  {\n    if (keys[i] == want) {\n      found = 1;\n      val = vals[i];\n    }\n  }\n  return 0;\n}",
+  "why": "The loop can stop early (break, or a match), but the invariant must hold on every normal step. Bound the index by where the scan must stop: n for a counted search, or the position of the stored key or terminator.",
+  "answer": "i <= n"
+ },
+ "NN_X6_1": {
+  "name": "same-pattern example (X6_5) for X6_1",
+  "question": "#define N 32\nunsigned nondet_uint(void);\n\nstruct item {\n  int x;\n  int y;\n};\n\nint main(void) {\n  struct item items[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  struct item *it = items;\n\n  while (it != items + n)\n    /* LOOP INVARIANT HERE */\n  {\n    *it = (struct item){ 0, 1 };\n    it++;\n  }\n  return 0;\n}",
+  "why": "A moving pointer must stay inside its object (__CPROVER_same_object) with its offset (__CPROVER_POINTER_OFFSET, in bytes) between 0 and the end. When elements are larger than 1 byte, also keep the offset a multiple of the element size. Use pointer equality, not < or >, and link any second pointer or counter to the first.",
+  "answer": "__CPROVER_same_object(it, items) && __CPROVER_POINTER_OFFSET(it) >= 0 && __CPROVER_POINTER_OFFSET(it) <= n * sizeof(struct item) && __CPROVER_POINTER_OFFSET(it) % sizeof(struct item) == 0"
+ },
+ "NN_X6_2": {
+  "name": "same-pattern example (X6_3) for X6_2",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned char buf[CAP];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= CAP);\n\n  unsigned char *p = buf;\n  unsigned left = n;\n\n  while (left > 0)\n    /* LOOP INVARIANT HERE */\n  {\n    *p = 0;\n    p++;\n    left--;\n  }\n  return 0;\n}",
+  "why": "A moving pointer must stay inside its object (__CPROVER_same_object) with its offset (__CPROVER_POINTER_OFFSET, in bytes) between 0 and the end. When elements are larger than 1 byte, also keep the offset a multiple of the element size. Use pointer equality, not < or >, and link any second pointer or counter to the first.",
+  "answer": "__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n && __CPROVER_POINTER_OFFSET(p) + left == n"
+ },
+ "NN_X6_3": {
+  "name": "same-pattern example (X6_5) for X6_3",
+  "question": "#define N 32\nunsigned nondet_uint(void);\n\nstruct item {\n  int x;\n  int y;\n};\n\nint main(void) {\n  struct item items[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  struct item *it = items;\n\n  while (it != items + n)\n    /* LOOP INVARIANT HERE */\n  {\n    *it = (struct item){ 0, 1 };\n    it++;\n  }\n  return 0;\n}",
+  "why": "A moving pointer must stay inside its object (__CPROVER_same_object) with its offset (__CPROVER_POINTER_OFFSET, in bytes) between 0 and the end. When elements are larger than 1 byte, also keep the offset a multiple of the element size. Use pointer equality, not < or >, and link any second pointer or counter to the first.",
+  "answer": "__CPROVER_same_object(it, items) && __CPROVER_POINTER_OFFSET(it) >= 0 && __CPROVER_POINTER_OFFSET(it) <= n * sizeof(struct item) && __CPROVER_POINTER_OFFSET(it) % sizeof(struct item) == 0"
+ },
+ "NN_X6_4": {
+  "name": "same-pattern example (X2_4) for X6_4",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  char buf[CAP];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= CAP);\n\n  char *p = buf + n;\n\n  while (p != buf)\n    /* LOOP INVARIANT HERE */\n  {\n    p--;\n    *p = 0;\n  }\n  return 0;\n}",
+  "why": "The loop counts down, so the index starts at n and decreases. Bound it from above (i <= n; or i < n when it starts at n - 1). If a second index counts up at the same time, state that the two add up to n. For a pointer moving back, keep it in the same object with offset between 0 and n.",
+  "answer": "__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n"
+ },
+ "NN_X6_5": {
+  "name": "same-pattern example (X6_1) for X6_5",
+  "question": "#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  int a[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  int *p = a;\n\n  while (p != a + n)\n    /* LOOP INVARIANT HERE */\n  {\n    *p = 7;\n    p++;\n  }\n  return 0;\n}",
+  "why": "A moving pointer must stay inside its object (__CPROVER_same_object) with its offset (__CPROVER_POINTER_OFFSET, in bytes) between 0 and the end. When elements are larger than 1 byte, also keep the offset a multiple of the element size. Use pointer equality, not < or >, and link any second pointer or counter to the first.",
+  "answer": "__CPROVER_same_object(p, a) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n * sizeof(int) && __CPROVER_POINTER_OFFSET(p) % sizeof(int) == 0"
+ },
+ "NN_X6_6": {
+  "name": "same-pattern example (X6_1) for X6_6",
+  "question": "#define N 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  int a[N];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= N);\n\n  int *p = a;\n\n  while (p != a + n)\n    /* LOOP INVARIANT HERE */\n  {\n    *p = 7;\n    p++;\n  }\n  return 0;\n}",
+  "why": "A moving pointer must stay inside its object (__CPROVER_same_object) with its offset (__CPROVER_POINTER_OFFSET, in bytes) between 0 and the end. When elements are larger than 1 byte, also keep the offset a multiple of the element size. Use pointer equality, not < or >, and link any second pointer or counter to the first.",
+  "answer": "__CPROVER_same_object(p, a) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n * sizeof(int) && __CPROVER_POINTER_OFFSET(p) % sizeof(int) == 0"
+ },
+ "NN_X6_7": {
+  "name": "same-pattern example (X6_3) for X6_7",
+  "question": "#define CAP 64\nunsigned nondet_uint(void);\n\nint main(void) {\n  unsigned char buf[CAP];\n  unsigned n = nondet_uint();\n  __CPROVER_assume(n <= CAP);\n\n  unsigned char *p = buf;\n  unsigned left = n;\n\n  while (left > 0)\n    /* LOOP INVARIANT HERE */\n  {\n    *p = 0;\n    p++;\n    left--;\n  }\n  return 0;\n}",
+  "why": "A moving pointer must stay inside its object (__CPROVER_same_object) with its offset (__CPROVER_POINTER_OFFSET, in bytes) between 0 and the end. When elements are larger than 1 byte, also keep the offset a multiple of the element size. Use pointer equality, not < or >, and link any second pointer or counter to the first.",
+  "answer": "__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n && __CPROVER_POINTER_OFFSET(p) + left == n"
+ }
+}

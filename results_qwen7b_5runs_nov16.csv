@@ -1,0 +1,51 @@
+model,case,difficulty,condition,run,status,invariant,latency_s,completion_tokens,detail
+qwen7b,c05,medium,none,1,FAIL,i <= n - 4,3.8,131,[main.7] file t.c line 12 Check that loop invariant is preserved: FAILURE
+qwen7b,c05,medium,none,2,FAIL,i + 4 <= n && i < N,3.9,134,[main.7] file t.c line 12 Check that loop invariant is preserved: FAILURE
+qwen7b,c05,medium,none,3,FAIL,i + 3 < n,3.9,137,[main.7] file t.c line 12 Check that loop invariant is preserved: FAILURE | [main.array_bounds.9] file t.c line 15 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.10] file t.c line 15 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,c05,medium,none,4,FAIL,i + 4 <= n && i < N,3.5,124,[main.7] file t.c line 12 Check that loop invariant is preserved: FAILURE
+qwen7b,c05,medium,none,5,FAIL,i < n && i + 4 <= n,4.5,160,[main.7] file t.c line 12 Check that loop invariant is preserved: FAILURE
+qwen7b,c05,medium,example,1,FAIL,i + 4 <= n,2.4,84,[main.7] file t.c line 12 Check that loop invariant is preserved: FAILURE | [main.array_bounds.9] file t.c line 15 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.10] file t.c line 15 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,c05,medium,example,2,FAIL,i + 4 <= n,2.4,84,[main.7] file t.c line 12 Check that loop invariant is preserved: FAILURE | [main.array_bounds.9] file t.c line 15 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.10] file t.c line 15 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,c05,medium,example,3,FAIL,i + 4 <= n,1.2,41,[main.7] file t.c line 12 Check that loop invariant is preserved: FAILURE | [main.array_bounds.9] file t.c line 15 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.10] file t.c line 15 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,c05,medium,example,4,FAIL,i + 4 <= n,2.2,77,[main.7] file t.c line 12 Check that loop invariant is preserved: FAILURE | [main.array_bounds.9] file t.c line 15 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.10] file t.c line 15 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,c05,medium,example,5,FAIL,i + 4 <= n,1.2,41,[main.7] file t.c line 12 Check that loop invariant is preserved: FAILURE | [main.array_bounds.9] file t.c line 15 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.10] file t.c line 15 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,c06,medium-hard,none,1,FAIL,j <= N && i <= n,4.8,170,[main.4] file t.c line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] file t.c line 17 array 'dst' upper bound in dst[(signed long int)j]: FAILURE | [main.assigns.6] file t.c line 17 Check that dst[(signed long int)j] is assignable: FAILURE
+qwen7b,c06,medium-hard,none,2,FAIL,j <= N,1.9,67,[main.4] file t.c line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] file t.c line 17 array 'dst' upper bound in dst[(signed long int)j]: FAILURE | [main.assigns.6] file t.c line 17 Check that dst[(signed long int)j] is assignable: FAILURE
+qwen7b,c06,medium-hard,none,3,PASS,j <= i && j <= N,3.1,112,
+qwen7b,c06,medium-hard,none,4,FAIL,i <= n && j <= N,6.2,224,[main.4] file t.c line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] file t.c line 17 array 'dst' upper bound in dst[(signed long int)j]: FAILURE | [main.assigns.6] file t.c line 17 Check that dst[(signed long int)j] is assignable: FAILURE
+qwen7b,c06,medium-hard,none,5,FAIL,j <= n && j <= N,2.7,98,[main.4] file t.c line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] file t.c line 17 array 'dst' upper bound in dst[(signed long int)j]: FAILURE | [main.assigns.6] file t.c line 17 Check that dst[(signed long int)j] is assignable: FAILURE
+qwen7b,c06,medium-hard,example,1,PASS,j <= i && j <= N,1.6,54,
+qwen7b,c06,medium-hard,example,2,PASS,i <= n && j <= i,1.6,56,
+qwen7b,c06,medium-hard,example,3,FAIL,i <= n && j <= N,1.7,57,[main.4] file t.c line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] file t.c line 17 array 'dst' upper bound in dst[(signed long int)j]: FAILURE | [main.assigns.6] file t.c line 17 Check that dst[(signed long int)j] is assignable: FAILURE
+qwen7b,c06,medium-hard,example,4,PASS,i <= n && j <= i,1.5,53,
+qwen7b,c06,medium-hard,example,5,PASS,j <= i,2.5,88,
+qwen7b,c07,medium-hard,none,1,NO_INVARIANT,,4.4,151,"` is initialized to `n`, which is less than or equal to `N`. After each iteration, `i` is decremented by 1, so it will always remain less than or equal to `N`, preventing out-of-bounds array accesses."
+qwen7b,c07,medium-hard,none,2,ERROR,tags: <inv>i <= N,4.1,143,compile: t.c: In function 'main': / t.c:12:1: error: syntax error before ':' /      __CPROVER_loop_invariant(tags: <inv>i <= N) / PARSING ERROR
+qwen7b,c07,medium-hard,none,3,PASS,i <= N,5.1,180,
+qwen7b,c07,medium-hard,none,4,PASS,i <= N,3.8,134,
+qwen7b,c07,medium-hard,none,5,PASS,i <= N,1.7,58,
+qwen7b,c07,medium-hard,example,1,FAIL,i >= 0,1.7,56,[main.array_bounds.2] file t.c line 15 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.5] file t.c line 15 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,c07,medium-hard,example,2,PASS,i <= N,1.2,42,
+qwen7b,c07,medium-hard,example,3,PASS,i <= N,1.1,39,
+qwen7b,c07,medium-hard,example,4,FAIL,i > 0 && i < N,0.9,30,[main.3] file t.c line 11 Check loop invariant before entry: FAILURE | [main.4] file t.c line 11 Check that loop invariant is preserved: FAILURE
+qwen7b,c07,medium-hard,example,5,FAIL,i > 0,1.6,56,[main.4] file t.c line 11 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] file t.c line 15 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.5] file t.c line 15 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,c08,hard,none,1,NO_INVARIANT,,5.8,199,"number of elements in the buffer.  This invariant guarantees that the array accesses within the loop are always within bounds, preventing out-of-bounds array accesses and invalid pointer dereferences."
+qwen7b,c08,hard,none,2,FAIL,(r < rows && c < cols),6.0,209,[main.4] file t.c line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,c08,hard,none,3,FAIL,r * COLS + c < ROWS * COLS && r < rows && c < cols,3.0,104,[main.4] file t.c line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,c08,hard,none,4,FAIL,0 <= r && r < rows && 0 <= c && c < cols,4.3,151,[main.4] file t.c line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,c08,hard,none,5,FAIL,0 <= r < rows && 0 <= c < cols,3.0,104,[main.3] file t.c line 15 Check loop invariant before entry: FAILURE | [main.array_bounds.2] file t.c line 18 array 'buf' upper bound in buf[(signed long int)(r * (unsigned int)8 + c)]: FAILURE | [main.assigns.9] file t.c line 18 Check that buf[(signed long int)(r * (unsigned int)8 + c)] is assignable: FAILURE
+qwen7b,c08,hard,example,1,FAIL,r < rows && c < cols,1.2,40,[main.4] file t.c line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,c08,hard,example,2,FAIL,k < total && r < rows && c < cols,3.9,134,[main.4] file t.c line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,c08,hard,example,3,FAIL,r < rows && c < cols && k < total,3.1,108,[main.4] file t.c line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,c08,hard,example,4,FAIL,r < rows && c < cols,1.0,33,[main.4] file t.c line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,c08,hard,example,5,FAIL,k < total && r < rows && c < cols,1.8,61,[main.4] file t.c line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,c09,hard,none,1,FAIL,0 <= head < CAP && 0 <= i < n && i < N,4.3,149,[main.3] file t.c line 15 Check loop invariant before entry: FAILURE | [main.4] file t.c line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] file t.c line 18 array 'ring' upper bound in ring[(signed long int)head]: FAILURE
+qwen7b,c09,hard,none,2,FAIL,head < CAP && i < n && data[i] == data[i] && ring[head] == ring[head],2.7,94,[main.4] file t.c line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,c09,hard,none,3,FAIL,0 <= head < CAP,4.4,152,[main.array_bounds.3] file t.c line 18 array 'ring' upper bound in ring[(signed long int)head]: FAILURE | [main.assigns.6] file t.c line 18 Check that ring[(signed long int)head] is assignable: FAILURE
+qwen7b,c09,hard,none,4,FAIL,head < CAP && i < n,4.1,142,[main.4] file t.c line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,c09,hard,none,5,NO_INVARIANT,,4.4,155,"e loop counter `i` does not exceed the number of elements to be processed. - `i < N`: Ensures that the loop counter `i` does not exceed the length of the `data` array, preventing out-of-bounds access."
+qwen7b,c09,hard,example,1,PASS,head < CAP,0.6,22,
+qwen7b,c09,hard,example,2,FAIL,i <= n,1.5,53,[main.array_bounds.3] file t.c line 18 array 'ring' upper bound in ring[(signed long int)head]: FAILURE | [main.assigns.6] file t.c line 18 Check that ring[(signed long int)head] is assignable: FAILURE
+qwen7b,c09,hard,example,3,PASS,head < CAP,1.1,39,
+qwen7b,c09,hard,example,4,PASS,head < CAP,0.6,22,
+qwen7b,c09,hard,example,5,PASS,head < CAP,0.6,20,

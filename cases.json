@@ -1,0 +1,22 @@
+[
+  {"id": "c01", "file": "cases/c01_array_init.c", "pattern": "array init", "risk": "out-of-bounds write", "difficulty": "easy",
+   "template": "T1", "ref": "i <= n"},
+  {"id": "c02", "file": "cases/c02_buffer_copy_offset.c", "pattern": "buffer copy at offset", "risk": "out-of-bounds read/write", "difficulty": "easy",
+   "template": "T2", "ref": "i <= n"},
+  {"id": "c03", "file": "cases/c03_pointer_walk.c", "pattern": "pointer walk", "risk": "pointer past end", "difficulty": "medium",
+   "template": "T3", "ref": "__CPROVER_same_object(p, buf) && p >= buf && p <= end"},
+  {"id": "c04", "file": "cases/c04_bounded_strscan.c", "pattern": "bounded string scan", "risk": "read past buffer", "difficulty": "medium",
+   "template": "T4", "ref": "i <= max"},
+  {"id": "c05", "file": "cases/c05_stepped_copy.c", "pattern": "stepped copy (i += 4)", "risk": "partial-chunk overflow", "difficulty": "medium",
+   "template": "T2", "ref": "i <= n"},
+  {"id": "c06", "file": "cases/c06_filter_compact.c", "pattern": "two indexes (filter/compact)", "risk": "write index outruns buffer", "difficulty": "medium-hard",
+   "template": "T5", "ref": "i <= n && j <= i"},
+  {"id": "c07", "file": "cases/c07_reverse_unsigned.c", "pattern": "reverse unsigned loop", "risk": "unsigned underflow", "difficulty": "medium-hard",
+   "template": "T1", "ref": "i <= n"},
+  {"id": "c08", "file": "cases/c08_2d_buffer.c", "pattern": "2D tile in flat buffer", "risk": "flattened index overflow", "difficulty": "hard",
+   "template": "T5", "ref": "r <= rows && c < cols && k <= total && r * cols + c == k"},
+  {"id": "c09", "file": "cases/c09_ring_buffer.c", "pattern": "ring buffer", "risk": "index wraparound", "difficulty": "hard",
+   "template": "T1", "template_match": "loose", "ref": "i <= n && head < CAP"},
+  {"id": "c10", "file": "cases/c10_list_walk.c", "pattern": "linked list walk", "risk": "null dereference", "difficulty": "hard",
+   "template": "T3", "template_match": "loose", "ref": "p == NULL || p == &n0 || p == &n1 || p == &n2 || p == &n3"}
+]

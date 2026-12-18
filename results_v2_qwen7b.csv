@@ -1,0 +1,1051 @@
+model,case,difficulty,condition,run,status,invariant,latency_s,completion_tokens,detail
+qwen7b,P1_1,easy,none,1,FAIL,0 <= i && i < n,4.0,134,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_1,easy,none,2,FAIL,i <= N && i >= 0,3.7,127,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 17 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.4] line 17 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,P1_1,easy,none,3,FAIL,0 <= i <= n && i < N,4.9,170,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_1,easy,none,4,NO_INVARIANT,,5.0,176,"index `i` is within the bounds of the `src` array.  Together, these conditions guarantee that the loop will not access any out-of-bounds elements in either `dst` or `src`, thus ensuring memory safety."
+qwen7b,P1_1,easy,none,5,FAIL,i < N,3.5,125,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_1,easy,example,1,FAIL,i < n,1.2,41,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_1,easy,example,2,FAIL,i < N,1.5,52,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_1,easy,example,3,FAIL,i < n,1.2,41,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_1,easy,example,4,FAIL,i < n,1.2,42,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_1,easy,example,5,FAIL,i < n,1.2,41,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_2,medium,none,1,FAIL,i < CAP,2.7,94,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_2,medium,none,2,FAIL,i <= CAP && rem > 0 && i <= n,3.7,132,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.4] line 18 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,P1_2,medium,none,3,FAIL,i <= CAP && rem <= CAP,2.3,83,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.4] line 18 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,P1_2,medium,none,4,FAIL,0 <= i <= CAP && 0 <= rem,3.1,111,[main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.4] line 18 array 'src' upper bound in src[(signed long int)i]: FAILURE | [main.assigns.7] line 18 Check that dst[(signed long int)i] is assignable: FAILURE
+qwen7b,P1_2,medium,none,5,FAIL,i < CAP && i <= rem && rem >= 0,4.3,153,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_2,medium,example,1,FAIL,i < n && i < CAP && rem == n - i,0.6,19,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_2,medium,example,2,FAIL,i < n,1.8,64,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_2,medium,example,3,FAIL,i < CAP && rem > 0,1.2,44,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_2,medium,example,4,FAIL,i < CAP,1.9,68,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_2,medium,example,5,FAIL,i <= rem && i < CAP,2.1,72,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_3,medium,none,1,NO_INVARIANT,,5.4,189,"s be less than or equal to `n`.  This loop invariant guarantees that both the `dst` and `src` arrays are accessed within their bounds, preventing out-of-bounds access and invalid pointer dereferences."
+qwen7b,P1_3,medium,none,2,FAIL,0 <= w <= n <= N,4.4,152,[main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 18 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P1_3,medium,none,3,FAIL,r <= n && w <= N,4.3,151,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 18 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P1_3,medium,none,4,FAIL,w <= N,3.3,115,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 18 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P1_3,medium,none,5,ERROR,tags: <inv>0 <= r < n && 0 <= w <= N,5.0,175,compile: t.c: In function 'main': / t.c:16:1: error: syntax error before ':' /      __CPROVER_loop_invariant(tags: <inv>0 <= r < n && 0 <= w <= N) / PARSING ERROR
+qwen7b,P1_3,medium,example,1,FAIL,w <= N,1.2,42,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 18 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P1_3,medium,example,2,FAIL,w <= N,1.2,41,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 18 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P1_3,medium,example,3,FAIL,w <= N,3.3,113,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 18 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P1_3,medium,example,4,FAIL,w <= N && r <= n,2.1,73,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 18 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P1_3,medium,example,5,FAIL,w <= N,1.3,44,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 18 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P1_4,easy,none,1,NO_INVARIANT,,2.6,90,"& k < DST_CAP ```  This expression ensures that the loop variable `k` is always less than both `len` and `DST_CAP`, which means the loop will not access elements outside the bounds of the `out` array."
+qwen7b,P1_4,easy,none,2,FAIL,k < len,8.4,293,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_4,easy,none,3,FAIL,k < len,4.3,151,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_4,easy,none,4,NO_INVARIANT,,4.7,164,"ys `out` and `in`.  This invariant guarantees that the loop will not access indices beyond the bounds of the `out` array, thus preventing out-of-bounds array accesses and invalid pointer dereferences."
+qwen7b,P1_4,easy,none,5,FAIL,k < len,5.8,202,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_4,easy,example,1,FAIL,k < len,1.2,41,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_4,easy,example,2,FAIL,k < len,1.2,41,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_4,easy,example,3,FAIL,k < len,1.2,41,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_4,easy,example,4,FAIL,k < len,1.2,42,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_4,easy,example,5,FAIL,k < DST_CAP,1.2,43,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_5,easy,none,1,FAIL,i < count,5.6,194,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_5,easy,none,2,FAIL,i < count && i < CAP,4.8,169,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_5,easy,none,3,FAIL,i < CAP,2.9,102,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_5,easy,none,4,FAIL,i < CAP,1.6,56,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_5,easy,none,5,FAIL,0 <= i && i < count && i < CAP,2.2,75,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_5,easy,example,1,FAIL,i < count,1.2,41,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_5,easy,example,2,FAIL,i < count,0.6,19,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_5,easy,example,3,FAIL,i != count,1.2,41,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 17 array 'buf' upper bound in buf[(signed long int)i]: FAILURE | [main.assigns.5] line 17 Check that buf[(signed long int)i] is assignable: FAILURE
+qwen7b,P1_5,easy,example,4,FAIL,i < count,1.9,66,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_5,easy,example,5,FAIL,i < CAP,1.8,64,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_6,hard,none,1,NO_INVARIANT,,4.0,140,(the size of the arrays) and that `b` is always less than `bytes` (the total number of bytes to be copied). This prevents out-of-bounds array accesses and invalid pointer dereferences inside the loop.
+qwen7b,P1_6,hard,none,2,FAIL,b <= bytes,2.4,85,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_6,hard,none,3,FAIL,b / sizeof(int) < N,2.1,72,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_6,hard,none,4,FAIL,b < bytes && b / sizeof(int) < N,4.2,146,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_6,hard,none,5,FAIL,b / sizeof(int) < N,5.0,173,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_6,hard,example,1,FAIL,b / sizeof(int) < N,2.2,74,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_6,hard,example,2,FAIL,b < bytes && b / sizeof(int) < N,0.5,17,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_6,hard,example,3,FAIL,b / sizeof(int) < N,1.8,64,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_6,hard,example,4,FAIL,b < bytes && b / sizeof(int) < N,2.1,70,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_6,hard,example,5,FAIL,b / sizeof(int) < N,1.8,63,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_7,easy,none,1,FAIL,j <= cnt && j < N,3.3,115,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_7,easy,none,2,FAIL,j < cnt && j < N,4.1,142,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_7,easy,none,3,FAIL,j < cnt,7.1,248,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_7,easy,none,4,FAIL,j < N,3.7,131,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_7,easy,none,5,FAIL,j < N && j >= 0,3.6,124,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_7,easy,example,1,FAIL,j < cnt,1.6,53,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_7,easy,example,2,FAIL,j < cnt,1.2,41,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_7,easy,example,3,FAIL,j < N,1.2,39,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_7,easy,example,4,FAIL,j < cnt,1.2,41,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P1_7,easy,example,5,FAIL,j < cnt,1.2,41,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_1,medium,none,1,FAIL,i <= len && src[i] != '\0',5.0,172,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_1,medium,none,2,PASS,i <= len,4.3,150,
+qwen7b,P2_1,medium,none,3,PASS,i <= MAXLEN && i <= len,4.9,175,
+qwen7b,P2_1,medium,none,4,PASS,i <= len && i <= MAXLEN,3.4,121,
+qwen7b,P2_1,medium,none,5,PASS,i < MAXLEN + 1 && i <= len,5.4,191,
+qwen7b,P2_1,medium,example,1,FAIL,i <= MAXLEN,1.3,42,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_1,medium,example,2,FAIL,i <= MAXLEN,1.2,42,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_1,medium,example,3,FAIL,i <= MAXLEN,1.7,56,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_1,medium,example,4,PASS,i <= len,1.0,35,
+qwen7b,P2_1,medium,example,5,FAIL,i <= MAXLEN && src[i] != '\0',1.4,50,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_2,easy,none,1,NO_INVARIANT,,3.5,122,e's the loop invariant in C syntax:  ```c 0 <= i && i <= len + 1 ```  This expression ensures that `i` remains within the valid range for both the `src` and `dst` arrays throughout the loop execution.
+qwen7b,P2_2,easy,none,2,PASS,i <= len + 1 && i <= MAXLEN + 1,1.7,61,
+qwen7b,P2_2,easy,none,3,FAIL,i <= len && i <= MAXLEN,5.5,191,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_2,easy,none,4,FAIL,i <= len + 1 && i <= MAXLEN,3.8,131,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_2,easy,none,5,FAIL,i <= MAXLEN && i <= len + 1,3.8,132,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_2,easy,example,1,FAIL,i < len + 1,1.5,50,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_2,easy,example,2,FAIL,i != len + 1,1.4,50,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 17 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.4] line 17 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,P2_2,easy,example,3,PASS,i <= len + 1,1.4,50,
+qwen7b,P2_2,easy,example,4,PASS,i <= len + 1,1.4,50,
+qwen7b,P2_2,easy,example,5,PASS,i <= len + 1,1.2,40,
+qwen7b,P2_3,easy,none,1,PASS,0 <= k && k <= len + 1,1.1,36,
+qwen7b,P2_3,easy,none,2,ERROR,tags: <inv>k <= len && k <= MAXLEN && dst != NULL && src != NULL,8.5,296,compile: t.c: In function 'main': / t.c:19:1: error: syntax error before ':' /      __CPROVER_loop_invariant(tags: <inv>k <= len && k <= MAXLEN && dst != NULL && src != NULL) / PARSING ERROR
+qwen7b,P2_3,easy,none,3,FAIL,0 <= k && k <= len,2.8,97,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_3,easy,none,4,NO_INVARIANT,,5.5,192,"ons, covering all elements of the source array `src`.  This loop invariant is strong enough to prove that there are no out-of-bounds array accesses and no invalid pointer dereferences inside the loop."
+qwen7b,P2_3,easy,none,5,FAIL,k <= len,3.2,110,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_3,easy,example,1,FAIL,k <= len,1.0,35,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_3,easy,example,2,FAIL,k < len + 1,1.4,50,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_3,easy,example,3,FAIL,k < len + 1,1.4,50,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_3,easy,example,4,PASS,k <= len + 1,1.5,51,
+qwen7b,P2_3,easy,example,5,FAIL,k != len + 1,1.5,50,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 21 array 'src' upper bound in src[(signed long int)k]: FAILURE | [main.assigns.5] line 21 Check that dst[(signed long int)k] is assignable: FAILURE
+qwen7b,P2_4,medium,none,1,ERROR,tags: <inv>i <= len && i <= MAXLEN,4.6,159,compile: t.c: In function 'main': / t.c:17:1: error: syntax error before ':' /      __CPROVER_loop_invariant(tags: <inv>i <= len && i <= MAXLEN) / PARSING ERROR
+qwen7b,P2_4,medium,none,2,FAIL,i < len && src[i] != L'\0',2.1,74,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_4,medium,none,3,FAIL,i < MAXLEN + 1 && i <= len + 1,1.5,51,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_4,medium,none,4,FAIL,src[i] != L'\0' && i <= MAXLEN,1.9,67,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 17 array 'src' upper bound in src[(signed long int)i]: FAILURE | [main.array_bounds.9] line 17 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,P2_4,medium,none,5,FAIL,i <= len && i < MAXLEN,4.9,172,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_4,medium,example,1,FAIL,i < MAXLEN,0.8,28,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_4,medium,example,2,PASS,i <= len && i <= MAXLEN,1.4,48,
+qwen7b,P2_4,medium,example,3,PASS,i <= len,0.8,26,
+qwen7b,P2_4,medium,example,4,FAIL,i < MAXLEN,1.9,65,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_4,medium,example,5,PASS,i <= len,1.3,46,
+qwen7b,P2_5,easy,none,1,NO_INVARIANT,,6.3,216,"due to invalid memory access.  This invariant ensures that the loop does not access elements outside the bounds of `src` and `dst`, and it also ensures that the loop terminates when `i` reaches `len`."
+qwen7b,P2_5,easy,none,2,PASS,i <= len && i < MAXLEN + 1,4.0,141,
+qwen7b,P2_5,easy,none,3,FAIL,i >= 0 && i < len && i < MAXLEN,4.2,146,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_5,easy,none,4,ERROR,tags: <inv>i <= len && i < MAXLEN,4.9,170,compile: t.c: In function 'main': / t.c:15:1: error: syntax error before ':' /      __CPROVER_loop_invariant(tags: <inv>i <= len && i < MAXLEN) / PARSING ERROR
+qwen7b,P2_5,easy,none,5,FAIL,i < len || dst[i] == src[i],4.3,151,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 15 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.8] line 15 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,P2_5,easy,example,1,FAIL,i < len,1.2,41,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_5,easy,example,2,PASS,i <= len && i <= MAXLEN,2.8,99,
+qwen7b,P2_5,easy,example,3,PASS,i <= len,1.2,41,
+qwen7b,P2_5,easy,example,4,PASS,i <= len,1.8,63,
+qwen7b,P2_5,easy,example,5,FAIL,i < len,1.2,41,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_6,medium,none,1,FAIL,k <= len && rem > 0 && k + rem <= MAXLEN + 1,4.6,159,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_6,medium,none,2,FAIL,0 <= k <= len && 0 <= k <= MAXLEN,5.2,180,[main.2] line 15 Check loop invariant before entry: FAILURE | [main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)k]: FAILURE | [main.array_bounds.4] line 18 array 'src' upper bound in src[(signed long int)k]: FAILURE
+qwen7b,P2_6,medium,none,3,FAIL,k <= MAXLEN,3.3,115,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_6,medium,none,4,NO_INVARIANT,,4.9,171,"teration, preventing the loop from running indefinitely.  These conditions together ensure that the loop will not access elements outside the bounds of the arrays and that it will terminate correctly."
+qwen7b,P2_6,medium,none,5,NO_INVARIANT,,4.3,151,"st` array. - `rem <= len + 1`: Ensures that `rem` does not exceed the bounds of the `src` array. - `rem > 0`: Ensures that the loop continues until `rem` reaches zero, preventing out-of-bounds access."
+qwen7b,P2_6,medium,example,1,FAIL,k <= len + 1 && rem > 0,2.6,90,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)k]: FAILURE | [main.array_bounds.4] line 18 array 'src' upper bound in src[(signed long int)k]: FAILURE
+qwen7b,P2_6,medium,example,2,FAIL,k <= len,2.1,74,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_6,medium,example,3,FAIL,k <= MAXLEN && k <= len + 1 && rem > 0,1.7,60,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_6,medium,example,4,FAIL,k <= len + 1 && rem > 0,1.3,45,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'dst' upper bound in dst[(signed long int)k]: FAILURE | [main.array_bounds.4] line 18 array 'src' upper bound in src[(signed long int)k]: FAILURE
+qwen7b,P2_6,medium,example,5,FAIL,k < MAXLEN + 1 && rem > 0,2.0,67,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_7,hard,none,1,FAIL,i <= slen && j <= dlen + slen,5.3,182,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_7,hard,none,2,FAIL,j < CAP && i <= slen,5.1,178,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_7,hard,none,3,FAIL,i <= slen && j <= dlen + slen && dst[j] == '\0',13.5,472,[main.2] line 19 Check loop invariant before entry: FAILURE | [main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_7,hard,none,4,NO_INVARIANT,,4.1,144,tes when `i` reaches the length of the source string. This invariant prevents out-of-bounds access to the `src` array and ensures that the loop does not continue after all characters have been copied.
+qwen7b,P2_7,hard,none,5,FAIL,i <= slen && j <= dlen + slen && dlen + slen < CAP && src[i] != '\0',7.0,242,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_7,hard,example,1,PASS,i <= slen && j == dlen + i,0.5,17,
+qwen7b,P2_7,hard,example,2,FAIL,i <= slen && j <= dlen + slen && dst[j] == '\0',1.4,49,[main.2] line 19 Check loop invariant before entry: FAILURE | [main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_7,hard,example,3,FAIL,i <= slen && j <= dlen + slen,1.9,64,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P2_7,hard,example,4,PASS,i <= slen && j == dlen + i,0.5,17,
+qwen7b,P2_7,hard,example,5,FAIL,i <= slen && j <= dlen + slen,4.3,149,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_1,easy,none,1,FAIL,i < DST_CAP,3.1,108,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_1,easy,none,2,FAIL,i < m && i < src_len && i < SRC_CAP,4.3,152,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_1,easy,none,3,FAIL,i < m,2.0,69,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_1,easy,none,4,PASS,i <= m,4.7,162,
+qwen7b,P3_1,easy,none,5,FAIL,i < m && i < DST_CAP && i <= src_len,6.6,229,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_1,easy,example,1,FAIL,i < m,1.3,45,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_1,easy,example,2,FAIL,i < DST_CAP,0.9,30,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_1,easy,example,3,PASS,i <= m,1.2,41,
+qwen7b,P3_1,easy,example,4,FAIL,i < m,0.7,24,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_1,easy,example,5,FAIL,i < m,1.5,53,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_2,medium,none,1,FAIL,r <= m && w <= m,6.2,217,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P3_2,medium,none,2,FAIL,w <= DST_CAP,3.8,133,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P3_2,medium,none,3,FAIL,r < m && w <= DST_CAP && r <= SRC_CAP && w <= r + 1,1.6,57,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P3_2,medium,none,4,FAIL,w <= DST_CAP && r <= src_len,2.0,71,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P3_2,medium,none,5,FAIL,w <= DST_CAP,3.9,135,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P3_2,medium,example,1,FAIL,w <= DST_CAP && r <= src_len,2.3,77,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P3_2,medium,example,2,ERROR,"r < m && w <= min(DST_CAP, src_len) && r < src_len",2.7,94,instrument: Loading CPROVER C library (arm64) / Adding the cprover_contracts library (arm64) / Instrumenting harness function 'main' / Loop invariant is not side-effect free.
+qwen7b,P3_2,medium,example,3,FAIL,w <= DST_CAP,1.6,55,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P3_2,medium,example,4,PASS,w <= m && r == w,0.4,13,
+qwen7b,P3_2,medium,example,5,FAIL,w <= DST_CAP,1.2,42,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,P3_3,easy,none,1,FAIL,i < m && i < DST_CAP && i < SRC_CAP,5.2,182,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_3,easy,none,2,FAIL,i < m && i < DST_CAP && i < SRC_CAP,5.6,195,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_3,easy,none,3,NO_INVARIANT,,5.2,180,"exceed the bounds of the source array `src`, which has a length of `src_len`.  This invariant guarantees that both the destination and source arrays are accessed safely within their respective bounds."
+qwen7b,P3_3,easy,none,4,ERROR,tags: <inv>i <= m && i < DST_CAP && i < SRC_CAP,4.8,165,compile: t.c: In function 'main': / t.c:17:1: error: syntax error before ':' /      __CPROVER_loop_invariant(tags: <inv>i <= m && i < DST_CAP && i < SRC_CAP) / PARSING ERROR
+qwen7b,P3_3,easy,none,5,FAIL,dst[i] == src[i] && i <= m && m <= DST_CAP - 1,6.4,223,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 17 array 'dst' upper bound in dst[(signed long int)i]: FAILURE
+qwen7b,P3_3,easy,example,1,FAIL,i < m,1.2,41,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_3,easy,example,2,FAIL,i < m,0.7,23,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_3,easy,example,3,FAIL,i < DST_CAP,0.6,22,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_3,easy,example,4,PASS,i <= m,1.2,41,
+qwen7b,P3_3,easy,example,5,FAIL,i < m,1.5,53,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_4,medium,none,1,FAIL,i <= DST_CAP && i <= SRC_CAP && src[i] != '\0',5.0,176,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_4,medium,none,2,FAIL,i < DST_CAP && i < SRC_CAP && src[i] != '\0',4.6,164,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_4,medium,none,3,PASS,i <= DST_CAP && i <= SRC_CAP,5.0,177,
+qwen7b,P3_4,medium,none,4,FAIL,i < DST_CAP && i < SRC_CAP,4.2,149,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_4,medium,none,5,FAIL,i <= DST_CAP && i <= SRC_CAP && src[i] != '\0',7.1,253,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_4,medium,example,1,FAIL,i < DST_CAP && i < SRC_CAP,1.3,46,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_4,medium,example,2,PASS,i <= DST_CAP && i <= SRC_CAP,1.1,39,
+qwen7b,P3_4,medium,example,3,FAIL,i < DST_CAP && i < SRC_CAP,1.2,43,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_4,medium,example,4,FAIL,i < DST_CAP && i < SRC_CAP && src[i] != '\0',1.1,39,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_4,medium,example,5,PASS,i <= DST_CAP && i <= SRC_CAP,1.3,47,
+qwen7b,P3_5,medium,none,1,FAIL,i < DST_CAP && i < src_len,3.6,126,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_5,medium,none,2,FAIL,i < DST_CAP && left <= m,2.2,79,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_5,medium,none,3,FAIL,i <= DST_CAP && i <= SRC_CAP,2.2,78,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.assigns.7] line 20 Check that dst[(signed long int)i] is assignable: FAILURE
+qwen7b,P3_5,medium,none,4,FAIL,i < DST_CAP && i < SRC_CAP,2.2,77,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_5,medium,none,5,FAIL,i < DST_CAP,5.0,179,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_5,medium,example,1,FAIL,i < m && left == m - i,0.5,15,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_5,medium,example,2,FAIL,i < m && i < DST_CAP && i < SRC_CAP && left > 0,2.3,80,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_5,medium,example,3,FAIL,left > 0 && i < m,0.4,15,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_5,medium,example,4,FAIL,i < m,4.5,161,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_5,medium,example,5,FAIL,i < src_len && i < DST_CAP,2.3,80,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_6,medium,none,1,FAIL,i < m && start + i < SRC_CAP,7.4,263,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_6,medium,none,2,ERROR,tags: <inv>i == 0 && i <= m && start + i < SRC_CAP && i < DST_CAP,9.1,323,compile: t.c: In function 'main': / t.c:19:1: error: syntax error before ':' /      __CPROVER_loop_invariant(tags: <inv>i == 0 && i <= m && start + i < SRC_CAP && i < DST_CAP) / PARSING ERROR
+qwen7b,P3_6,medium,none,3,FAIL,i < m && i < DST_CAP && start + i < SRC_CAP,4.2,149,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_6,medium,none,4,FAIL,0 <= i && i < DST_CAP && start + i < SRC_CAP,7.0,249,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_6,medium,none,5,FAIL,i < m && start + i < SRC_CAP && i < DST_CAP,3.6,128,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_6,medium,example,1,FAIL,i < m && start + i < SRC_CAP && i < DST_CAP,1.5,50,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_6,medium,example,2,FAIL,start + i < SRC_CAP && i < m && i < DST_CAP,2.3,80,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_6,medium,example,3,FAIL,start + i < SRC_CAP && i < DST_CAP,4.5,158,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_6,medium,example,4,FAIL,i <= m && start + i < SRC_CAP && i < DST_CAP,2.0,69,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_6,medium,example,5,FAIL,i < m && start + i < SRC_CAP,2.1,75,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_7,easy,none,1,FAIL,i < DST_CAP && i < n,7.0,249,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_7,easy,none,2,FAIL,i < n && i < DST_CAP,4.5,160,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_7,easy,none,3,FAIL,0 <= i <= n && i < DST_CAP && i < SRC_CAP,6.4,228,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_7,easy,none,4,PASS,0 <= i && i <= n && n <= SRC_CAP,4.1,147,
+qwen7b,P3_7,easy,none,5,FAIL,i <= DST_CAP,5.0,176,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.assigns.5] line 20 Check that dst[(signed long int)i] is assignable: FAILURE
+qwen7b,P3_7,easy,example,1,FAIL,i < n,1.2,41,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_7,easy,example,2,FAIL,i < n,1.2,42,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_7,easy,example,3,FAIL,i < n,1.2,41,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_7,easy,example,4,FAIL,i < n,1.2,41,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P3_7,easy,example,5,FAIL,i < DST_CAP,1.6,58,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_1,easy,none,1,FAIL,i < dst_len && i < src_len,3.6,125,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_1,easy,none,2,FAIL,i < dst_len && i < src_len,4.9,173,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_1,easy,none,3,FAIL,i < dst_len,2.0,71,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_1,easy,none,4,FAIL,i < src_len && i < dst_len,1.8,64,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_1,easy,none,5,FAIL,i < dst_len,5.3,189,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_1,easy,example,1,PASS,i <= dst_len,1.3,45,
+qwen7b,P4_1,easy,example,2,FAIL,i < dst_len,1.3,45,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_1,easy,example,3,FAIL,i < dst_len,0.7,21,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_1,easy,example,4,FAIL,i < dst_len,0.6,21,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_1,easy,example,5,FAIL,i < dst_len,1.2,42,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_2,medium,none,1,PASS,r <= have && r <= IN_CAP && r <= k,5.0,175,
+qwen7b,P4_2,medium,none,2,FAIL,r < IN_CAP,1.4,50,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_2,medium,none,3,FAIL,k < OUT_CAP && r < IN_CAP && k <= want,8.0,283,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_2,medium,none,4,FAIL,(r <= IN_CAP) && (k <= OUT_CAP) && (k <= want),2.4,86,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 22 array 'in' upper bound in in[(signed long int)r]: FAILURE
+qwen7b,P4_2,medium,none,5,FAIL,0 <= r <= IN_CAP && 0 <= k <= OUT_CAP,4.5,159,[main.array_bounds.4] line 22 array 'in' upper bound in in[(signed long int)r]: FAILURE
+qwen7b,P4_2,medium,example,1,FAIL,k < want && r == k && r < have,2.4,82,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_2,medium,example,2,PASS,r <= have && k <= want && r == k,2.4,83,
+qwen7b,P4_2,medium,example,3,FAIL,0 <= r <= have,3.2,114,[main.array_bounds.4] line 22 array 'in' upper bound in in[(signed long int)r]: FAILURE
+qwen7b,P4_2,medium,example,4,FAIL,r <= have && k <= want,1.6,56,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 22 array 'in' upper bound in in[(signed long int)r]: FAILURE
+qwen7b,P4_2,medium,example,5,FAIL,r <= have,1.6,57,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 22 array 'in' upper bound in in[(signed long int)r]: FAILURE
+qwen7b,P4_3,medium,none,1,FAIL,i < n - 1,6.4,226,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_3,medium,none,2,FAIL,i < n - 1,5.3,187,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_3,medium,none,3,PASS,i < n,4.9,175,
+qwen7b,P4_3,medium,none,4,FAIL,i + 1 < n,2.0,72,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 17 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.5] line 17 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_3,medium,none,5,FAIL,i < n && i + 1 < n,5.2,183,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_3,medium,example,1,FAIL,i + 1 < n,1.8,64,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 17 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.5] line 17 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_3,medium,example,2,FAIL,i < n && i + 1 < n,2.4,83,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_3,medium,example,3,FAIL,i + 1 < n,1.8,63,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 17 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.5] line 17 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_3,medium,example,4,FAIL,i + 1 < n,1.6,56,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 17 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.5] line 17 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_3,medium,example,5,PASS,i < n,1.1,39,
+qwen7b,P4_4,easy,none,1,FAIL,i < len,2.7,96,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_4,easy,none,2,FAIL,i < len,6.5,231,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_4,easy,none,3,PASS,i <= len,3.6,127,
+qwen7b,P4_4,easy,none,4,FAIL,i < len && i < BUF_CAP,2.8,99,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_4,easy,none,5,FAIL,i <= len && i < BUF_CAP,3.2,113,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_4,easy,example,1,FAIL,i < len,1.5,53,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_4,easy,example,2,FAIL,i < len,1.2,41,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_4,easy,example,3,FAIL,i < len,1.2,41,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_4,easy,example,4,FAIL,i < len,1.2,41,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_4,easy,example,5,FAIL,i < len,1.2,41,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_5,easy,none,1,FAIL,i < n && n <= la && n <= lb,5.0,176,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_5,easy,none,2,ERROR,tags: <inv>i < n,7.1,251,compile: t.c: In function 'main': / t.c:20:1: error: syntax error before ':' /      __CPROVER_loop_invariant(tags: <inv>i < n) / PARSING ERROR
+qwen7b,P4_5,easy,none,3,FAIL,i < n,2.6,93,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_5,easy,none,4,FAIL,i < la && i < lb,2.8,101,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_5,easy,none,5,FAIL,i < la && i < lb,5.2,182,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_5,easy,example,1,PASS,i <= n,1.2,41,
+qwen7b,P4_5,easy,example,2,FAIL,i < n,1.5,53,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_5,easy,example,3,FAIL,i < n,1.2,41,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_5,easy,example,4,FAIL,i < n,1.3,46,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_5,easy,example,5,FAIL,i < n,1.2,41,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_6,medium,none,1,FAIL,j < start + n && i < n && j >= start,5.2,183,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_6,medium,none,2,FAIL,(j - start < IN_CAP) && (i < OUT_CAP),5.3,190,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 22 array 'in' upper bound in in[(signed long int)j]: FAILURE
+qwen7b,P4_6,medium,none,3,FAIL,j <= IN_CAP,3.6,127,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 22 array 'in' upper bound in in[(signed long int)j]: FAILURE
+qwen7b,P4_6,medium,none,4,FAIL,j <= IN_CAP,3.5,123,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 22 array 'in' upper bound in in[(signed long int)j]: FAILURE
+qwen7b,P4_6,medium,none,5,FAIL,j <= IN_CAP,3.0,105,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 22 array 'in' upper bound in in[(signed long int)j]: FAILURE
+qwen7b,P4_6,medium,example,1,FAIL,j == start + i && i < n && j < IN_CAP,4.7,164,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_6,medium,example,2,FAIL,start <= j && j < IN_CAP && i < n && i < OUT_CAP,3.5,123,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_6,medium,example,3,FAIL,j == start + i && i < n && j < IN_CAP,2.9,102,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_6,medium,example,4,FAIL,i <= n && j <= IN_CAP && j >= start,3.0,105,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 22 array 'in' upper bound in in[(signed long int)j]: FAILURE
+qwen7b,P4_6,medium,example,5,FAIL,j == start + i && i < n && j < IN_CAP,2.4,83,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P4_7,medium,none,1,FAIL,i + W <= n,1.5,51,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 18 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.6] line 18 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_7,medium,none,2,FAIL,i + W <= n,2.4,85,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 18 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.6] line 18 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_7,medium,none,3,FAIL,i + W <= n,3.1,108,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 18 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.6] line 18 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_7,medium,none,4,FAIL,i + W <= n,2.1,75,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 18 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.6] line 18 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_7,medium,none,5,FAIL,i + W <= n,1.9,65,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 18 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.6] line 18 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_7,medium,example,1,FAIL,i + W <= n,1.6,54,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 18 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.6] line 18 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_7,medium,example,2,FAIL,i + W <= n,1.9,67,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 18 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.6] line 18 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_7,medium,example,3,FAIL,i + W <= n,2.0,71,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 18 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.6] line 18 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_7,medium,example,4,FAIL,i + W <= n,2.2,75,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 18 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.6] line 18 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P4_7,medium,example,5,FAIL,i + W <= n,0.3,11,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 18 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.array_bounds.6] line 18 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P5_1,easy,none,1,FAIL,s + i <= buf + CAP,4.5,157,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.5] line 18 pointer relation: pointer outside object bounds in s + (signed long int)i: FAILURE | [main.pointer_arithmetic.8] line 18 pointer relation: pointer outside object bounds in s + (signed long int)i: FAILURE
+qwen7b,P5_1,easy,none,2,NO_INVARIANT,,2.2,78," the loop execution. Specifically, it should ensure that `s + i` remains within the range `[buf, buf + CAP)` for all iterations of the loop.  Here's the loop invariant:  <sinv>s + i < buf + CAP</sinv>"
+qwen7b,P5_1,easy,none,3,NO_INVARIANT,,5.1,181,ariant in C syntax:  ```c buf <= s + i && s + i <= buf + CAP - 1 ```  This expression ensures that the pointer `s + i` is always within the bounds of the array `buf` during each iteration of the loop.
+qwen7b,P5_1,easy,none,4,FAIL,s + i < buf + CAP,1.5,52,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.5] line 18 pointer relation: pointer outside object bounds in s + (signed long int)i: FAILURE
+qwen7b,P5_1,easy,none,5,FAIL,i + off < CAP,1.9,66,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 20 array 'out' upper bound in out[(signed long int)i]: FAILURE | [main.assigns.5] line 20 Check that out[(signed long int)i] is assignable: FAILURE
+qwen7b,P5_1,easy,example,1,FAIL,i < n,0.7,24,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_1,easy,example,2,FAIL,i < n && i + off < CAP,1.7,56,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_1,easy,example,3,FAIL,i <= n && s + i < buf + CAP,1.8,61,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_1,easy,example,4,FAIL,s + i < buf + CAP,1.8,62,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.5] line 18 pointer relation: pointer outside object bounds in s + (signed long int)i: FAILURE
+qwen7b,P5_1,easy,example,5,FAIL,i < n && off + i < CAP,2.2,78,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_2,medium,none,1,FAIL,r <= CAP,3.6,126,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE
+qwen7b,P5_2,medium,none,2,FAIL,r <= CAP,2.7,97,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE
+qwen7b,P5_2,medium,none,3,FAIL,r <= CAP - 1,2.4,83,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_2,medium,none,4,FAIL,r <= CAP && r < off + n,3.9,138,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_2,medium,none,5,FAIL,r <= off + n,4.2,148,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE
+qwen7b,P5_2,medium,example,1,FAIL,r <= CAP,2.8,98,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE
+qwen7b,P5_2,medium,example,2,FAIL,r <= off + CAP - 1,2.2,75,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE
+qwen7b,P5_2,medium,example,3,FAIL,off <= r && r < off + n,1.9,67,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_2,medium,example,4,FAIL,r <= off + n,1.4,49,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE
+qwen7b,P5_2,medium,example,5,FAIL,r <= off + n,2.0,71,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE
+qwen7b,P5_3,medium,none,1,FAIL,r <= end && r > start,1.3,44,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_3,medium,none,2,FAIL,r > start && r <= end,4.2,149,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_3,medium,none,3,FAIL,r > start && r - start < CAP,6.8,241,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE
+qwen7b,P5_3,medium,none,4,PASS,r >= start && r <= end,1.9,68,
+qwen7b,P5_3,medium,none,5,FAIL,(r > start && (r - start) < CAP),5.4,191,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE
+qwen7b,P5_3,medium,example,1,FAIL,start <= r <= end,1.7,59,[main.array_bounds.3] line 20 array 'out' upper bound in out[(signed long int)(r - start)]: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE | [main.assigns.6] line 20 Check that out[(signed long int)(r - start)] is assignable: FAILURE
+qwen7b,P5_3,medium,example,2,FAIL,start <= r,1.2,41,[main.array_bounds.3] line 20 array 'out' upper bound in out[(signed long int)(r - start)]: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE | [main.assigns.6] line 20 Check that out[(signed long int)(r - start)] is assignable: FAILURE
+qwen7b,P5_3,medium,example,3,FAIL,start <= r && r > 0 && r - start < CAP,3.6,126,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE
+qwen7b,P5_3,medium,example,4,FAIL,r >= start,1.2,41,[main.array_bounds.3] line 20 array 'out' upper bound in out[(signed long int)(r - start)]: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE | [main.assigns.6] line 20 Check that out[(signed long int)(r - start)] is assignable: FAILURE
+qwen7b,P5_3,medium,example,5,FAIL,start <= r <= end,0.9,32,[main.array_bounds.3] line 20 array 'out' upper bound in out[(signed long int)(r - start)]: FAILURE | [main.array_bounds.4] line 20 array 'buf' upper bound in buf[(signed long int)r]: FAILURE | [main.assigns.6] line 20 Check that out[(signed long int)(r - start)] is assignable: FAILURE
+qwen7b,P5_4,medium,none,1,FAIL,0 <= off + i && off + i < CAP && 0 <= i && i < n,2.0,71,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.overflow.8] line 18 arithmetic overflow on signed + in off + i: FAILURE
+qwen7b,P5_4,medium,none,2,FAIL,off + i >= 0 && off + i < CAP && i >= 0 && i < n,6.3,223,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.overflow.8] line 18 arithmetic overflow on signed + in off + i: FAILURE
+qwen7b,P5_4,medium,none,3,FAIL,i >= 0 && i < n && off + i < CAP,2.1,73,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_4,medium,none,4,FAIL,0 <= off + i && off + i < CAP && 0 <= i && i < n,5.1,181,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.overflow.8] line 18 arithmetic overflow on signed + in off + i: FAILURE
+qwen7b,P5_4,medium,none,5,FAIL,off + i < CAP,7.4,260,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.overflow.7] line 17 arithmetic overflow on signed + in i + 1: FAILURE | [main.overflow.6] line 18 arithmetic overflow on signed + in off + i: FAILURE
+qwen7b,P5_4,medium,example,1,FAIL,off + i < CAP,1.9,66,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.overflow.7] line 17 arithmetic overflow on signed + in i + 1: FAILURE | [main.overflow.6] line 18 arithmetic overflow on signed + in off + i: FAILURE
+qwen7b,P5_4,medium,example,2,FAIL,i >= 0 && i < n && off + i >= 0 && off + i < CAP,1.5,52,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_4,medium,example,3,FAIL,i >= 0 && i < n && off + i >= 0 && off + i < CAP,5.8,204,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_4,medium,example,4,PASS,i >= 0 && i <= n,1.2,40,
+qwen7b,P5_4,medium,example,5,FAIL,i >= 0 && i < n && off + i < CAP,0.6,20,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_5,easy,none,1,FAIL,p + i < pkt + PKT_CAP,4.2,148,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.5] line 17 pointer relation: pointer outside object bounds in p + (signed long int)i: FAILURE
+qwen7b,P5_5,easy,none,2,FAIL,p + i < pkt + PKT_CAP - HDR,4.1,144,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.5] line 17 pointer relation: pointer outside object bounds in p + (signed long int)i: FAILURE
+qwen7b,P5_5,easy,none,3,FAIL,(p + i) < pkt + PKT_CAP && i < plen,6.2,217,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.5] line 17 pointer relation: pointer outside object bounds in p + (signed long int)i: FAILURE
+qwen7b,P5_5,easy,none,4,NO_INVARIANT,,5.3,185,. - This can be expressed as `p[i]` being within the range of `pkt` from `p[0]` to `p[PKT_CAP - HDR - 1]`.  **Loop Invariant:** ```c <p && i < plen && (p + i) < pkt + PKT_CAP && (p + i) >= pkt</p> ```
+qwen7b,P5_5,easy,none,5,FAIL,i < PKT_CAP,5.0,176,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.pointer_dereference.4] line 19 dereference failure: pointer outside object bounds in p[(signed long int)i]: FAILURE
+qwen7b,P5_5,easy,example,1,PASS,i <= plen,3.0,104,
+qwen7b,P5_5,easy,example,2,FAIL,p + i < pkt + PKT_CAP,1.5,53,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.5] line 17 pointer relation: pointer outside object bounds in p + (signed long int)i: FAILURE
+qwen7b,P5_5,easy,example,3,FAIL,p + i <= pkt + PKT_CAP && i <= plen,2.2,78,[main.pointer_arithmetic.5] line 17 pointer relation: pointer outside object bounds in p + (signed long int)i: FAILURE
+qwen7b,P5_5,easy,example,4,FAIL,i < plen && p + i < pkt + PKT_CAP && body + i < body + PKT_CAP,3.1,110,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_5,easy,example,5,PASS,i <= plen,2.1,75,
+qwen7b,P5_6,medium,none,1,FAIL,i - lag >= 0 && i - lag < N,4.8,169,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_6,medium,none,2,NO_INVARIANT,,4.5,157,"the index `i - lag` is less than the length of the array `buf`.  These two conditions together ensure that the array `buf` is accessed within its valid bounds, preventing out-of-bounds array accesses."
+qwen7b,P5_6,medium,none,3,FAIL,0 <= i - lag < N,2.4,83,[main.array_bounds.4] line 19 array 'buf' upper bound in buf[(signed long int)(i - lag)]: FAILURE
+qwen7b,P5_6,medium,none,4,FAIL,i - lag >= 0 && i - lag < N,4.1,145,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_6,medium,none,5,FAIL,i - lag >= 0 && i - lag < N,2.5,88,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_6,medium,example,1,FAIL,i - lag >= 0,1.9,66,[main.array_bounds.4] line 19 array 'buf' upper bound in buf[(signed long int)(i - lag)]: FAILURE
+qwen7b,P5_6,medium,example,2,PASS,i >= lag,1.0,34,
+qwen7b,P5_6,medium,example,3,FAIL,i >= lag && i < n,1.4,47,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_6,medium,example,4,FAIL,i - lag >= 0 && i < N,2.1,73,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'buf' upper bound in buf[(signed long int)(i - lag)]: FAILURE
+qwen7b,P5_6,medium,example,5,FAIL,i - lag >= 0 && i < n,0.9,30,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'buf' upper bound in buf[(signed long int)(i - lag)]: FAILURE
+qwen7b,P5_7,medium,none,1,FAIL,(k <= n) && (s + k <= buf + CAP) && (s + k > buf) && (out + k <= buf + CAP) && (out + k > buf),8.3,292,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.pointer.3] line 18 same object violation in out + (signed long int)k <= buf + (signed long int)64: FAILURE | [main.pointer.11] line 18 same object violation in out + (signed long int)k <= buf + (signed long int)64: FAILURE
+qwen7b,P5_7,medium,none,2,FAIL,k > 0 && off + k <= CAP && k <= n,6.7,236,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P5_7,medium,none,3,ERROR,s + k < buf + CAP` && `s + k >= buf` && `out + k < out + CAP` && `out + k >= out` && `k <= n,5.0,176,compile: t.c: In function 'main': / t.c:18:1: error: syntax error before '`' /      __CPROVER_loop_invariant(s + k < buf + CAP` && `s + k >= buf` && `out + k < out + CAP` && `out + k >= out` && `k <= n) / PARSING ERROR
+qwen7b,P5_7,medium,none,4,FAIL,s + k <= buf + CAP,6.1,215,[main.pointer_arithmetic.5] line 18 pointer relation: pointer outside object bounds in s + (signed long int)k: FAILURE
+qwen7b,P5_7,medium,none,5,PASS,off + k <= CAP && k <= n,3.7,132,
+qwen7b,P5_7,medium,example,1,FAIL,k < off,0.6,20,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.pointer_dereference.4] line 21 dereference failure: pointer outside object bounds in s[(signed long int)k]: FAILURE
+qwen7b,P5_7,medium,example,2,FAIL,off + k <= CAP,0.7,24,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 21 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.6] line 21 Check that out[(signed long int)k] is assignable: FAILURE
+qwen7b,P5_7,medium,example,3,FAIL,k >= 0,1.6,56,[main.array_bounds.2] line 21 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.6] line 21 Check that out[(signed long int)k] is assignable: FAILURE | [main.pointer_dereference.4] line 21 dereference failure: pointer outside object bounds in s[(signed long int)k]: FAILURE
+qwen7b,P5_7,medium,example,4,FAIL,k >= 0,1.3,45,[main.array_bounds.2] line 21 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.6] line 21 Check that out[(signed long int)k] is assignable: FAILURE | [main.pointer_dereference.4] line 21 dereference failure: pointer outside object bounds in s[(signed long int)k]: FAILURE
+qwen7b,P5_7,medium,example,5,PASS,k <= n,0.8,28,
+qwen7b,P6_1,easy,none,1,FAIL,d + i < buf + CAP,2.1,73,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.6] line 18 pointer relation: pointer outside object bounds in d + (signed long int)i: FAILURE
+qwen7b,P6_1,easy,none,2,FAIL,d + i <= buf + CAP,2.9,99,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.6] line 18 pointer relation: pointer outside object bounds in d + (signed long int)i: FAILURE | [main.pointer_arithmetic.9] line 18 pointer relation: pointer outside object bounds in d + (signed long int)i: FAILURE
+qwen7b,P6_1,easy,none,3,FAIL,d + i < buf + CAP,3.6,127,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.6] line 18 pointer relation: pointer outside object bounds in d + (signed long int)i: FAILURE
+qwen7b,P6_1,easy,none,4,FAIL,off + i < CAP,2.9,102,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 20 array 'src' upper bound in src[(signed long int)i]: FAILURE | [main.assigns.6] line 20 Check that d[(signed long int)i] is assignable: FAILURE
+qwen7b,P6_1,easy,none,5,FAIL,0 <= d + i - buf < CAP,3.4,120,[main.pointer_arithmetic.6] line 18 pointer relation: pointer outside object bounds in d + (signed long int)i: FAILURE | [main.pointer_arithmetic.9] line 18 pointer relation: pointer outside object bounds in d + (signed long int)i: FAILURE | [main.array_bounds.2] line 20 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,P6_1,easy,example,1,PASS,d == buf + off && i <= n && d + i <= buf + CAP,4.8,166,
+qwen7b,P6_1,easy,example,2,FAIL,off + i < CAP,2.4,84,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 20 array 'src' upper bound in src[(signed long int)i]: FAILURE | [main.assigns.6] line 20 Check that d[(signed long int)i] is assignable: FAILURE
+qwen7b,P6_1,easy,example,3,FAIL,d == buf + off + i && d <= buf + CAP,4.3,149,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_1,easy,example,4,FAIL,(d + i) >= buf && (d + i) < (buf + CAP),2.1,73,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.10] line 18 pointer relation: pointer outside object bounds in d + (signed long int)i: FAILURE | [main.pointer_arithmetic.13] line 18 pointer relation: pointer outside object bounds in d + (signed long int)i: FAILURE
+qwen7b,P6_1,easy,example,5,FAIL,d + i <= buf + CAP,2.1,72,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.6] line 18 pointer relation: pointer outside object bounds in d + (signed long int)i: FAILURE | [main.pointer_arithmetic.9] line 18 pointer relation: pointer outside object bounds in d + (signed long int)i: FAILURE
+qwen7b,P6_2,medium,none,1,FAIL,w <= CAP,3.5,124,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_2,medium,none,2,FAIL,w <= CAP,3.8,136,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_2,medium,none,3,FAIL,0 <= w <= CAP - 1,3.9,136,[main.array_bounds.3] line 20 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_2,medium,none,4,FAIL,w <= CAP,2.7,96,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_2,medium,none,5,FAIL,w < CAP,3.2,112,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_2,medium,example,1,FAIL,off <= w && w <= off + n,2.7,94,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_2,medium,example,2,FAIL,off <= w <= CAP,4.9,173,[main.array_bounds.3] line 20 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_2,medium,example,3,FAIL,w == off + i && w < CAP,1.9,65,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_2,medium,example,4,FAIL,w - off < CAP && i < n,5.9,205,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_2,medium,example,5,FAIL,w <= CAP,1.6,57,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.7] line 20 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_3,medium,none,1,FAIL,i <= len && i > 0,5.2,182,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_3,medium,none,2,FAIL,0 < i <= CAP,8.9,313,[main.array_bounds.3] line 16 array 'buf' upper bound in buf[(signed long int)i]: FAILURE | [main.array_bounds.4] line 16 array 'buf' upper bound in buf[(signed long int)(i - (unsigned int)1)]: FAILURE | [main.assigns.5] line 16 Check that buf[(signed long int)i] is assignable: FAILURE
+qwen7b,P6_3,medium,none,3,FAIL,0 <= i <= len && i <= CAP,4.3,151,[main.array_bounds.3] line 16 array 'buf' upper bound in buf[(signed long int)i]: FAILURE | [main.assigns.5] line 16 Check that buf[(signed long int)i] is assignable: FAILURE
+qwen7b,P6_3,medium,none,4,FAIL,len <= CAP && i <= len && buf[i] == buf[i - 1],5.0,175,[main.2] line 13 Check loop invariant before entry: FAILURE | [main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 14 array 'buf' upper bound in buf[(signed long int)(i - (unsigned int)1)]: FAILURE
+qwen7b,P6_3,medium,none,5,FAIL,i <= len && i > 0,2.4,86,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_3,medium,example,1,PASS,i <= len,1.2,42,
+qwen7b,P6_3,medium,example,2,PASS,i <= len,1.2,42,
+qwen7b,P6_3,medium,example,3,FAIL,i <= CAP,4.0,142,[main.array_bounds.3] line 16 array 'buf' upper bound in buf[(signed long int)i]: FAILURE | [main.assigns.5] line 16 Check that buf[(signed long int)i] is assignable: FAILURE
+qwen7b,P6_3,medium,example,4,FAIL,i >= 1,1.3,44,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 16 array 'buf' upper bound in buf[(signed long int)i]: FAILURE | [main.array_bounds.4] line 16 array 'buf' upper bound in buf[(signed long int)(i - (unsigned int)1)]: FAILURE
+qwen7b,P6_3,medium,example,5,FAIL,i >= 0,1.3,44,[main.array_bounds.3] line 16 array 'buf' upper bound in buf[(signed long int)i]: FAILURE | [main.array_bounds.4] line 16 array 'buf' upper bound in buf[(signed long int)(i - (unsigned int)1)]: FAILURE | [main.assigns.5] line 16 Check that buf[(signed long int)i] is assignable: FAILURE
+qwen7b,P6_4,medium,none,1,PASS,i >= 0 && i <= n,4.6,160,
+qwen7b,P6_4,medium,none,2,FAIL,off + i < CAP,4.0,142,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.overflow.7] line 17 arithmetic overflow on signed + in i + 1: FAILURE | [main.overflow.6] line 18 arithmetic overflow on signed + in off + i: FAILURE
+qwen7b,P6_4,medium,none,3,NO_INVARIANT,,6.3,223,ensures that the new index `off + i` is within the bounds of the arrays `buf` and `src`.  This invariant ensures that the loop does not access any out-of-bounds elements in the arrays `buf` and `src`.
+qwen7b,P6_4,medium,none,4,FAIL,0 <= off + i && off + i < CAP && 0 <= i && i < n,4.1,144,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.overflow.8] line 18 arithmetic overflow on signed + in off + i: FAILURE
+qwen7b,P6_4,medium,none,5,FAIL,off + i < CAP,2.2,77,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.overflow.7] line 17 arithmetic overflow on signed + in i + 1: FAILURE | [main.overflow.6] line 18 arithmetic overflow on signed + in off + i: FAILURE
+qwen7b,P6_4,medium,example,1,FAIL,off + i < CAP,1.6,56,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.overflow.7] line 17 arithmetic overflow on signed + in i + 1: FAILURE | [main.overflow.6] line 18 arithmetic overflow on signed + in off + i: FAILURE
+qwen7b,P6_4,medium,example,2,FAIL,i <= n && off + i < CAP,1.8,64,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 20 array 'buf' lower bound in buf[(signed long int)(off + i)]: FAILURE | [main.array_bounds.7] line 20 array 'src' lower bound in src[(signed long int)i]: FAILURE
+qwen7b,P6_4,medium,example,3,FAIL,off + i >= 0 && off + i < CAP,1.8,62,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.overflow.8] line 18 arithmetic overflow on signed + in off + i: FAILURE | [main.array_bounds.7] line 20 array 'src' lower bound in src[(signed long int)i]: FAILURE
+qwen7b,P6_4,medium,example,4,FAIL,off + i < CAP,1.6,55,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.overflow.7] line 17 arithmetic overflow on signed + in i + 1: FAILURE | [main.overflow.6] line 18 arithmetic overflow on signed + in off + i: FAILURE
+qwen7b,P6_4,medium,example,5,FAIL,i >= 0 && i < n && off + i < CAP,4.2,147,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_5,hard,none,1,FAIL,w >= 0 && w <= end,3.8,132,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 21 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.8] line 21 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_5,hard,none,2,FAIL,w >= 0 && w <= CAP - 1 && i < n && i >= 0,7.0,246,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 21 array 'buf' upper bound in buf[(signed long int)w]: FAILURE
+qwen7b,P6_5,hard,none,3,NO_INVARIANT,,4.1,145,"s beyond the array's capacity, preventing out-of-bounds writes above the array's ending index.  With this loop invariant, CBMC can prove that there are no out-of-bounds array accesses inside the loop."
+qwen7b,P6_5,hard,none,4,FAIL,w >= end - n && w < CAP,2.0,72,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 21 array 'buf' upper bound in buf[(signed long int)w]: FAILURE
+qwen7b,P6_5,hard,none,5,FAIL,w >= end - n && w < end,2.7,94,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 21 array 'buf' upper bound in buf[(signed long int)w]: FAILURE
+qwen7b,P6_5,hard,example,1,FAIL,w <= end && w >= 0,1.6,56,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 21 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.8] line 21 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_5,hard,example,2,FAIL,w >= 0 && w <= end,1.4,47,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 21 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.8] line 21 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_5,hard,example,3,FAIL,w >= 0 && w <= end && i <= n,1.4,49,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 21 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.8] line 21 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_5,hard,example,4,FAIL,0 <= w && w < CAP,3.1,110,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 21 array 'buf' upper bound in buf[(signed long int)w]: FAILURE
+qwen7b,P6_5,hard,example,5,FAIL,w >= 0 && w <= end - i,3.3,116,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 21 array 'buf' upper bound in buf[(signed long int)w]: FAILURE | [main.assigns.8] line 21 Check that buf[(signed long int)w] is assignable: FAILURE
+qwen7b,P6_6,medium,none,1,FAIL,i - lag >= 0 && i - lag < N,3.8,134,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_6,medium,none,2,FAIL,0 <= i - lag && i - lag < N,4.0,142,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_6,medium,none,3,FAIL,0 <= i - lag && i - lag < N,4.7,162,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_6,medium,none,4,PASS,i >= lag && i - lag >= 0 && i <= n,3.3,116,
+qwen7b,P6_6,medium,none,5,FAIL,i >= lag && i < n && i - lag < N,4.7,165,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_6,medium,example,1,FAIL,i - lag >= 0,0.6,21,[main.array_bounds.3] line 19 array 'out' upper bound in out[(signed long int)(i - lag)]: FAILURE | [main.assigns.5] line 19 Check that out[(signed long int)(i - lag)] is assignable: FAILURE
+qwen7b,P6_6,medium,example,2,FAIL,i <= n,1.2,41,[main.array_bounds.3] line 19 array 'out' upper bound in out[(signed long int)(i - lag)]: FAILURE | [main.assigns.5] line 19 Check that out[(signed long int)(i - lag)] is assignable: FAILURE
+qwen7b,P6_6,medium,example,3,FAIL,i <= n,1.5,53,[main.array_bounds.3] line 19 array 'out' upper bound in out[(signed long int)(i - lag)]: FAILURE | [main.assigns.5] line 19 Check that out[(signed long int)(i - lag)] is assignable: FAILURE
+qwen7b,P6_6,medium,example,4,FAIL,i >= lag && i < n,0.6,22,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_6,medium,example,5,FAIL,i - lag >= 0 && i - lag < N,0.8,29,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_7,easy,none,1,FAIL,i < hi,3.8,135,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_7,easy,none,2,FAIL,i >= lo && i < hi,3.8,134,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_7,easy,none,3,ERROR,tags: <inv>i < hi,3.2,113,compile: t.c: In function 'main': / t.c:16:1: error: syntax error before ':' /      __CPROVER_loop_invariant(tags: <inv>i < hi) / PARSING ERROR
+qwen7b,P6_7,easy,none,4,FAIL,0 <= i && i < hi,4.6,161,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_7,easy,none,5,NO_INVARIANT,,4.9,174," always within the bounds of the array `buf`, which has a capacity of `CAP`.  This invariant guarantees that the loop will not access elements outside the array bounds or dereference invalid pointers."
+qwen7b,P6_7,easy,example,1,FAIL,i < hi && i >= lo,0.7,23,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_7,easy,example,2,PASS,i <= hi,1.2,41,
+qwen7b,P6_7,easy,example,3,FAIL,lo <= i < hi,1.7,58,[main.2] line 15 Check loop invariant before entry: FAILURE | [main.array_bounds.2] line 18 array 'buf' upper bound in buf[(signed long int)i]: FAILURE | [main.assigns.5] line 18 Check that buf[(signed long int)i] is assignable: FAILURE
+qwen7b,P6_7,easy,example,4,FAIL,i < hi,1.2,42,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P6_7,easy,example,5,FAIL,i < hi,1.1,40,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_1,easy,none,1,FAIL,i < n,1.7,58,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_1,easy,none,2,PASS,i <= n,2.4,85,
+qwen7b,P7_1,easy,none,3,FAIL,0 <= a && a + n <= 2^32,1.5,54,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.pointer.1] line 18 same object violation in ((signed int *)NULL) <= a: FAILURE | [main.pointer.5] line 18 same object violation in ((signed int *)NULL) <= a: FAILURE
+qwen7b,P7_1,easy,none,4,FAIL,0 <= i && i < n,3.4,119,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_1,easy,none,5,FAIL,a != NULL && i < n,1.9,67,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_1,easy,example,1,FAIL,i < n,1.2,41,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_1,easy,example,2,FAIL,i < n,1.5,52,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_1,easy,example,3,FAIL,i < n,0.6,20,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_1,easy,example,4,FAIL,i < n,1.2,41,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_1,easy,example,5,FAIL,a + i < a + n,0.6,22,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer_arithmetic.17] line 18 pointer relation: pointer outside object bounds in a + (signed long int)i: FAILURE
+qwen7b,P7_2,easy,none,1,PASS,i <= n,4.0,140,
+qwen7b,P7_2,easy,none,2,FAIL,i < n,2.2,76,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_2,easy,none,3,FAIL,a != NULL && i < n,4.9,173,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_2,easy,none,4,FAIL,0 <= i < n && a != NULL,1.8,62,[main.2] line 18 Check loop invariant before entry: FAILURE | [main.array_bounds.2] line 21 array 'src' upper bound in src[(signed long int)i]: FAILURE | [main.assigns.5] line 21 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,P7_2,easy,none,5,FAIL,a != NULL && i < n && i >= 0,4.8,171,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_2,easy,example,1,FAIL,a != NULL && i < n,1.1,38,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_2,easy,example,2,FAIL,i < n,1.6,55,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_2,easy,example,3,FAIL,i < n,1.2,41,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_2,easy,example,4,FAIL,i < n,1.2,41,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_2,easy,example,5,FAIL,i < n,1.3,42,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_3,medium,none,1,FAIL,w <= n,3.8,131,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.7] line 22 Check that out[(signed long int)w] is assignable: FAILURE | [main.pointer_dereference.11] line 22 dereference failure: pointer outside object bounds in out[(signed long int)w]: FAILURE
+qwen7b,P7_3,medium,none,2,FAIL,w < n,1.4,48,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_3,medium,none,3,FAIL,r < n && w < n,3.5,124,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_3,medium,none,4,FAIL,w <= n,1.1,40,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.7] line 22 Check that out[(signed long int)w] is assignable: FAILURE | [main.pointer_dereference.11] line 22 dereference failure: pointer outside object bounds in out[(signed long int)w]: FAILURE
+qwen7b,P7_3,medium,none,5,FAIL,w <= n,2.5,90,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.7] line 22 Check that out[(signed long int)w] is assignable: FAILURE | [main.pointer_dereference.11] line 22 dereference failure: pointer outside object bounds in out[(signed long int)w]: FAILURE
+qwen7b,P7_3,medium,example,1,FAIL,r < n && w == r,2.4,82,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_3,medium,example,2,FAIL,w <= n,1.3,47,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.7] line 22 Check that out[(signed long int)w] is assignable: FAILURE | [main.pointer_dereference.11] line 22 dereference failure: pointer outside object bounds in out[(signed long int)w]: FAILURE
+qwen7b,P7_3,medium,example,3,PASS,w == r,0.3,9,
+qwen7b,P7_3,medium,example,4,FAIL,w < n,1.7,60,[main.3] line 19 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_3,medium,example,5,FAIL,w <= n,1.2,42,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.7] line 22 Check that out[(signed long int)w] is assignable: FAILURE | [main.pointer_dereference.11] line 22 dereference failure: pointer outside object bounds in out[(signed long int)w]: FAILURE
+qwen7b,P7_4,easy,none,1,FAIL,i < n,1.7,60,[main.3] line 22 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_4,easy,none,2,FAIL,recs != NULL && i < n,3.9,139,[main.3] line 22 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_4,easy,none,3,FAIL,i < n,1.8,61,[main.3] line 22 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_4,easy,none,4,FAIL,i < n,2.1,73,[main.3] line 22 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_4,easy,none,5,FAIL,recs != NULL && i < n,3.8,134,[main.3] line 22 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_4,easy,example,1,PASS,i <= n,1.6,54,
+qwen7b,P7_4,easy,example,2,PASS,i <= n,1.2,41,
+qwen7b,P7_4,easy,example,3,FAIL,i != n,1.7,58,[main.3] line 22 Check that loop invariant is preserved: FAILURE | [main.assigns.5] line 25 Check that recs[(signed long int)i] is assignable: FAILURE | [main.pointer_dereference.11] line 25 dereference failure: pointer outside object bounds in recs[(signed long int)i]: FAILURE
+qwen7b,P7_4,easy,example,4,FAIL,i < n,1.2,42,[main.3] line 22 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_4,easy,example,5,FAIL,i < n,1.2,41,[main.3] line 22 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_5,medium,none,1,FAIL,i <= n && i <= N && buf != NULL && left >= 0,5.6,197,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.assigns.7] line 21 Check that buf[(signed long int)i] is assignable: FAILURE | [main.pointer_dereference.11] line 21 dereference failure: pointer outside object bounds in buf[(signed long int)i]: FAILURE
+qwen7b,P7_5,medium,none,2,FAIL,i <= n,1.6,55,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.assigns.7] line 21 Check that buf[(signed long int)i] is assignable: FAILURE | [main.pointer_dereference.11] line 21 dereference failure: pointer outside object bounds in buf[(signed long int)i]: FAILURE
+qwen7b,P7_5,medium,none,3,PASS,0 <= i && i <= n && 0 <= left && left <= n && i + left == n,4.2,149,
+qwen7b,P7_5,medium,none,4,FAIL,i < n,2.8,96,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_5,medium,none,5,FAIL,0 <= i <= n && 0 <= left <= n && buf != NULL,4.0,142,[main.assigns.7] line 21 Check that buf[(signed long int)i] is assignable: FAILURE | [main.pointer_dereference.11] line 21 dereference failure: pointer outside object bounds in buf[(signed long int)i]: FAILURE
+qwen7b,P7_5,medium,example,1,FAIL,i < n && left >= 0,1.9,67,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_5,medium,example,2,FAIL,0 <= i <= n && left >= 0,1.7,60,[main.assigns.7] line 21 Check that buf[(signed long int)i] is assignable: FAILURE | [main.pointer_dereference.11] line 21 dereference failure: pointer outside object bounds in buf[(signed long int)i]: FAILURE
+qwen7b,P7_5,medium,example,3,PASS,i <= n && left == n - i,0.4,15,
+qwen7b,P7_5,medium,example,4,FAIL,i < n,1.8,63,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_5,medium,example,5,FAIL,i < n && left > 0,1.6,57,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_6,medium,none,1,NO_INVARIANT,,2.6,89,"oes not access an out-of-bounds element of the array.  **Invariant**: `i <= n`  This expression ensures that the index `i` does not exceed the bounds of the array `a`, preventing out-of-bounds access."
+qwen7b,P7_6,medium,none,2,PASS,i <= n,4.1,144,
+qwen7b,P7_6,medium,none,3,FAIL,i <= n && i < N,5.3,188,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,P7_6,medium,none,4,PASS,i <= n,1.8,64,
+qwen7b,P7_6,medium,none,5,PASS,i < n + 1 && i >= 0,4.5,158,
+qwen7b,P7_6,medium,example,1,FAIL,i <= n + 1,1.3,46,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.pointer_dereference.17] line 18 dereference failure: pointer outside object bounds in a[(signed long int)i]: FAILURE
+qwen7b,P7_6,medium,example,2,PASS,i <= n,1.1,40,
+qwen7b,P7_6,medium,example,3,PASS,i < n + 1,0.8,29,
+qwen7b,P7_6,medium,example,4,PASS,i < n + 1,1.1,40,
+qwen7b,P7_6,medium,example,5,PASS,i < n + 1,1.3,46,
+qwen7b,P7_7,medium,none,1,FAIL,i < n && k < 2 * n,4.3,151,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.11] line 24 Check that nw[(signed long int)k] is assignable: FAILURE | [main.pointer_dereference.41] line 24 dereference failure: pointer outside object bounds in nw[(signed long int)k]: FAILURE
+qwen7b,P7_7,medium,none,2,FAIL,k <= 2 * n,4.3,151,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.9] line 22 Check that nw[(signed long int)k] is assignable: FAILURE | [main.pointer_dereference.29] line 22 dereference failure: pointer outside object bounds in nw[(signed long int)k]: FAILURE
+qwen7b,P7_7,medium,none,3,FAIL,i < n && k < 2 * n,4.4,154,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.11] line 24 Check that nw[(signed long int)k] is assignable: FAILURE | [main.pointer_dereference.41] line 24 dereference failure: pointer outside object bounds in nw[(signed long int)k]: FAILURE
+qwen7b,P7_7,medium,none,4,FAIL,k < 2 * n,5.3,187,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.11] line 24 Check that nw[(signed long int)k] is assignable: FAILURE | [main.pointer_dereference.41] line 24 dereference failure: pointer outside object bounds in nw[(signed long int)k]: FAILURE
+qwen7b,P7_7,medium,none,5,FAIL,k <= 2 * n,2.6,91,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.9] line 22 Check that nw[(signed long int)k] is assignable: FAILURE | [main.pointer_dereference.29] line 22 dereference failure: pointer outside object bounds in nw[(signed long int)k]: FAILURE
+qwen7b,P7_7,medium,example,1,FAIL,k <= 2 * n,6.1,211,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.9] line 22 Check that nw[(signed long int)k] is assignable: FAILURE | [main.pointer_dereference.29] line 22 dereference failure: pointer outside object bounds in nw[(signed long int)k]: FAILURE
+qwen7b,P7_7,medium,example,2,FAIL,i < n && k < 2 * n,2.5,86,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.11] line 24 Check that nw[(signed long int)k] is assignable: FAILURE | [main.pointer_dereference.41] line 24 dereference failure: pointer outside object bounds in nw[(signed long int)k]: FAILURE
+qwen7b,P7_7,medium,example,3,PASS,k == 2 * i,0.4,12,
+qwen7b,P7_7,medium,example,4,FAIL,k <= 2 * n,1.8,63,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.9] line 22 Check that nw[(signed long int)k] is assignable: FAILURE | [main.pointer_dereference.29] line 22 dereference failure: pointer outside object bounds in nw[(signed long int)k]: FAILURE
+qwen7b,P7_7,medium,example,5,FAIL,k <= 2 * n,2.2,75,[main.3] line 19 Check that loop invariant is preserved: FAILURE | [main.assigns.9] line 22 Check that nw[(signed long int)k] is assignable: FAILURE | [main.pointer_dereference.29] line 22 dereference failure: pointer outside object bounds in nw[(signed long int)k]: FAILURE
+qwen7b,P8_1,easy,none,1,FAIL,i < max && i < CAP,3.7,131,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_1,easy,none,2,FAIL,i <= CAP && i <= max && (i != max || s[i] != '\0'),5.4,190,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 14 array 's' upper bound in s[(signed long int)i]: FAILURE | [main.array_bounds.6] line 14 array 's' upper bound in s[(signed long int)i]: FAILURE
+qwen7b,P8_1,easy,none,3,FAIL,i < CAP,1.3,44,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_1,easy,none,4,PASS,i <= max && i <= CAP,6.8,240,
+qwen7b,P8_1,easy,none,5,FAIL,i <= max && i < CAP,3.1,108,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_1,easy,example,1,PASS,i <= max && i <= CAP,1.4,46,
+qwen7b,P8_1,easy,example,2,FAIL,i < max && i < CAP,1.3,45,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_1,easy,example,3,FAIL,i <= max && i < CAP,1.5,54,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_1,easy,example,4,FAIL,i < CAP,0.8,29,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_1,easy,example,5,FAIL,i < max && i < CAP,1.0,34,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_2,easy,none,1,PASS,k <= len,2.8,99,
+qwen7b,P8_2,easy,none,2,FAIL,k < len,3.6,126,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_2,easy,none,3,FAIL,k < CAP && s[k] != '\0',3.6,127,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_2,easy,none,4,FAIL,s[k] != '\0' && k <= len,1.6,55,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 15 array 's' upper bound in s[(signed long int)k]: FAILURE
+qwen7b,P8_2,easy,none,5,PASS,k <= len,4.2,148,
+qwen7b,P8_2,easy,example,1,FAIL,k < CAP,1.4,49,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_2,easy,example,2,PASS,k < len + 1,1.6,58,
+qwen7b,P8_2,easy,example,3,PASS,k <= len,0.6,19,
+qwen7b,P8_2,easy,example,4,PASS,k <= len,1.3,46,
+qwen7b,P8_2,easy,example,5,PASS,k <= len,1.2,42,
+qwen7b,P8_3,medium,none,1,FAIL,i < max && i < CAP,5.7,200,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_3,medium,none,2,FAIL,i < max && i < CAP,2.0,69,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_3,medium,none,3,FAIL,i < max && i < CAP,2.9,102,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_3,medium,none,4,FAIL,i < max && i < CAP,3.1,110,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_3,medium,none,5,PASS,i >= 0 && i <= max,4.0,140,
+qwen7b,P8_3,medium,example,1,FAIL,i < max && i < CAP,1.4,47,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_3,medium,example,2,FAIL,i < max && i < CAP,1.6,57,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_3,medium,example,3,FAIL,i < max && i < CAP,1.7,59,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_3,medium,example,4,FAIL,i < max,1.9,66,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_3,medium,example,5,FAIL,i < max && i < CAP,3.3,116,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_4,easy,none,1,NO_INVARIANT,,2.4,84," `s[k]` is valid within the bounds of the array. Here is the loop invariant:  ```c <k < CAP> ```  This ensures that `k` is always within the bounds of the array `s`, preventing out-of-bounds accesses."
+qwen7b,P8_4,easy,none,2,PASS,k <= len,5.3,188,
+qwen7b,P8_4,easy,none,3,FAIL,k < CAP,1.9,67,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_4,easy,none,4,FAIL,k < CAP,3.2,112,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_4,easy,none,5,PASS,k <= len,5.9,207,
+qwen7b,P8_4,easy,example,1,PASS,k <= len,1.4,49,
+qwen7b,P8_4,easy,example,2,PASS,k <= len && k < CAP,1.2,41,
+qwen7b,P8_4,easy,example,3,PASS,k <= len,1.8,60,
+qwen7b,P8_4,easy,example,4,PASS,k <= len,1.7,58,
+qwen7b,P8_4,easy,example,5,FAIL,k < len,0.9,30,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_5,medium,none,1,NO_INVARIANT,,5.2,181," = '\0'` and `s[p]` is dereferenced inside the loop, these conditions are necessary to guarantee that no invalid pointer dereferences occur.  Thus, the loop invariant <inv> is:  `p <= len && p <= CAP`"
+qwen7b,P8_5,medium,none,2,ERROR,"p <= len && s[p-1] != '\0' && spaces == count_spaces(s, p-1)",9.3,328,instrument: Loading CPROVER C library (arm64) / Adding the cprover_contracts library (arm64) / Instrumenting harness function 'main' / Loop invariant is not side-effect free.
+qwen7b,P8_5,medium,none,3,PASS,0 <= p && p <= len,4.2,148,
+qwen7b,P8_5,medium,none,4,PASS,p <= len && s[len] == '\0',5.8,207,
+qwen7b,P8_5,medium,none,5,PASS,(p <= len),4.2,145,
+qwen7b,P8_5,medium,example,1,PASS,p < len + 1,1.2,42,
+qwen7b,P8_5,medium,example,2,PASS,p <= len,1.3,44,
+qwen7b,P8_5,medium,example,3,PASS,p <= len,1.3,44,
+qwen7b,P8_5,medium,example,4,PASS,p <= len,2.1,75,
+qwen7b,P8_5,medium,example,5,PASS,p <= len,0.9,33,
+qwen7b,P8_6,medium,none,1,PASS,i <= len && i >= 0,2.6,91,
+qwen7b,P8_6,medium,none,2,PASS,i <= len,3.5,125,
+qwen7b,P8_6,medium,none,3,PASS,i >= 0 && i <= len,1.6,58,
+qwen7b,P8_6,medium,none,4,PASS,i <= len && i <= CAP,3.7,130,
+qwen7b,P8_6,medium,none,5,ERROR,"i < len && i >= 0 && s[i] is a valid array element in the range [0, len)",4.1,145,"compile: t.c: In function 'main': / t.c:14:1: error: syntax error before 'is' /      __CPROVER_loop_invariant(i < len && i >= 0 && s[i] is a valid array element in the range [0, len)) / PARSING ERROR"
+qwen7b,P8_6,medium,example,1,FAIL,i > 0 && i <= len,1.9,67,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_6,medium,example,2,FAIL,i > 0,1.6,56,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 13 array 's' upper bound in s[(signed long int)(i - (unsigned int)1)]: FAILURE
+qwen7b,P8_6,medium,example,3,FAIL,i <= len && i <= CAP && i > 0,1.0,34,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,P8_6,medium,example,4,PASS,i <= len,0.6,20,
+qwen7b,P8_6,medium,example,5,PASS,0 <= i && i <= len,2.7,94,
+qwen7b,P8_7,easy,none,1,FAIL,0 <= k <= len,2.3,82,[main.array_bounds.3] line 14 array 'line' upper bound in line[(signed long int)k]: FAILURE
+qwen7b,P8_7,easy,none,2,PASS,k <= len,5.7,202,
+qwen7b,P8_7,easy,none,3,PASS,k <= len,1.6,56,
+qwen7b,P8_7,easy,none,4,PASS,k <= len,3.5,122,
+qwen7b,P8_7,easy,none,5,PASS,k <= len,3.2,114,
+qwen7b,P8_7,easy,example,1,PASS,k <= len,1.1,36,
+qwen7b,P8_7,easy,example,2,PASS,k <= len && k < CAP,1.7,59,
+qwen7b,P8_7,easy,example,3,PASS,k <= len,1.3,44,
+qwen7b,P8_7,easy,example,4,PASS,k <= len,1.4,50,
+qwen7b,P8_7,easy,example,5,PASS,k <= len,2.0,70,
+qwen7b,P9_1,easy,none,1,FAIL,i < n && v < BINS && hist[v] <= BINS,4.0,140,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_1,easy,none,2,FAIL,v < BINS,3.7,130,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 19 array 'data' upper bound in data[(signed long int)i]: FAILURE
+qwen7b,P9_1,easy,none,3,FAIL,i < n && 0 <= v < BINS,1.4,48,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_1,easy,none,4,NO_INVARIANT,,5.4,190,"ins `j` in the histogram, the value of `hist[j]` remains unchanged from its initial value `old_hist[j]`. This ensures that the histogram is not being modified by any invalid or out-of-bounds accesses."
+qwen7b,P9_1,easy,none,5,FAIL,v < BINS,2.0,69,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 19 array 'data' upper bound in data[(signed long int)i]: FAILURE
+qwen7b,P9_1,easy,example,1,FAIL,i < n,1.2,42,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_1,easy,example,2,FAIL,i != n,1.2,41,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 19 array 'data' upper bound in data[(signed long int)i]: FAILURE
+qwen7b,P9_1,easy,example,3,FAIL,v < BINS,1.0,35,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 19 array 'data' upper bound in data[(signed long int)i]: FAILURE
+qwen7b,P9_1,easy,example,4,FAIL,i < n,1.2,42,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_1,easy,example,5,FAIL,i < n,1.2,43,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_2,easy,none,1,ERROR,0 <= i && i < n && (idx < TBL || idx == TBL - 1),6.7,235,compile: t.c: In function 'main': / t.c:17:1: error: failed to find symbol 'idx' /      __CPROVER_loop_invariant(0 <= i && i < n && (idx < TBL || idx == TBL - 1)) / CONVERSION ERROR
+qwen7b,P9_2,easy,none,2,ERROR,i < n && 0 <= idx < TBL,3.2,113,compile: t.c: In function 'main': / t.c:17:1: error: failed to find symbol 'idx' /      __CPROVER_loop_invariant(i < n && 0 <= idx < TBL) / CONVERSION ERROR
+qwen7b,P9_2,easy,none,3,ERROR,idx < TBL,5.2,184,compile: t.c: In function 'main': / t.c:17:1: error: failed to find symbol 'idx' /      __CPROVER_loop_invariant(idx < TBL) / CONVERSION ERROR
+qwen7b,P9_2,easy,none,4,ERROR,idx < TBL,4.0,142,compile: t.c: In function 'main': / t.c:17:1: error: failed to find symbol 'idx' /      __CPROVER_loop_invariant(idx < TBL) / CONVERSION ERROR
+qwen7b,P9_2,easy,none,5,ERROR,0 <= idx && idx < TBL,5.0,175,compile: t.c: In function 'main': / t.c:17:1: error: failed to find symbol 'idx' /      __CPROVER_loop_invariant(0 <= idx && idx < TBL) / CONVERSION ERROR
+qwen7b,P9_2,easy,example,1,ERROR,idx < TBL,1.5,50,compile: t.c: In function 'main': / t.c:17:1: error: failed to find symbol 'idx' /      __CPROVER_loop_invariant(idx < TBL) / CONVERSION ERROR
+qwen7b,P9_2,easy,example,2,ERROR,idx < TBL,0.6,20,compile: t.c: In function 'main': / t.c:17:1: error: failed to find symbol 'idx' /      __CPROVER_loop_invariant(idx < TBL) / CONVERSION ERROR
+qwen7b,P9_2,easy,example,3,ERROR,idx < TBL,0.7,26,compile: t.c: In function 'main': / t.c:17:1: error: failed to find symbol 'idx' /      __CPROVER_loop_invariant(idx < TBL) / CONVERSION ERROR
+qwen7b,P9_2,easy,example,4,ERROR,idx < TBL,1.7,59,compile: t.c: In function 'main': / t.c:17:1: error: failed to find symbol 'idx' /      __CPROVER_loop_invariant(idx < TBL) / CONVERSION ERROR
+qwen7b,P9_2,easy,example,5,ERROR,idx < TBL,1.7,60,compile: t.c: In function 'main': / t.c:17:1: error: failed to find symbol 'idx' /      __CPROVER_loop_invariant(idx < TBL) / CONVERSION ERROR
+qwen7b,P9_3,easy,none,1,FAIL,i < n && idx >= 0 && idx < CAP,4.2,146,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_3,easy,none,2,FAIL,i < n && idx >= 0 && idx < CAP,2.4,86,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_3,easy,none,3,NO_INVARIANT,,4.5,159, i < n && idx >= 0 && idx < CAP ```  This invariant ensures that `i` is within the bounds of the `keys` array and that `idx` is within the bounds of the `seen` array during each iteration of the loop.
+qwen7b,P9_3,easy,none,4,FAIL,i < n && idx >= 0 && idx < CAP,6.7,236,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_3,easy,none,5,FAIL,idx >= 0 && idx < CAP,5.0,178,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'keys' upper bound in keys[(signed long int)i]: FAILURE
+qwen7b,P9_3,easy,example,1,FAIL,0 <= idx && idx < CAP,1.8,63,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'keys' upper bound in keys[(signed long int)i]: FAILURE
+qwen7b,P9_3,easy,example,2,FAIL,idx >= 0 && idx < CAP,0.7,25,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'keys' upper bound in keys[(signed long int)i]: FAILURE
+qwen7b,P9_3,easy,example,3,FAIL,0 <= idx && idx < CAP,0.7,26,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'keys' upper bound in keys[(signed long int)i]: FAILURE
+qwen7b,P9_3,easy,example,4,FAIL,i < n && idx >= 0 && idx < CAP,1.2,42,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_3,easy,example,5,FAIL,idx >= 0 && idx < CAP,1.3,46,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'keys' upper bound in keys[(signed long int)i]: FAILURE
+qwen7b,P9_4,medium,none,1,FAIL,i < N && (base + i) % SLOTS < SLOTS,5.1,178,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_4,medium,none,2,NO_INVARIANT,,5.1,181,"ds of the `ring` array.  This invariant holds before the loop starts and after every iteration, ensuring that there are no out-of-bounds array accesses or invalid pointer dereferences inside the loop."
+qwen7b,P9_4,medium,none,3,FAIL,i < N && (base + i) % SLOTS < SLOTS,5.3,188,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_4,medium,none,4,FAIL,i <= n,4.7,166,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'data' upper bound in data[(signed long int)i]: FAILURE
+qwen7b,P9_4,medium,none,5,FAIL,left <= N && (base + i) % SLOTS < SLOTS,1.7,60,[main.array_bounds.4] line 20 array 'data' upper bound in data[(signed long int)i]: FAILURE
+qwen7b,P9_4,medium,example,1,FAIL,i < n && (base + i) % SLOTS < SLOTS,2.4,84,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_4,medium,example,2,FAIL,i <= n && (base + i) % SLOTS < SLOTS,4.8,169,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'data' upper bound in data[(signed long int)i]: FAILURE
+qwen7b,P9_4,medium,example,3,FAIL,0 <= (base + i) % SLOTS && (base + i) % SLOTS < SLOTS && 0 <= i && i < N,3.4,117,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_4,medium,example,4,FAIL,i <= n && (base + i) % SLOTS < SLOTS,4.1,144,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 20 array 'data' upper bound in data[(signed long int)i]: FAILURE
+qwen7b,P9_4,medium,example,5,FAIL,i <= n && (base + i) % SLOTS < SLOTS && i < N,2.1,73,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_5,easy,none,1,FAIL,i * 3 < OUT && i < n,3.2,113,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_5,easy,none,2,FAIL,j <= OUT,3.3,118,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_5,easy,none,3,FAIL,j < OUT,7.6,268,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_5,easy,none,4,FAIL,j < OUT,2.2,78,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_5,easy,none,5,FAIL,j < OUT,3.9,136,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_5,easy,example,1,FAIL,i < n && j < OUT,1.9,63,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_5,easy,example,2,FAIL,j < OUT,1.2,41,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_5,easy,example,3,FAIL,j < OUT,1.7,60,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_5,easy,example,4,FAIL,j < OUT,0.7,24,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_5,easy,example,5,FAIL,j < OUT,1.5,53,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_6,medium,none,1,FAIL,w <= CAP && (w == 0 || out[w-1] > 0),6.0,210,[main.array_bounds.7] line 19 array 'in' upper bound in in[(signed long int)i]: FAILURE | [main.array_bounds.9] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_6,medium,none,2,FAIL,w < CAP,2.7,96,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'in' upper bound in in[(signed long int)i]: FAILURE | [main.array_bounds.6] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_6,medium,none,3,FAIL,w < CAP,1.8,65,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'in' upper bound in in[(signed long int)i]: FAILURE | [main.array_bounds.6] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_6,medium,none,4,FAIL,w <= CAP,2.5,89,[main.array_bounds.4] line 19 array 'in' upper bound in in[(signed long int)i]: FAILURE | [main.array_bounds.6] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_6,medium,none,5,FAIL,w <= CAP,2.7,95,[main.array_bounds.4] line 19 array 'in' upper bound in in[(signed long int)i]: FAILURE | [main.array_bounds.6] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_6,medium,example,1,FAIL,w <= CAP,1.2,40,[main.array_bounds.4] line 19 array 'in' upper bound in in[(signed long int)i]: FAILURE | [main.array_bounds.6] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_6,medium,example,2,FAIL,w <= CAP,0.7,24,[main.array_bounds.4] line 19 array 'in' upper bound in in[(signed long int)i]: FAILURE | [main.array_bounds.6] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_6,medium,example,3,FAIL,0 <= w && w <= CAP,1.3,47,[main.array_bounds.4] line 19 array 'in' upper bound in in[(signed long int)i]: FAILURE | [main.array_bounds.6] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_6,medium,example,4,FAIL,w <= CAP,0.7,24,[main.array_bounds.4] line 19 array 'in' upper bound in in[(signed long int)i]: FAILURE | [main.array_bounds.6] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_6,medium,example,5,FAIL,w < CAP,0.9,32,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'in' upper bound in in[(signed long int)i]: FAILURE | [main.array_bounds.6] line 20 array 'in' upper bound in in[(signed long int)i]: FAILURE
+qwen7b,P9_7,easy,none,1,FAIL,i < BUCKETS,1.9,64,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_7,easy,none,2,NO_INVARIANT,,6.6,235,KETS - 1) < BUCKETS`: Ensures that `keys[i] & (BUCKETS - 1)` is within the bounds of the `cnt` array.  This invariant ensures that both the `keys` and `cnt` arrays are accessed safely within the loop.
+qwen7b,P9_7,easy,none,3,FAIL,0 <= keys[i] && keys[i] < N && 0 <= keys[i] & (BUCKETS - 1) && keys[i] & (BUCKETS - 1) < BUCKETS,6.6,232,[main.2] line 15 Check loop invariant before entry: FAILURE | [main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.12] line 16 array 'keys' upper bound in keys[(signed long int)i]: FAILURE
+qwen7b,P9_7,easy,none,4,FAIL,i < n && keys[i] & (BUCKETS - 1) < BUCKETS,7.1,252,[main.2] line 15 Check loop invariant before entry: FAILURE | [main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,P9_7,easy,none,5,FAIL,0 <= keys[i] & (BUCKETS - 1) && (keys[i] & (BUCKETS - 1)) < BUCKETS,2.0,71,[main.array_bounds.8] line 16 array 'keys' upper bound in keys[(signed long int)i]: FAILURE | [main.array_bounds.9] line 16 array 'keys' upper bound in keys[(signed long int)i]: FAILURE | [main.array_bounds.12] line 16 array 'keys' upper bound in keys[(signed long int)i]: FAILURE
+qwen7b,P9_7,easy,example,1,FAIL,0 <= keys[i] & (BUCKETS - 1) < BUCKETS,2.0,71,[main.array_bounds.5] line 16 array 'keys' upper bound in keys[(signed long int)i]: FAILURE | [main.array_bounds.7] line 16 array 'keys' upper bound in keys[(signed long int)i]: FAILURE
+qwen7b,P9_7,easy,example,2,FAIL,keys[i] & (BUCKETS - 1) < BUCKETS,1.1,37,[main.2] line 15 Check loop invariant before entry: FAILURE | [main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 16 array 'keys' upper bound in keys[(signed long int)i]: FAILURE
+qwen7b,P9_7,easy,example,3,FAIL,0 <= keys[i] & (BUCKETS - 1) < BUCKETS,1.5,54,[main.array_bounds.5] line 16 array 'keys' upper bound in keys[(signed long int)i]: FAILURE | [main.array_bounds.7] line 16 array 'keys' upper bound in keys[(signed long int)i]: FAILURE
+qwen7b,P9_7,easy,example,4,FAIL,0 <= keys[i] & (BUCKETS - 1) < BUCKETS,2.0,67,[main.array_bounds.5] line 16 array 'keys' upper bound in keys[(signed long int)i]: FAILURE | [main.array_bounds.7] line 16 array 'keys' upper bound in keys[(signed long int)i]: FAILURE
+qwen7b,P9_7,easy,example,5,FAIL,i < n,1.2,41,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_1,medium,none,1,FAIL,i <= n - 2,2.7,94,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_1,medium,none,2,FAIL,i <= n - 2,6.3,224,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_1,medium,none,3,FAIL,i + 4 <= n,5.4,192,[main.2] line 13 Check loop invariant before entry: FAILURE | [main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE
+qwen7b,X1_1,medium,none,4,FAIL,i < n && i + 2 <= n,3.8,134,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_1,medium,none,5,FAIL,i + 2 <= n,2.3,81,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.7] line 16 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_1,medium,example,1,FAIL,i <= n - 2,1.8,61,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_1,medium,example,2,PASS,i <= n,2.0,69,
+qwen7b,X1_1,medium,example,3,FAIL,i + 2 <= n,0.4,12,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.7] line 16 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_1,medium,example,4,FAIL,i + 2 <= n,1.7,59,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.7] line 16 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_1,medium,example,5,FAIL,i + 2 <= n,1.4,50,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.7] line 16 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_2,medium,none,1,FAIL,i + 3 <= n,4.4,155,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 17 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.8] line 17 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,X1_2,medium,none,2,FAIL,i + 3 <= n,2.1,74,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 17 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.8] line 17 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,X1_2,medium,none,3,FAIL,i + 3 <= n && i < N,2.1,75,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_2,medium,none,4,FAIL,i + 3 <= n && i < N,3.5,125,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_2,medium,none,5,FAIL,i + 3 <= n && i <= n - 3,4.8,170,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_2,medium,example,1,FAIL,i + 3 <= n,2.3,79,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 17 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.8] line 17 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,X1_2,medium,example,2,FAIL,i + 3 <= n,1.6,55,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 17 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.8] line 17 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,X1_2,medium,example,3,FAIL,i + 3 <= n && i < N,2.1,73,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_2,medium,example,4,FAIL,i + 3 <= n,1.8,63,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 17 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.8] line 17 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,X1_2,medium,example,5,FAIL,i + 3 <= n,2.2,74,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 17 array 'dst' upper bound in dst[(signed long int)i]: FAILURE | [main.array_bounds.8] line 17 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,X1_3,hard,none,1,FAIL,i < n && i + 1 < n,2.1,73,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_3,hard,none,2,FAIL,i <= n && i + 1 < n,2.2,76,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_3,hard,none,3,NO_INVARIANT,,4.9,173,: Ensures that the index `i + 1` is within the bounds of the array `a`.  These conditions together guarantee that both `a[i]` and `a[i + 1]` are valid array accesses during each iteration of the loop.
+qwen7b,X1_3,hard,none,4,FAIL,i + 1 < N,2.4,86,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_3,hard,none,5,FAIL,i < N && i + 1 < N,3.4,121,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_3,hard,example,1,FAIL,i + 1 < N,2.6,89,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_3,hard,example,2,FAIL,i < n && i + 1 < n,2.0,69,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_3,hard,example,3,FAIL,i < n,1.6,57,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 18 array 'a' upper bound in a[(signed long int)(i + (unsigned int)1)]: FAILURE | [main.assigns.8] line 18 Check that a[(signed long int)(i + (unsigned int)1)] is assignable: FAILURE
+qwen7b,X1_3,hard,example,4,FAIL,i < n && i + 1 < n,3.3,114,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_3,hard,example,5,FAIL,i <= n - 1,3.0,102,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 18 array 'a' upper bound in a[(signed long int)(i + (unsigned int)1)]: FAILURE | [main.assigns.8] line 18 Check that a[(signed long int)(i + (unsigned int)1)] is assignable: FAILURE
+qwen7b,X1_4,hard,none,1,FAIL,j < BCAP && i + S <= n,4.0,140,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_4,hard,none,2,FAIL,i < n - S && j < BCAP,3.5,122,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_4,hard,none,3,FAIL,j < BCAP,3.7,132,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_4,hard,none,4,FAIL,j <= BCAP,1.6,56,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'b' upper bound in b[(signed long int)j]: FAILURE | [main.assigns.7] line 20 Check that b[(signed long int)j] is assignable: FAILURE
+qwen7b,X1_4,hard,none,5,FAIL,j <= BCAP,1.8,62,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 20 array 'b' upper bound in b[(signed long int)j]: FAILURE | [main.assigns.7] line 20 Check that b[(signed long int)j] is assignable: FAILURE
+qwen7b,X1_4,hard,example,1,FAIL,i < n && j < BCAP,2.1,72,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_4,hard,example,2,FAIL,j < BCAP && i < n && i + S <= N,1.8,63,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_4,hard,example,3,FAIL,i < n && j < BCAP,2.0,69,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_4,hard,example,4,FAIL,i < n && j == i / S,2.4,84,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_4,hard,example,5,FAIL,j < BCAP && i < n,2.9,101,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_5,medium,none,1,FAIL,i + 7 < N,4.2,145,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.9] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.19] line 16 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_5,medium,none,2,FAIL,i + 8 <= n && i < N,4.9,173,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_5,medium,none,3,FAIL,i < N,2.1,74,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_5,medium,none,4,FAIL,i + 8 <= n && i < N,4.4,155,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_5,medium,none,5,FAIL,i + 7 < N,4.0,143,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.9] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.19] line 16 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_5,medium,example,1,FAIL,i + 7 <= n,1.6,56,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.9] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.19] line 16 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_5,medium,example,2,FAIL,i + 8 <= n && i < N,3.0,106,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_5,medium,example,3,FAIL,i + 7 < N,2.0,70,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.9] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.19] line 16 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_5,medium,example,4,FAIL,i + 8 <= n,1.4,50,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.9] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.19] line 16 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_5,medium,example,5,FAIL,i + 8 <= n,1.9,63,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.9] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.19] line 16 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_6,medium,none,1,FAIL,o <= 3 * npix,2.0,70,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 18 array 'rgb' upper bound in rgb[(signed long int)o]: FAILURE
+qwen7b,X1_6,medium,none,2,FAIL,o <= 3 * PIX,3.7,130,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 18 array 'rgb' upper bound in rgb[(signed long int)o]: FAILURE
+qwen7b,X1_6,medium,none,3,FAIL,o <= 3 * PIX,2.1,76,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 18 array 'rgb' upper bound in rgb[(signed long int)o]: FAILURE
+qwen7b,X1_6,medium,none,4,FAIL,p < npix && o < 3 * npix,5.3,188,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_6,medium,none,5,FAIL,o <= 3 * PIX,1.4,48,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 18 array 'rgb' upper bound in rgb[(signed long int)o]: FAILURE
+qwen7b,X1_6,medium,example,1,PASS,o == 3 * p,0.4,13,
+qwen7b,X1_6,medium,example,2,PASS,o == 3 * p,2.3,81,
+qwen7b,X1_6,medium,example,3,FAIL,o <= 3 * PIX && p < npix,2.4,84,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 18 array 'rgb' upper bound in rgb[(signed long int)o]: FAILURE
+qwen7b,X1_6,medium,example,4,FAIL,o < 3 * PIX && p < npix,2.8,97,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_6,medium,example,5,FAIL,o <= 3 * PIX,2.0,71,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 18 array 'rgb' upper bound in rgb[(signed long int)o]: FAILURE
+qwen7b,X1_7,medium,none,1,NO_INVARIANT,,5.3,183," index `i + step - 1` is within the bounds of the array `a`.  This invariant holds before the loop starts (with `i = 0`) and after every iteration, ensuring that no out-of-bounds array accesses occur."
+qwen7b,X1_7,medium,none,2,FAIL,i + step <= n,2.7,94,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.7] line 18 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_7,medium,none,3,FAIL,i <= n - step && i + step - 1 < N,5.4,192,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_7,medium,none,4,FAIL,i < N && i + step - 1 < N && i + step <= n,2.3,81,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X1_7,medium,none,5,FAIL,i + step - 1 < N,2.1,74,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.7] line 18 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_7,medium,example,1,FAIL,i + step <= n,1.3,45,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.7] line 18 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_7,medium,example,2,FAIL,i + step <= N,1.8,63,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.7] line 18 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_7,medium,example,3,FAIL,i + step - 1 < N,1.8,62,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.7] line 18 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_7,medium,example,4,FAIL,i + step - 1 < N,2.1,72,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.7] line 18 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X1_7,medium,example,5,FAIL,i + step - 1 < N && i >= 0 && i + step <= n,3.6,126,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.7] line 18 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X2_1,medium,none,1,FAIL,i <= N && j < n && i >= j,3.9,136,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_1,medium,none,2,FAIL,i <= n && j < n,2.3,80,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_1,medium,none,3,FAIL,i <= n && j < N && i >= 0 && j <= n,2.1,74,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_1,medium,none,4,FAIL,i <= n && j < n && i >= 0 && j >= 0,4.7,166,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_1,medium,none,5,FAIL,i <= N && j < N && i >= j,5.1,182,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_1,medium,example,1,FAIL,i > 0 && j < n && i + j == n,1.2,40,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_1,medium,example,2,FAIL,i + j == n && j < N,0.4,15,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'src' upper bound in src[(signed long int)i]: FAILURE
+qwen7b,X2_1,medium,example,3,FAIL,i <= n && j < n && i + j == n,2.4,83,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_1,medium,example,4,FAIL,i <= n && j < n,1.8,63,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_1,medium,example,5,FAIL,0 <= i && i <= n && 0 <= j && j <= n,2.5,88,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 19 array 'dst' upper bound in dst[(signed long int)j]: FAILURE | [main.assigns.8] line 19 Check that dst[(signed long int)j] is assignable: FAILURE
+qwen7b,X2_2,easy,none,1,FAIL,i >= 1 && i - 1 < N,4.6,160,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_2,easy,none,2,FAIL,i > 0 && i <= N,3.7,132,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_2,easy,none,3,FAIL,0 <= i <= N,6.4,227,[main.array_bounds.2] line 16 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE | [main.assigns.5] line 16 Check that a[(signed long int)(i - (unsigned int)1)] is assignable: FAILURE
+qwen7b,X2_2,easy,none,4,FAIL,i > 0 && i <= N,3.4,119,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_2,easy,none,5,FAIL,i - 1 < N,3.6,127,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_2,easy,example,1,PASS,i <= n,1.2,42,
+qwen7b,X2_2,easy,example,2,FAIL,i >= 1,1.3,44,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 16 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE | [main.assigns.5] line 16 Check that a[(signed long int)(i - (unsigned int)1)] is assignable: FAILURE
+qwen7b,X2_2,easy,example,3,FAIL,i > 0,1.1,39,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 16 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE | [main.assigns.5] line 16 Check that a[(signed long int)(i - (unsigned int)1)] is assignable: FAILURE
+qwen7b,X2_2,easy,example,4,FAIL,i >= 0,1.3,44,[main.array_bounds.2] line 16 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE | [main.assigns.5] line 16 Check that a[(signed long int)(i - (unsigned int)1)] is assignable: FAILURE
+qwen7b,X2_2,easy,example,5,FAIL,i > 0,1.6,56,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 16 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE | [main.assigns.5] line 16 Check that a[(signed long int)(i - (unsigned int)1)] is assignable: FAILURE
+qwen7b,X2_3,medium,none,1,FAIL,i >= 0 && i < N,2.0,68,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_3,medium,none,2,FAIL,i >= 0 && i < N,2.1,72,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_3,medium,none,3,PASS,i < N,3.0,107,
+qwen7b,X2_3,medium,none,4,FAIL,i >= 0 && i < N,1.9,67,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_3,medium,none,5,FAIL,i >= 0 && i < N,4.6,163,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_3,medium,example,1,FAIL,i >= 0,1.7,59,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 17 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.5] line 17 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X2_3,medium,example,2,FAIL,i >= 0,1.3,44,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 17 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.5] line 17 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X2_3,medium,example,3,FAIL,i >= 0,1.3,44,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 17 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.5] line 17 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X2_3,medium,example,4,FAIL,i >= 0,1.3,44,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 17 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.5] line 17 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X2_3,medium,example,5,FAIL,i >= 0,1.3,44,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 17 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.5] line 17 Check that a[(signed long int)i] is assignable: FAILURE
+qwen7b,X2_4,medium,none,1,FAIL,p >= buf && p < buf + CAP,5.2,182,[main.2] line 13 Check loop invariant before entry: FAILURE | [main.pointer.5] line 14 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.29] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X2_4,medium,none,2,FAIL,p >= buf && p < buf + CAP,1.5,53,[main.2] line 13 Check loop invariant before entry: FAILURE | [main.pointer.5] line 14 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.29] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X2_4,medium,none,3,NO_INVARIANT,,2.6,92,"never less than `buf` and always greater than or equal to `buf + n` (since `p` starts at `buf + n` and moves backward).  Here is the loop invariant in C syntax:  <p inv=""p >= buf && p <= buf + n""></p>"
+qwen7b,X2_4,medium,none,4,FAIL,p >= buf && p < buf + CAP,2.3,80,[main.2] line 13 Check loop invariant before entry: FAILURE | [main.pointer.5] line 14 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.29] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X2_4,medium,none,5,FAIL,p >= buf && p <= buf + CAP - 1,4.6,162,[main.2] line 13 Check loop invariant before entry: FAILURE | [main.pointer.5] line 14 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.29] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X2_4,medium,example,1,PASS,"__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",3.0,101,
+qwen7b,X2_4,medium,example,2,PASS,"__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.2,76,
+qwen7b,X2_4,medium,example,3,PASS,"__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.3,80,
+qwen7b,X2_4,medium,example,4,FAIL,p >= buf,1.6,56,[main.pointer.3] line 14 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.15] line 14 pointer relation: pointer NULL in p: FAILURE | [main.pointer_arithmetic.16] line 14 pointer relation: pointer invalid in p: FAILURE
+qwen7b,X2_4,medium,example,5,FAIL,p >= buf,0.9,30,[main.pointer.3] line 14 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.15] line 14 pointer relation: pointer NULL in p: FAILURE | [main.pointer_arithmetic.16] line 14 pointer relation: pointer invalid in p: FAILURE
+qwen7b,X2_5,medium,none,1,FAIL,0 <= len - k && len - k < CAP,3.1,108,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 17 array 'in' upper bound in in[(signed long int)(k - (unsigned int)1)]: FAILURE
+qwen7b,X2_5,medium,none,2,FAIL,len >= k && k > 0 && k <= len,5.0,178,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_5,medium,none,3,FAIL,k <= len && len - k < CAP,5.7,199,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_5,medium,none,4,FAIL,k <= len && len - k < CAP && k - 1 < len,4.4,156,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_5,medium,none,5,FAIL,k <= len && 0 <= len - k && 0 <= k - 1 && k - 1 < len,3.0,104,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_5,medium,example,1,FAIL,0 <= k,1.6,56,[main.array_bounds.3] line 17 array 'out' upper bound in out[(signed long int)(len - k)]: FAILURE | [main.array_bounds.4] line 17 array 'in' upper bound in in[(signed long int)(k - (unsigned int)1)]: FAILURE | [main.assigns.5] line 17 Check that out[(signed long int)(len - k)] is assignable: FAILURE
+qwen7b,X2_5,medium,example,2,FAIL,1 <= k,1.6,56,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 17 array 'out' upper bound in out[(signed long int)(len - k)]: FAILURE | [main.array_bounds.4] line 17 array 'in' upper bound in in[(signed long int)(k - (unsigned int)1)]: FAILURE
+qwen7b,X2_5,medium,example,3,FAIL,k >= 0,1.3,44,[main.array_bounds.3] line 17 array 'out' upper bound in out[(signed long int)(len - k)]: FAILURE | [main.array_bounds.4] line 17 array 'in' upper bound in in[(signed long int)(k - (unsigned int)1)]: FAILURE | [main.assigns.5] line 17 Check that out[(signed long int)(len - k)] is assignable: FAILURE
+qwen7b,X2_5,medium,example,4,FAIL,k > 0,1.0,36,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 17 array 'out' upper bound in out[(signed long int)(len - k)]: FAILURE | [main.array_bounds.4] line 17 array 'in' upper bound in in[(signed long int)(k - (unsigned int)1)]: FAILURE
+qwen7b,X2_5,medium,example,5,FAIL,k >= 0,1.3,45,[main.array_bounds.3] line 17 array 'out' upper bound in out[(signed long int)(len - k)]: FAILURE | [main.array_bounds.4] line 17 array 'in' upper bound in in[(signed long int)(k - (unsigned int)1)]: FAILURE | [main.assigns.5] line 17 Check that out[(signed long int)(len - k)] is assignable: FAILURE
+qwen7b,X2_6,medium,none,1,PASS,i <= n && i < N,3.4,118,
+qwen7b,X2_6,medium,none,2,FAIL,i - 1 >= 0 && i - 1 < N,3.0,105,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE
+qwen7b,X2_6,medium,none,3,PASS,i >= 0 && i < N,4.9,169,
+qwen7b,X2_6,medium,none,4,PASS,i >= 0 && i < N,4.6,162,
+qwen7b,X2_6,medium,none,5,PASS,i >= 0 && i < N,6.0,213,
+qwen7b,X2_6,medium,example,1,FAIL,i > 0,2.3,80,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE | [main.array_bounds.4] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE
+qwen7b,X2_6,medium,example,2,FAIL,0 < i <= N,1.5,52,[main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE | [main.array_bounds.4] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.5] line 16 Check that a[(signed long int)(i - (unsigned int)1)] is assignable: FAILURE
+qwen7b,X2_6,medium,example,3,FAIL,i >= 0,1.3,44,[main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE | [main.array_bounds.4] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.assigns.5] line 16 Check that a[(signed long int)(i - (unsigned int)1)] is assignable: FAILURE
+qwen7b,X2_6,medium,example,4,FAIL,0 <= i - 1 && i - 1 < n,1.5,54,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE
+qwen7b,X2_6,medium,example,5,FAIL,i >= 1,1.7,59,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE | [main.array_bounds.4] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE
+qwen7b,X2_7,medium,none,1,FAIL,i < N && i + 1 < N,1.9,66,[main.2] line 13 Check loop invariant before entry: FAILURE
+qwen7b,X2_7,medium,none,2,FAIL,i >= 2 && i < N,4.7,168,[main.2] line 13 Check loop invariant before entry: FAILURE | [main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_7,medium,none,3,FAIL,i >= 0 && i < N,2.5,87,[main.2] line 13 Check loop invariant before entry: FAILURE
+qwen7b,X2_7,medium,none,4,FAIL,i >= 0 && i <= N - 1 && i % 2 == 0,4.3,152,[main.2] line 13 Check loop invariant before entry: FAILURE
+qwen7b,X2_7,medium,none,5,FAIL,i >= 0 && i <= N - 1 && i % 2 == 0,4.6,163,[main.2] line 13 Check loop invariant before entry: FAILURE
+qwen7b,X2_7,medium,example,1,FAIL,i >= 2 && i < N,2.7,93,[main.2] line 13 Check loop invariant before entry: FAILURE | [main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_7,medium,example,2,FAIL,i >= 2 && i < N,4.4,156,[main.2] line 13 Check loop invariant before entry: FAILURE | [main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_7,medium,example,3,FAIL,i >= 0 && i + 1 < N,4.1,145,[main.2] line 13 Check loop invariant before entry: FAILURE | [main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 17 array 'a' upper bound in a[(signed long int)i]: FAILURE
+qwen7b,X2_7,medium,example,4,FAIL,i >= 2 && i < N,1.7,61,[main.2] line 13 Check loop invariant before entry: FAILURE | [main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X2_7,medium,example,5,FAIL,i >= 0 && i <= N - 2,2.0,71,[main.2] line 13 Check loop invariant before entry: FAILURE
+qwen7b,X3_1,medium,none,1,FAIL,i <= n && j <= n && i < n || j <= n && j <= i,5.0,177,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 19 array 'b' upper bound in b[(signed long int)j]: FAILURE | [main.assigns.7] line 19 Check that b[(signed long int)j] is assignable: FAILURE
+qwen7b,X3_1,medium,none,2,FAIL,j <= N && i <= n,4.1,145,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 19 array 'b' upper bound in b[(signed long int)j]: FAILURE | [main.assigns.7] line 19 Check that b[(signed long int)j] is assignable: FAILURE
+qwen7b,X3_1,medium,none,3,FAIL,i <= n && j <= n && (j == 0 || b[j-1] != a[i-1]) && (j <= i || b[j-1] == a[i-1]),10.4,369,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.14] line 16 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE | [main.array_bounds.16] line 16 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE
+qwen7b,X3_1,medium,none,4,FAIL,i < n && j <= i && (i == 0 || a[i] != a[i - 1]),5.2,187,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_1,medium,none,5,FAIL,j <= n,1.8,63,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 19 array 'b' upper bound in b[(signed long int)j]: FAILURE | [main.assigns.7] line 19 Check that b[(signed long int)j] is assignable: FAILURE
+qwen7b,X3_1,medium,example,1,PASS,j <= i && j <= n,1.1,36,
+qwen7b,X3_1,medium,example,2,PASS,j <= i && j <= N,1.5,52,
+qwen7b,X3_1,medium,example,3,PASS,j <= i && j <= N,1.5,51,
+qwen7b,X3_1,medium,example,4,PASS,j <= i,1.3,46,
+qwen7b,X3_1,medium,example,5,PASS,j <= i && j <= N,1.5,51,
+qwen7b,X3_2,hard,none,1,ERROR,tags: <inv>k <= NA + NB) && (i <= na) && (j <= nb,7.0,244,compile: t.c: In function 'main': / t.c:21:1: error: syntax error before ':' /      __CPROVER_loop_invariant(tags: <inv>k <= NA + NB) && (i <= na) && (j <= nb) / PARSING ERROR
+qwen7b,X3_2,hard,none,2,NO_INVARIANT,,5.3,186,"array `out`.  This invariant holds before the loop starts (when `i = 0`, `j = 0`, and `k = 0`) and after every iteration. It guarantees that no out-of-bounds array accesses will occur inside the loop."
+qwen7b,X3_2,hard,none,3,NO_INVARIANT,,5.4,189, j < NB`: Ensures that `j` is within the bounds of array `b` before and after each iteration. - `k < NA + NB`: Ensures that `k` is within the bounds of the `out` array before and after each iteration.
+qwen7b,X3_2,hard,none,4,FAIL,k < NA + NB,1.9,67,[main.3] line 20 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_2,hard,none,5,FAIL,i <= NA && j <= NB && k <= NA + NB,5.4,187,[main.3] line 20 Check that loop invariant is preserved: FAILURE | [main.array_bounds.8] line 24 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.10] line 24 Check that out[(signed long int)k] is assignable: FAILURE
+qwen7b,X3_2,hard,example,1,FAIL,i <= na && j <= nb && k <= (NA + NB),2.0,66,[main.3] line 20 Check that loop invariant is preserved: FAILURE | [main.array_bounds.8] line 24 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.10] line 24 Check that out[(signed long int)k] is assignable: FAILURE
+qwen7b,X3_2,hard,example,2,FAIL,i <= na && j <= nb && k <= NA + NB,1.8,63,[main.3] line 20 Check that loop invariant is preserved: FAILURE | [main.array_bounds.8] line 24 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.10] line 24 Check that out[(signed long int)k] is assignable: FAILURE
+qwen7b,X3_2,hard,example,3,FAIL,k < NA + NB,0.9,30,[main.3] line 20 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_2,hard,example,4,FAIL,i <= na && j <= nb && k <= na + nb,2.0,68,[main.3] line 20 Check that loop invariant is preserved: FAILURE | [main.array_bounds.8] line 24 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.10] line 24 Check that out[(signed long int)k] is assignable: FAILURE
+qwen7b,X3_2,hard,example,5,FAIL,k < NA + NB && i <= na && j <= nb,1.7,61,[main.3] line 20 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_3,medium,none,1,FAIL,0 <= i < n && 0 <= j < n,8.7,307,[main.2] line 14 Check loop invariant before entry: FAILURE | [main.array_bounds.3] line 18 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.array_bounds.4] line 19 array 'a' upper bound in a[(signed long int)j]: FAILURE
+qwen7b,X3_3,medium,none,2,FAIL,i <= j && i < N && j < N,4.6,162,[main.2] line 14 Check loop invariant before entry: FAILURE | [main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_3,medium,none,3,FAIL,i < N && j < N && i <= j && (i == 0 || a[i - 1] == a[i - 1]),3.6,127,[main.2] line 14 Check loop invariant before entry: FAILURE | [main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_3,medium,none,4,FAIL,i <= j && i < N && j < N,5.8,202,[main.2] line 14 Check loop invariant before entry: FAILURE | [main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_3,medium,none,5,FAIL,i <= j && i < N && j >= 0,5.2,186,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'a' upper bound in a[(signed long int)j]: FAILURE | [main.assigns.11] line 20 Check that a[(signed long int)j] is assignable: FAILURE
+qwen7b,X3_3,medium,example,1,FAIL,i <= j && i < N && j >= 0,1.7,59,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'a' upper bound in a[(signed long int)j]: FAILURE | [main.assigns.11] line 20 Check that a[(signed long int)j] is assignable: FAILURE
+qwen7b,X3_3,medium,example,2,FAIL,i < n && j > 0 && i < j,1.5,54,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'a' upper bound in a[(signed long int)j]: FAILURE | [main.assigns.11] line 20 Check that a[(signed long int)j] is assignable: FAILURE
+qwen7b,X3_3,medium,example,3,FAIL,i < j && i < N && j >= 0,1.9,67,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 19 array 'a' upper bound in a[(signed long int)j]: FAILURE | [main.assigns.11] line 20 Check that a[(signed long int)j] is assignable: FAILURE
+qwen7b,X3_3,medium,example,4,FAIL,i <= n && j >= i,0.4,13,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.array_bounds.4] line 19 array 'a' upper bound in a[(signed long int)j]: FAILURE
+qwen7b,X3_3,medium,example,5,FAIL,i <= n && j >= 0 && i <= j,1.2,42,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 'a' upper bound in a[(signed long int)i]: FAILURE | [main.array_bounds.4] line 19 array 'a' upper bound in a[(signed long int)j]: FAILURE
+qwen7b,X3_4,medium,none,1,FAIL,k <= 2 * N,3.3,114,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 19 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.9] line 19 Check that out[(signed long int)k] is assignable: FAILURE
+qwen7b,X3_4,medium,none,2,FAIL,i < n && k < 2 * N,2.6,91,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 21 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.11] line 21 Check that out[(signed long int)k] is assignable: FAILURE
+qwen7b,X3_4,medium,none,3,FAIL,k <= 2 * N,4.9,175,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 19 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.9] line 19 Check that out[(signed long int)k] is assignable: FAILURE
+qwen7b,X3_4,medium,none,4,NO_INVARIANT,,6.0,214," invariant guarantees that both `a[i]` and `b[i]` are accessed within bounds, and that `out[k]` is written within bounds, thus preventing out-of-bounds array accesses and invalid pointer dereferences."
+qwen7b,X3_4,medium,none,5,FAIL,i < n && k < 2 * N && k == 2 * i,10.2,368,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_4,medium,example,1,FAIL,k <= 2 * N && i <= n && i < N,2.4,84,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 19 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.9] line 19 Check that out[(signed long int)k] is assignable: FAILURE
+qwen7b,X3_4,medium,example,2,FAIL,k <= 2 * N && i < n && 0 <= i && i < N,2.4,85,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 19 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.9] line 19 Check that out[(signed long int)k] is assignable: FAILURE
+qwen7b,X3_4,medium,example,3,PASS,k == 2 * i && i <= n,4.3,153,
+qwen7b,X3_4,medium,example,4,FAIL,k < 2 * N && i < N,3.5,126,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 21 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.11] line 21 Check that out[(signed long int)k] is assignable: FAILURE
+qwen7b,X3_4,medium,example,5,FAIL,k <= 2 * n && i < n,1.7,60,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 19 array 'out' upper bound in out[(signed long int)k]: FAILURE | [main.assigns.9] line 19 Check that out[(signed long int)k] is assignable: FAILURE
+qwen7b,X3_5,hard,none,1,FAIL,e <= N && o <= N && i <= n,4.0,142,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 21 array 'even' upper bound in even[(signed long int)e]: FAILURE | [main.assigns.11] line 21 Check that even[(signed long int)e] is assignable: FAILURE
+qwen7b,X3_5,hard,none,2,FAIL,i < n && e <= N && o <= N,5.0,181,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 21 array 'even' upper bound in even[(signed long int)e]: FAILURE | [main.assigns.11] line 21 Check that even[(signed long int)e] is assignable: FAILURE
+qwen7b,X3_5,hard,none,3,ERROR,tags: <inv>e < N && o < N && i < n,5.1,181,compile: t.c: In function 'main': / t.c:18:1: error: syntax error before ':' /      __CPROVER_loop_invariant(tags: <inv>e < N && o < N && i < n) / PARSING ERROR
+qwen7b,X3_5,hard,none,4,FAIL,e < N && o < N,4.0,141,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_5,hard,none,5,FAIL,e < N && o < N,1.5,53,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_5,hard,example,1,FAIL,e <= N && o <= N,1.1,36,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 21 array 'even' upper bound in even[(signed long int)e]: FAILURE | [main.assigns.11] line 21 Check that even[(signed long int)e] is assignable: FAILURE
+qwen7b,X3_5,hard,example,2,FAIL,i <= n && e <= N && o <= N,1.6,55,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 21 array 'even' upper bound in even[(signed long int)e]: FAILURE | [main.assigns.11] line 21 Check that even[(signed long int)e] is assignable: FAILURE
+qwen7b,X3_5,hard,example,3,FAIL,e <= N && o <= N,3.7,129,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 21 array 'even' upper bound in even[(signed long int)e]: FAILURE | [main.assigns.11] line 21 Check that even[(signed long int)e] is assignable: FAILURE
+qwen7b,X3_5,hard,example,4,FAIL,e <= N && o <= N && i <= n,1.6,55,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 21 array 'even' upper bound in even[(signed long int)e]: FAILURE | [main.assigns.11] line 21 Check that even[(signed long int)e] is assignable: FAILURE
+qwen7b,X3_5,hard,example,5,FAIL,i <= n && e <= N && o <= N,2.0,69,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 21 array 'even' upper bound in even[(signed long int)e]: FAILURE | [main.assigns.11] line 21 Check that even[(signed long int)e] is assignable: FAILURE
+qwen7b,X3_6,hard,none,1,FAIL,w <= 2 * CAP,4.2,148,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 19 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.9] line 19 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,X3_6,hard,none,2,NO_INVARIANT,,5.3,188,"`r` does not exceed the capacity of the `src` array. - `w <= 2 * CAP`: Ensures that the write index `w` does not exceed the capacity of the `dst` array, which is twice the capacity of the `src` array."
+qwen7b,X3_6,hard,none,3,FAIL,w <= 2 * CAP && r <= len,5.7,201,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 19 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.9] line 19 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,X3_6,hard,none,4,FAIL,w <= 2 * CAP,2.4,85,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 19 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.9] line 19 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,X3_6,hard,none,5,FAIL,w < 2 * CAP,2.9,102,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 22 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.11] line 22 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,X3_6,hard,example,1,FAIL,w <= 2 * CAP && r <= len,3.3,115,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 19 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.9] line 19 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,X3_6,hard,example,2,FAIL,w <= 2 * CAP,3.6,124,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 19 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.9] line 19 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,X3_6,hard,example,3,FAIL,w <= 2 * CAP && r <= len,1.7,58,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 19 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.9] line 19 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,X3_6,hard,example,4,FAIL,r <= len && w <= 2 * CAP,2.5,86,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 19 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.9] line 19 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,X3_6,hard,example,5,FAIL,w <= 2 * CAP && r <= len,1.8,64,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.6] line 19 array 'dst' upper bound in dst[(signed long int)w]: FAILURE | [main.assigns.9] line 19 Check that dst[(signed long int)w] is assignable: FAILURE
+qwen7b,X3_7,medium,none,1,NO_INVARIANT,,5.4,189,"ains within the bounds of the array `s`.  This invariant guarantees that both indices are within the valid range of the array, preventing out-of-bounds array accesses and invalid pointer dereferences."
+qwen7b,X3_7,medium,none,2,FAIL,lo <= hi && lo < CAP && hi < CAP,4.1,147,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_7,medium,none,3,FAIL,lo <= hi && ok == (len > 1 && s[lo] == s[hi]),3.5,125,[main.2] line 15 Check loop invariant before entry: FAILURE | [main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.7] line 16 array 's' upper bound in s[(signed long int)lo]: FAILURE
+qwen7b,X3_7,medium,none,4,FAIL,lo <= hi && lo < CAP && hi < CAP,4.0,143,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_7,medium,none,5,FAIL,lo <= hi && lo < len && hi < len,5.5,193,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_7,medium,example,1,FAIL,lo <= hi && lo < CAP && hi < CAP,3.3,113,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_7,medium,example,2,FAIL,lo <= hi && lo < CAP && hi < CAP,1.7,61,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X3_7,medium,example,3,FAIL,lo <= len && hi <= len && lo < hi,1.1,39,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.4] line 18 array 's' upper bound in s[(signed long int)hi]: FAILURE
+qwen7b,X3_7,medium,example,4,FAIL,lo <= hi && len <= CAP,0.4,14,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 18 array 's' upper bound in s[(signed long int)lo]: FAILURE | [main.array_bounds.4] line 18 array 's' upper bound in s[(signed long int)hi]: FAILURE
+qwen7b,X3_7,medium,example,5,FAIL,lo <= hi && lo < CAP && hi < CAP,1.7,58,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_1,easy,none,1,FAIL,r * COLS + col >= 0,8.9,313,[main.array_bounds.2] line 19 array 'm' upper bound in m[(signed long int)(r * (unsigned int)8 + col)]: FAILURE | [main.assigns.5] line 19 Check that m[(signed long int)(r * (unsigned int)8 + col)] is assignable: FAILURE
+qwen7b,X4_1,easy,none,2,FAIL,r * COLS + col < ROWS * COLS,4.6,165,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_1,easy,none,3,FAIL,r < rows,2.8,99,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_1,easy,none,4,FAIL,(r * COLS + col) < ROWS * COLS,3.0,108,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_1,easy,none,5,FAIL,(r * COLS + col) < ROWS * COLS,3.5,125,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_1,easy,example,1,FAIL,r * COLS + col < ROWS * COLS,1.7,61,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_1,easy,example,2,FAIL,r < rows,1.0,35,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_1,easy,example,3,FAIL,r * COLS + col < ROWS * COLS,0.8,29,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_1,easy,example,4,PASS,r <= rows,1.6,58,
+qwen7b,X4_1,easy,example,5,FAIL,r * COLS + col < ROWS * COLS,1.3,47,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_2,medium,none,1,FAIL,row >= m && row < m + ROWS * COLS,5.9,211,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 18 same object violation in row >= m: FAILURE | [main.pointer_arithmetic.29] line 18 pointer relation: pointer NULL in row: FAILURE
+qwen7b,X4_2,medium,none,2,FAIL,row >= m && row < m + ROWS * COLS,3.7,133,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 18 same object violation in row >= m: FAILURE | [main.pointer_arithmetic.29] line 18 pointer relation: pointer NULL in row: FAILURE
+qwen7b,X4_2,medium,none,3,NO_INVARIANT,,5.7,204,"iteration (as `r` increases by 1 each time). It guarantees that the pointer `row` never points to an out-of-bounds index, thus preventing invalid pointer dereferences and out-of-bounds array accesses."
+qwen7b,X4_2,medium,none,4,FAIL,row >= m && row < m + ROWS * COLS,4.5,160,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 18 same object violation in row >= m: FAILURE | [main.pointer_arithmetic.29] line 18 pointer relation: pointer NULL in row: FAILURE
+qwen7b,X4_2,medium,none,5,NO_INVARIANT,,5.4,195," because `row` is initially set to `m`, which is the beginning of the array. It also holds after each iteration because the loop increments `row` by `COLS`, which is the size of each row in the array."
+qwen7b,X4_2,medium,example,1,FAIL,row >= m && row < m + ROWS * COLS,1.7,60,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 18 same object violation in row >= m: FAILURE | [main.pointer_arithmetic.29] line 18 pointer relation: pointer NULL in row: FAILURE
+qwen7b,X4_2,medium,example,2,FAIL,m + r * COLS + col < ROWS * COLS,0.6,20,[main.2] line 17 Check loop invariant before entry: FAILURE | [main.pointer.1] line 18 same object violation in m + (signed long int)(r * (unsigned int)8) + (signed long int)col < (signed int *)(8 * 8): FAILURE | [main.pointer.3] line 18 same object violation in m + (signed long int)(r * (unsigned int)8) + (signed long int)col < (signed int *)(8 * 8): FAILURE
+qwen7b,X4_2,medium,example,3,FAIL,row >= m && row < m + ROWS * COLS,2.0,70,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 18 same object violation in row >= m: FAILURE | [main.pointer_arithmetic.29] line 18 pointer relation: pointer NULL in row: FAILURE
+qwen7b,X4_2,medium,example,4,FAIL,row >= m && row < m + ROWS * COLS,1.7,59,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 18 same object violation in row >= m: FAILURE | [main.pointer_arithmetic.29] line 18 pointer relation: pointer NULL in row: FAILURE
+qwen7b,X4_2,medium,example,5,FAIL,r < rows && row >= m && row < m + ROWS * COLS,1.2,41,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 18 same object violation in row >= m: FAILURE | [main.pointer_arithmetic.29] line 18 pointer relation: pointer NULL in row: FAILURE
+qwen7b,X4_3,medium,none,1,FAIL,d <= DIM * DIM,3.4,122,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 17 array 'm' upper bound in m[(signed long int)d]: FAILURE | [main.assigns.7] line 17 Check that m[(signed long int)d] is assignable: FAILURE
+qwen7b,X4_3,medium,none,2,FAIL,d < DIM * DIM,5.3,191,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_3,medium,none,3,FAIL,d < DIM * DIM && d % (DIM + 1) == 0,4.7,168,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_3,medium,none,4,FAIL,d < DIM * DIM,2.9,104,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_3,medium,none,5,FAIL,d < DIM * DIM,2.7,97,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_3,medium,example,1,FAIL,d < DIM * DIM,1.8,62,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_3,medium,example,2,FAIL,d < DIM * DIM && d == i * (DIM + 1),3.7,131,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_3,medium,example,3,FAIL,d < DIM * DIM && d == i * (DIM + 1),1.7,59,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_3,medium,example,4,ERROR,"tags, we get: <inv>d <= DIM * DIM",3.0,105,"compile: t.c: In function 'main': / t.c:15:1: error: syntax error before ',' /      __CPROVER_loop_invariant(tags, we get: <inv>d <= DIM * DIM) / PARSING ERROR"
+qwen7b,X4_3,medium,example,5,FAIL,d < DIM * DIM,2.2,78,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_4,hard,none,1,FAIL,k < total && r < ROWS && c < COLS,2.8,99,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_4,hard,none,2,FAIL,r < ROWS && c < COLS,6.3,228,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_4,hard,none,3,FAIL,r < ROWS && c < COLS,2.1,72,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_4,hard,none,4,FAIL,r * COLS + c < ROWS * COLS,3.9,141,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_4,hard,none,5,FAIL,r < ROWS && c < COLS,4.0,143,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_4,hard,example,1,FAIL,k < total && r < ROWS,1.6,57,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 20 array 'img' upper bound in img[(signed long int)(r * (unsigned int)10 + c)]: FAILURE | [main.assigns.10] line 20 Check that img[(signed long int)(r * (unsigned int)10 + c)] is assignable: FAILURE
+qwen7b,X4_4,hard,example,2,FAIL,r < ROWS && c < COLS && k < total,2.9,103,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_4,hard,example,3,FAIL,k < total,2.0,72,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 20 array 'img' upper bound in img[(signed long int)(r * (unsigned int)10 + c)]: FAILURE | [main.assigns.10] line 20 Check that img[(signed long int)(r * (unsigned int)10 + c)] is assignable: FAILURE
+qwen7b,X4_4,hard,example,4,FAIL,k < total && r < ROWS && c < COLS,5.0,179,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_4,hard,example,5,FAIL,r < ROWS && c < COLS && k < total,2.8,98,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_5,hard,none,1,FAIL,r < R && c < C,7.8,277,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_5,hard,none,2,FAIL,0 <= r && r < R && 0 <= c && c < C && k < total,5.8,208,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_5,hard,none,3,FAIL,r < R && c < C,2.8,101,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_5,hard,none,4,FAIL,0 <= k < total && 0 <= r < rows && 0 <= c < C,4.1,147,[main.2] line 18 Check loop invariant before entry: FAILURE | [main.array_bounds.3] line 21 array 'dst' upper bound in dst[(signed long int)(c * (unsigned int)4 + r)]: FAILURE | [main.assigns.10] line 21 Check that dst[(signed long int)(c * (unsigned int)4 + r)] is assignable: FAILURE
+qwen7b,X4_5,hard,none,5,FAIL,r < R && c < C && k < total,2.7,95,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_5,hard,example,1,FAIL,k < total && c < C && r < R && c * R + r < C * R,2.1,74,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_5,hard,example,2,FAIL,k < total && r < rows && c < C,2.6,93,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_5,hard,example,3,FAIL,k < total,1.9,66,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 21 array 'dst' upper bound in dst[(signed long int)(c * (unsigned int)4 + r)]: FAILURE | [main.assigns.10] line 21 Check that dst[(signed long int)(c * (unsigned int)4 + r)] is assignable: FAILURE
+qwen7b,X4_5,hard,example,4,FAIL,k < total && r < rows && c < C,1.2,42,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_5,hard,example,5,FAIL,k < total && r < rows && c < C,3.7,129,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_6,easy,none,1,FAIL,base + c < ROWS * COLS,3.4,119,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_6,easy,none,2,FAIL,c < cols && base + c < ROWS * COLS,3.3,117,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_6,easy,none,3,FAIL,c < cols && base + c < ROWS * COLS,5.1,182,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_6,easy,none,4,FAIL,base + c < ROWS * COLS,2.9,103,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_6,easy,none,5,FAIL,base + c < ROWS * COLS,1.8,64,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_6,easy,example,1,PASS,c <= cols,0.3,9,
+qwen7b,X4_6,easy,example,2,FAIL,base + c < ROWS * COLS,2.2,79,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_6,easy,example,3,FAIL,base + c < ROWS * COLS,1.3,46,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_6,easy,example,4,FAIL,base + c < ROWS * COLS,2.1,75,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_6,easy,example,5,FAIL,c <= cols && base + c < ROWS * COLS,0.5,19,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X4_7,medium,none,1,FAIL,r > 0 && r * COLS + col < ROWS * COLS,4.3,150,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 20 array 'm' upper bound in m[(signed long int)(r * (unsigned int)5 + col)]: FAILURE
+qwen7b,X4_7,medium,none,2,FAIL,r * COLS + col < ROWS * COLS,5.9,211,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 20 array 'm' upper bound in m[(signed long int)(r * (unsigned int)5 + col)]: FAILURE
+qwen7b,X4_7,medium,none,3,PASS,(r <= ROWS) && (r >= 0) && (col < COLS),3.6,131,
+qwen7b,X4_7,medium,none,4,FAIL,0 <= r <= ROWS - 1,1.9,68,[main.array_bounds.2] line 20 array 'm' upper bound in m[(signed long int)(r * (unsigned int)5 + col)]: FAILURE | [main.assigns.6] line 20 Check that m[(signed long int)(r * (unsigned int)5 + col)] is assignable: FAILURE
+qwen7b,X4_7,medium,none,5,FAIL,r * COLS + col < ROWS * COLS,6.8,243,[main.2] line 16 Check loop invariant before entry: FAILURE | [main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 20 array 'm' upper bound in m[(signed long int)(r * (unsigned int)5 + col)]: FAILURE
+qwen7b,X4_7,medium,example,1,FAIL,r > 0,1.3,44,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 20 array 'm' upper bound in m[(signed long int)(r * (unsigned int)5 + col)]: FAILURE | [main.assigns.6] line 20 Check that m[(signed long int)(r * (unsigned int)5 + col)] is assignable: FAILURE
+qwen7b,X4_7,medium,example,2,FAIL,0 <= r,1.2,42,[main.array_bounds.2] line 20 array 'm' upper bound in m[(signed long int)(r * (unsigned int)5 + col)]: FAILURE | [main.assigns.6] line 20 Check that m[(signed long int)(r * (unsigned int)5 + col)] is assignable: FAILURE
+qwen7b,X4_7,medium,example,3,FAIL,r >= 0,1.2,44,[main.array_bounds.2] line 20 array 'm' upper bound in m[(signed long int)(r * (unsigned int)5 + col)]: FAILURE | [main.assigns.6] line 20 Check that m[(signed long int)(r * (unsigned int)5 + col)] is assignable: FAILURE
+qwen7b,X4_7,medium,example,4,FAIL,r >= 0,1.3,45,[main.array_bounds.2] line 20 array 'm' upper bound in m[(signed long int)(r * (unsigned int)5 + col)]: FAILURE | [main.assigns.6] line 20 Check that m[(signed long int)(r * (unsigned int)5 + col)] is assignable: FAILURE
+qwen7b,X4_7,medium,example,5,FAIL,r > 0 && r <= rows,1.6,57,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_1,medium,none,1,FAIL,i <= n + 1,3.5,124,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE
+qwen7b,X5_1,medium,none,2,FAIL,i <= CAP,3.0,108,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE
+qwen7b,X5_1,medium,none,3,PASS,i <= n,2.1,76,
+qwen7b,X5_1,medium,none,4,FAIL,i <= n + 1,4.4,157,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE
+qwen7b,X5_1,medium,none,5,NO_INVARIANT,,5.5,196,"ated <n+1> times, which would be out of bounds for the array <a> of size <CAP>.  Thus, the loop invariant <i < n</i> ensures that the loop will not access elements outside the bounds of the array <a>."
+qwen7b,X5_1,medium,example,1,FAIL,i <= n + 1,2.0,69,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.array_bounds.3] line 16 array 'a' upper bound in a[(signed long int)i]: FAILURE
+qwen7b,X5_1,medium,example,2,FAIL,i < n,0.8,30,[main.3] line 16 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_1,medium,example,3,PASS,i <= n,1.2,42,
+qwen7b,X5_1,medium,example,4,PASS,i <= n && i < CAP,1.5,52,
+qwen7b,X5_1,medium,example,5,PASS,i <= n,1.1,40,
+qwen7b,X5_2,easy,none,1,PASS,i <= n,1.4,50,
+qwen7b,X5_2,easy,none,2,FAIL,i < n,1.3,48,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_2,easy,none,3,PASS,i <= n,5.0,179,
+qwen7b,X5_2,easy,none,4,FAIL,i < N && i <= n,1.7,61,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_2,easy,none,5,FAIL,i <= n && i < N,1.7,62,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_2,easy,example,1,PASS,i <= n,1.3,44,
+qwen7b,X5_2,easy,example,2,PASS,i <= n,0.8,30,
+qwen7b,X5_2,easy,example,3,PASS,i <= n,1.2,41,
+qwen7b,X5_2,easy,example,4,PASS,i <= n,0.5,19,
+qwen7b,X5_2,easy,example,5,PASS,i <= n,1.2,41,
+qwen7b,X5_3,medium,none,1,FAIL,i > 0 && i <= N,6.0,215,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_3,medium,none,2,NO_INVARIANT,,2.8,101,` reaches 0 or the key is found.  Here's the loop invariant in C syntax: ```c i > 0 && i <= N ```  This invariant ensures that `i` is always a valid index for the array `a` during the loop iterations.
+qwen7b,X5_3,medium,none,3,FAIL,i <= N && i > 0,3.8,136,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_3,medium,none,4,FAIL,0 < i <= n,4.4,156,[main.array_bounds.2] line 18 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE
+qwen7b,X5_3,medium,none,5,PASS,0 <= i && i <= N,1.3,48,
+qwen7b,X5_3,medium,example,1,FAIL,1 <= i,1.3,45,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.array_bounds.2] line 18 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE
+qwen7b,X5_3,medium,example,2,FAIL,i >= 0,1.2,44,[main.array_bounds.2] line 18 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE
+qwen7b,X5_3,medium,example,3,FAIL,0 <= i,1.2,44,[main.array_bounds.2] line 18 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE
+qwen7b,X5_3,medium,example,4,FAIL,0 < i <= n,0.7,25,[main.array_bounds.2] line 18 array 'a' upper bound in a[(signed long int)(i - (unsigned int)1)]: FAILURE
+qwen7b,X5_3,medium,example,5,PASS,0 <= i && i <= n,1.5,52,
+qwen7b,X5_4,easy,none,1,FAIL,i >= 0 && n >= 0 && i <= n && found == 0 || keys[i] == want && found == 1,3.2,115,[main.3] line 17 Check that loop invariant is preserved: FAILURE | [main.array_bounds.5] line 18 array 'keys' upper bound in keys[(signed long int)i]: FAILURE | [main.array_bounds.8] line 18 array 'keys' upper bound in keys[(signed long int)i]: FAILURE
+qwen7b,X5_4,easy,none,2,NO_INVARIANT,,3.0,106,"th of the arrays `keys` and `vals`. Since `i` is initialized to 0 and incremented by 1 in each iteration, this invariant guarantees that `i` will always be within the valid range of the array indices."
+qwen7b,X5_4,easy,none,3,NO_INVARIANT,,4.0,144,"ion, preventing out-of-bounds array accesses. - It also ensures that the loop terminates when the desired key is found, as the loop condition `i != n && !found` will be false when `found` is set to 1."
+qwen7b,X5_4,easy,none,4,NO_INVARIANT,,4.2,150,"rray, which is of size `N`.  This invariant guarantees that `i` will always be a valid index for both `keys[i]` and `vals[i]`, preventing out-of-bounds array accesses and invalid pointer dereferences."
+qwen7b,X5_4,easy,none,5,FAIL,i < n && !found,3.4,120,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_4,easy,example,1,FAIL,i < n && !found,1.0,34,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_4,easy,example,2,FAIL,i < n,1.2,41,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_4,easy,example,3,FAIL,i <= n && !found || (found && i == n),1.4,48,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_4,easy,example,4,PASS,i <= n,1.2,44,
+qwen7b,X5_4,easy,example,5,FAIL,i < n && !found,1.5,52,[main.3] line 17 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_5,medium,none,1,FAIL,p <= end,2.7,97,[main.pointer.3] line 16 same object violation in p <= end: FAILURE | [main.pointer_arithmetic.15] line 16 pointer relation: pointer NULL in p: FAILURE | [main.pointer_arithmetic.16] line 16 pointer relation: pointer invalid in p: FAILURE
+qwen7b,X5_5,medium,none,2,FAIL,p <= end && p >= buf,3.2,114,[main.pointer.5] line 16 same object violation in p <= end: FAILURE | [main.pointer_arithmetic.29] line 16 pointer relation: pointer NULL in p: FAILURE | [main.pointer_arithmetic.30] line 16 pointer relation: pointer invalid in p: FAILURE
+qwen7b,X5_5,medium,none,3,FAIL,p >= buf && p <= buf + n,5.1,183,[main.pointer.5] line 16 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.30] line 16 pointer relation: pointer NULL in p: FAILURE | [main.pointer_arithmetic.31] line 16 pointer relation: pointer invalid in p: FAILURE
+qwen7b,X5_5,medium,none,4,FAIL,p >= buf && p <= end,1.6,58,[main.pointer.5] line 16 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.28] line 16 pointer relation: pointer NULL in p: FAILURE | [main.pointer_arithmetic.29] line 16 pointer relation: pointer invalid in p: FAILURE
+qwen7b,X5_5,medium,none,5,FAIL,p <= end && p >= buf,3.2,116,[main.pointer.5] line 16 same object violation in p <= end: FAILURE | [main.pointer_arithmetic.29] line 16 pointer relation: pointer NULL in p: FAILURE | [main.pointer_arithmetic.30] line 16 pointer relation: pointer invalid in p: FAILURE
+qwen7b,X5_5,medium,example,1,FAIL,p <= end,1.6,56,[main.pointer.3] line 16 same object violation in p <= end: FAILURE | [main.pointer_arithmetic.15] line 16 pointer relation: pointer NULL in p: FAILURE | [main.pointer_arithmetic.16] line 16 pointer relation: pointer invalid in p: FAILURE
+qwen7b,X5_5,medium,example,2,PASS,"__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.8,100,
+qwen7b,X5_5,medium,example,3,PASS,"__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.8,101,
+qwen7b,X5_5,medium,example,4,PASS,"__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.9,101,
+qwen7b,X5_5,medium,example,5,PASS,"__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.8,101,
+qwen7b,X5_6,medium,none,1,PASS,i <= len,3.9,139,
+qwen7b,X5_6,medium,none,2,NO_INVARIANT,,4.3,154," and `len` is less than `CAP`. It also holds after every iteration because the loop increments `i` only if `s[i]` is not equal to `c` or `\0`, ensuring that `i` remains within the bounds of the array."
+qwen7b,X5_6,medium,none,3,FAIL,i <= len && s[i] != '\0',3.3,117,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_6,medium,none,4,FAIL,i < len,2.0,73,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_6,medium,none,5,FAIL,i < len,3.2,115,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_6,medium,example,1,FAIL,i < len,1.2,41,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_6,medium,example,2,PASS,i < len + 1,1.4,49,
+qwen7b,X5_6,medium,example,3,PASS,i <= len,1.6,57,
+qwen7b,X5_6,medium,example,4,PASS,i <= len,1.5,53,
+qwen7b,X5_6,medium,example,5,FAIL,i < len,0.8,30,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_7,easy,none,1,FAIL,pos >= i && i < n && i < N,2.0,70,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_7,easy,none,2,NO_INVARIANT,,5.5,199,"e limit, otherwise, it remains `N`. This invariant holds true before the loop starts and after every iteration, ensuring that `pos` is always valid or remains `N` if no value above the limit is found."
+qwen7b,X5_7,easy,none,3,NO_INVARIANT,,6.7,242,"ding a value greater than the limit.  This loop invariant is sufficient to prove memory safety within the loop, ensuring that no out-of-bounds array accesses and no invalid pointer dereferences occur."
+qwen7b,X5_7,easy,none,4,FAIL,pos >= N || (i < n && pos == N),7.7,276,[main.array_bounds.2] line 18 array 'v' upper bound in v[(signed long int)i]: FAILURE
+qwen7b,X5_7,easy,none,5,NO_INVARIANT,,7.0,250,"r than `limit` is found, at which point `pos` is updated to the index of that value.  This invariant guarantees that the loop will not access out-of-bounds array elements and will terminate correctly."
+qwen7b,X5_7,easy,example,1,FAIL,pos <= N,1.5,51,[main.array_bounds.2] line 18 array 'v' upper bound in v[(signed long int)i]: FAILURE
+qwen7b,X5_7,easy,example,2,FAIL,i < n,0.5,19,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_7,easy,example,3,FAIL,pos == N || (pos < n && pos >= 0),2.7,96,[main.array_bounds.2] line 18 array 'v' upper bound in v[(signed long int)i]: FAILURE
+qwen7b,X5_7,easy,example,4,FAIL,i < n,0.6,20,[main.3] line 15 Check that loop invariant is preserved: FAILURE
+qwen7b,X5_7,easy,example,5,FAIL,pos >= n,1.5,52,[main.array_bounds.2] line 18 array 'v' upper bound in v[(signed long int)i]: FAILURE
+qwen7b,X6_1,hard,none,1,FAIL,p >= a && p < a + n,2.1,75,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 14 same object violation in p >= a: FAILURE | [main.pointer_arithmetic.31] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_1,hard,none,2,FAIL,p >= a && p <= a + n,5.1,185,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 14 same object violation in p >= a: FAILURE | [main.pointer_arithmetic.31] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_1,hard,none,3,FAIL,p >= a && p <= a + n,1.7,60,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 14 same object violation in p >= a: FAILURE | [main.pointer_arithmetic.31] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_1,hard,none,4,FAIL,p <= a + n && p >= a,4.1,146,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 14 same object violation in p <= a + (signed long int)n: FAILURE | [main.pointer_arithmetic.31] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_1,hard,none,5,FAIL,p >= a && p <= a + N,3.3,119,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 14 same object violation in p >= a: FAILURE | [main.pointer_arithmetic.29] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_1,hard,example,1,FAIL,"__CPROVER_same_object(p, a) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.9,101,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X6_1,hard,example,2,FAIL,"__CPROVER_same_object(p, a) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.8,101,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X6_1,hard,example,3,FAIL,"__CPROVER_same_object(p, a) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.9,101,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X6_1,hard,example,4,FAIL,"__CPROVER_same_object(p, a) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.8,101,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X6_1,hard,example,5,FAIL,"__CPROVER_same_object(p, a) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.8,101,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X6_2,hard,none,1,FAIL,s < src + n && d < dst + CAP,7.1,256,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 16 same object violation in s < src + (signed long int)n: FAILURE | [main.pointer.6] line 16 same object violation in d < dst + (signed long int)64: FAILURE
+qwen7b,X6_2,hard,none,2,NO_INVARIANT,,7.1,254,alid index in the `src` array.  This invariant guarantees that both pointers `d` and `s` are always pointing to valid memory locations within their respective arrays during each iteration of the loop.
+qwen7b,X6_2,hard,none,3,FAIL,s + n >= d && d <= dst + CAP && s <= src + CAP,2.8,100,[main.2] line 15 Check loop invariant before entry: FAILURE | [main.pointer.1] line 16 same object violation in s + (signed long int)n >= d: FAILURE | [main.pointer.7] line 16 same object violation in s + (signed long int)n >= d: FAILURE
+qwen7b,X6_2,hard,none,4,FAIL,(d <= dst + CAP) && (s <= src + n),3.8,134,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 16 same object violation in d <= dst + (signed long int)64: FAILURE | [main.pointer.6] line 16 same object violation in s <= src + (signed long int)n: FAILURE
+qwen7b,X6_2,hard,none,5,FAIL,(d <= dst + CAP && s <= src + n),2.7,95,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 16 same object violation in d <= dst + (signed long int)64: FAILURE | [main.pointer.6] line 16 same object violation in s <= src + (signed long int)n: FAILURE
+qwen7b,X6_2,hard,example,1,FAIL,__CPROVER_POINTER_OFFSET(d) >= 0 && __CPROVER_POINTER_OFFSET(d) <= CAP,1.9,65,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.assigns.8] line 18 Check that *d is assignable: FAILURE | [main.pointer_dereference.15] line 18 dereference failure: pointer NULL in *d: FAILURE
+qwen7b,X6_2,hard,example,2,FAIL,s >= src && d >= dst && d <= dst + CAP && s <= src + n,1.6,58,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.pointer.9] line 16 same object violation in s >= src: FAILURE | [main.pointer.10] line 16 same object violation in d >= dst: FAILURE
+qwen7b,X6_2,hard,example,3,FAIL,"__CPROVER_same_object(s, src) && __CPROVER_same_object(d, dst) && __CPROVER_POINTER_OFFSET(s) >= 0 && __CPROVER_POINTER_OFFSET(s) <= n && __CPROVER_POINTER_OFFSET(d) >= 0 && __CPROVER_POINTER_OFFSET(d) <= n",3.8,135,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.assigns.8] line 18 Check that *d is assignable: FAILURE | [main.pointer_dereference.19] line 18 dereference failure: pointer outside object bounds in *d: FAILURE
+qwen7b,X6_2,hard,example,4,FAIL,(d >= dst && d <= dst + CAP) && (s >= src && s <= src + CAP),3.6,130,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.pointer.9] line 16 same object violation in d >= dst: FAILURE | [main.pointer.11] line 16 same object violation in s >= src: FAILURE
+qwen7b,X6_2,hard,example,5,FAIL,"__CPROVER_same_object(d, dst) && __CPROVER_POINTER_OFFSET(d) >= 0 && __CPROVER_POINTER_OFFSET(d) <= n && __CPROVER_same_object(s, src) && __CPROVER_POINTER_OFFSET(s) >= 0 && __CPROVER_POINTER_OFFSET(s) <= n",3.8,135,[main.3] line 15 Check that loop invariant is preserved: FAILURE | [main.assigns.8] line 18 Check that *d is assignable: FAILURE | [main.pointer_dereference.19] line 18 dereference failure: pointer outside object bounds in *d: FAILURE
+qwen7b,X6_3,hard,none,1,FAIL,p >= buf && p <= buf + CAP,2.2,78,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 15 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.29] line 15 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_3,hard,none,2,NO_INVARIANT,,4.6,164,"y `buf` considering the remaining length `left`.  This invariant guarantees that during each iteration of the loop, the pointer `p` will always point to a valid memory location within the array `buf`."
+qwen7b,X6_3,hard,none,3,FAIL,p >= buf && p < buf + CAP && left > 0,2.5,88,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 15 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.29] line 15 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_3,hard,none,4,FAIL,p >= buf && p < buf + n,7.0,251,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 15 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.31] line 15 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_3,hard,none,5,FAIL,p < buf + CAP,3.9,140,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.pointer.3] line 15 same object violation in p < buf + (signed long int)64: FAILURE | [main.pointer_arithmetic.15] line 15 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_3,hard,example,1,FAIL,"__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.9,101,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.assigns.8] line 17 Check that *p is assignable: FAILURE | [main.pointer_dereference.13] line 17 dereference failure: pointer outside object bounds in *p: FAILURE
+qwen7b,X6_3,hard,example,2,FAIL,p >= buf && p <= buf + CAP && left >= 0,1.7,60,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 15 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.29] line 15 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_3,hard,example,3,FAIL,"__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.8,101,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.assigns.8] line 17 Check that *p is assignable: FAILURE | [main.pointer_dereference.13] line 17 dereference failure: pointer outside object bounds in *p: FAILURE
+qwen7b,X6_3,hard,example,4,FAIL,"__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= CAP",2.8,101,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.assigns.8] line 17 Check that *p is assignable: FAILURE | [main.pointer_dereference.13] line 17 dereference failure: pointer outside object bounds in *p: FAILURE
+qwen7b,X6_3,hard,example,5,FAIL,"__CPROVER_same_object(p, buf) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= n",2.2,78,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.assigns.8] line 17 Check that *p is assignable: FAILURE | [main.pointer_dereference.13] line 17 dereference failure: pointer outside object bounds in *p: FAILURE
+qwen7b,X6_4,medium,none,1,FAIL,p >= s && p <= s + CAP,5.0,177,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.pointer_dereference.11] line 14 dereference failure: pointer outside object bounds in *p: FAILURE | [main.pointer.5] line 15 same object violation in p >= s: FAILURE
+qwen7b,X6_4,medium,none,2,FAIL,p <= s + len && *p != '\0',4.1,143,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.pointer.3] line 15 same object violation in p <= s + (signed long int)len: FAILURE | [main.pointer_arithmetic.15] line 15 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_4,medium,none,3,FAIL,p - s < CAP,1.7,61,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.pointer_dereference.7] line 14 dereference failure: pointer NULL in *p: FAILURE | [main.pointer_dereference.8] line 14 dereference failure: pointer invalid in *p: FAILURE
+qwen7b,X6_4,medium,none,4,FAIL,p <= s + len || *p == '\0',5.4,193,[main.pointer_dereference.25] line 14 dereference failure: pointer NULL in *p: FAILURE | [main.pointer_dereference.26] line 14 dereference failure: pointer invalid in *p: FAILURE | [main.pointer_dereference.27] line 14 dereference failure: deallocated dynamic object in *p: FAILURE
+qwen7b,X6_4,medium,none,5,FAIL,p >= s && p < s + CAP,2.9,102,[main.3] line 14 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 15 same object violation in p >= s: FAILURE | [main.pointer_arithmetic.28] line 15 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_4,medium,example,1,FAIL,p >= s && p <= s + len,1.9,66,[main.pointer.5] line 15 same object violation in p >= s: FAILURE | [main.pointer_arithmetic.30] line 15 pointer relation: pointer NULL in p: FAILURE | [main.pointer_arithmetic.31] line 15 pointer relation: pointer invalid in p: FAILURE
+qwen7b,X6_4,medium,example,2,PASS,"__CPROVER_same_object(p, s) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= len",2.9,101,
+qwen7b,X6_4,medium,example,3,FAIL,p >= s && p < s + len + 1,2.6,90,[main.pointer.5] line 15 same object violation in p >= s: FAILURE | [main.pointer_arithmetic.30] line 15 pointer relation: pointer NULL in p: FAILURE | [main.pointer_arithmetic.31] line 15 pointer relation: pointer invalid in p: FAILURE
+qwen7b,X6_4,medium,example,4,PASS,"__CPROVER_same_object(p, s) && 0 <= __CPROVER_POINTER_OFFSET(p) && __CPROVER_POINTER_OFFSET(p) < len + 1",2.2,78,
+qwen7b,X6_4,medium,example,5,FAIL,"__CPROVER_same_object(p, s) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) < CAP",2.9,100,[main.3] line 14 Check that loop invariant is preserved: FAILURE
+qwen7b,X6_5,hard,none,1,FAIL,it <= items + n,4.1,143,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.pointer.3] line 19 same object violation in it <= items + (signed long int)n: FAILURE | [main.pointer_arithmetic.17] line 19 pointer relation: pointer NULL in it: FAILURE
+qwen7b,X6_5,hard,none,2,FAIL,it >= items && it < items + n,2.8,99,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 19 same object violation in it >= items: FAILURE | [main.pointer_arithmetic.31] line 19 pointer relation: pointer NULL in it: FAILURE
+qwen7b,X6_5,hard,none,3,FAIL,it >= items && it <= items + n,2.7,98,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 19 same object violation in it >= items: FAILURE | [main.pointer_arithmetic.31] line 19 pointer relation: pointer NULL in it: FAILURE
+qwen7b,X6_5,hard,none,4,FAIL,it >= items && it <= items + n && (it - items) % sizeof(struct item) == 0,4.7,170,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.pointer.7] line 19 same object violation in it >= items: FAILURE | [main.pointer_arithmetic.45] line 19 pointer relation: pointer NULL in it: FAILURE
+qwen7b,X6_5,hard,none,5,FAIL,it >= items && it <= items + n,1.5,52,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 19 same object violation in it >= items: FAILURE | [main.pointer_arithmetic.31] line 19 pointer relation: pointer NULL in it: FAILURE
+qwen7b,X6_5,hard,example,1,FAIL,it >= items && it <= items + n && ((char*)it - (char*)items) % sizeof(struct item) == 0,3.5,123,[main.pointer.7] line 19 same object violation in it >= items: FAILURE | [main.pointer_arithmetic.45] line 19 pointer relation: pointer NULL in it: FAILURE | [main.pointer_arithmetic.46] line 19 pointer relation: pointer invalid in it: FAILURE
+qwen7b,X6_5,hard,example,2,FAIL,"__CPROVER_same_object(it, items) && __CPROVER_POINTER_OFFSET(it) >= 0 && __CPROVER_POINTER_OFFSET(it) <= n",2.8,101,[main.3] line 18 Check that loop invariant is preserved: FAILURE
+qwen7b,X6_5,hard,example,3,FAIL,it >= items && it <= items + n,1.7,62,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 19 same object violation in it >= items: FAILURE | [main.pointer_arithmetic.31] line 19 pointer relation: pointer NULL in it: FAILURE
+qwen7b,X6_5,hard,example,4,FAIL,"__CPROVER_same_object(it, items) && __CPROVER_POINTER_OFFSET(it) >= 0 && __CPROVER_POINTER_OFFSET(it) <= n * sizeof(struct item)",2.9,105,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.assigns.6] line 21 Check that *it is assignable: FAILURE | [main.pointer_dereference.13] line 21 dereference failure: pointer outside object bounds in *it: FAILURE
+qwen7b,X6_5,hard,example,5,FAIL,"__CPROVER_same_object(it, items) && __CPROVER_POINTER_OFFSET(it) >= 0 && __CPROVER_POINTER_OFFSET(it) <= n * sizeof(struct item)",3.0,105,[main.3] line 18 Check that loop invariant is preserved: FAILURE | [main.assigns.6] line 21 Check that *it is assignable: FAILURE | [main.pointer_dereference.13] line 21 dereference failure: pointer outside object bounds in *it: FAILURE
+qwen7b,X6_6,hard,none,1,FAIL,p <= a + 2 * n,3.1,111,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.pointer.3] line 14 same object violation in p <= a + (signed long int)((unsigned int)2 * n): FAILURE | [main.pointer_arithmetic.17] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_6,hard,none,2,FAIL,p >= a && p <= a + 2 * n,5.0,180,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 14 same object violation in p >= a: FAILURE | [main.pointer_arithmetic.31] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_6,hard,none,3,FAIL,p >= a && p <= a + 2 * n,3.4,122,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 14 same object violation in p >= a: FAILURE | [main.pointer_arithmetic.31] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_6,hard,none,4,FAIL,p >= a && p < a + 2 * n,4.4,157,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 14 same object violation in p >= a: FAILURE | [main.pointer_arithmetic.31] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_6,hard,none,5,FAIL,p <= a + 2 * n,2.0,69,[main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.pointer.3] line 14 same object violation in p <= a + (signed long int)((unsigned int)2 * n): FAILURE | [main.pointer_arithmetic.17] line 14 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_6,hard,example,1,FAIL,"__CPROVER_same_object(p, a) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= 2 * N",3.0,104,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X6_6,hard,example,2,FAIL,"__CPROVER_same_object(p, a) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= 2 * n",3.0,104,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X6_6,hard,example,3,FAIL,p[0] == 1 && p[1] == 2,0.6,21,[main.2] line 13 Check loop invariant before entry: FAILURE | [main.3] line 13 Check that loop invariant is preserved: FAILURE | [main.pointer_dereference.41] line 14 dereference failure: pointer NULL in p[(signed long int)0]: FAILURE
+qwen7b,X6_6,hard,example,4,FAIL,"__CPROVER_same_object(p, a) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= 2 * n",3.0,103,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X6_6,hard,example,5,FAIL,"__CPROVER_same_object(p, a) && __CPROVER_POINTER_OFFSET(p) >= 0 && __CPROVER_POINTER_OFFSET(p) <= 2 * n",2.4,83,[main.3] line 13 Check that loop invariant is preserved: FAILURE
+qwen7b,X6_7,medium,none,1,FAIL,p >= buf && p <= buf + CAP,5.0,175,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 17 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.29] line 17 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_7,medium,none,2,ERROR,p >= buf` && `p <= buf + CAP - 1,6.2,221,compile: t.c: In function 'main': / t.c:17:1: error: syntax error before '`' /      __CPROVER_loop_invariant(p >= buf` && `p <= buf + CAP - 1) / PARSING ERROR
+qwen7b,X6_7,medium,none,3,NO_INVARIANT,,2.9,105,"Here is the loop invariant in C syntax:  ```c (buf <= p) && (p <= buf + CAP - 1) ```  This invariant holds before the loop starts and after every iteration, ensuring that `p` never goes out of bounds."
+qwen7b,X6_7,medium,none,4,FAIL,p >= buf && p < buf + CAP,3.5,125,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 17 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.29] line 17 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_7,medium,none,5,FAIL,p >= buf && p < buf + CAP,2.1,76,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 17 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.29] line 17 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_7,medium,example,1,FAIL,p <= buf + CAP - 1,1.8,63,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.pointer.3] line 17 same object violation in p <= (buf + (signed long int)64) - (signed long int)1: FAILURE | [main.pointer_arithmetic.15] line 17 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_7,medium,example,2,FAIL,p <= buf + CAP,2.5,90,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.pointer.3] line 17 same object violation in p <= buf + (signed long int)64: FAILURE | [main.pointer_arithmetic.15] line 17 pointer relation: pointer NULL in p: FAILURE
+qwen7b,X6_7,medium,example,3,FAIL,off + i < CAP,0.7,23,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.assigns.8] line 19 Check that *p is assignable: FAILURE | [main.pointer_dereference.9] line 19 dereference failure: pointer NULL in *p: FAILURE
+qwen7b,X6_7,medium,example,4,FAIL,p == buf + off + i && p <= buf + CAP,2.5,87,[main.pointer_arithmetic.19] line 17 pointer relation: pointer outside object bounds in p: FAILURE
+qwen7b,X6_7,medium,example,5,FAIL,p >= buf && p <= buf + CAP - 1,1.4,48,[main.3] line 16 Check that loop invariant is preserved: FAILURE | [main.pointer.5] line 17 same object violation in p >= buf: FAILURE | [main.pointer_arithmetic.29] line 17 pointer relation: pointer NULL in p: FAILURE

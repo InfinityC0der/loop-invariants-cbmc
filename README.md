@@ -58,5 +58,6 @@ python3 per_pattern.py results_v2_qwen7b.csv results_v2nn_qwen7b_full.csv
 
 - Matched examples were chosen using the shape of the known answer, so 32.8% is a best case for retrieval; a real retriever must match on code alone.
 - Only the 7B model has run on the full benchmark so far.
+- An AI assistant (Claude, Anthropic) was used to help write the scripts in this repository (pipeline, benchmark generation and analysis). All results were produced by running them and checked with CBMC.
 
 Ayush Singh · The Data Mine VIP, Purdue University · Fall 2026
